@@ -2,7 +2,7 @@
 #define CHUCUAHANG_H
 
 #include "Nguoi.h"
-
+using namespace std;
 // ============================================================
 // Lop ChuCuaHang (Quan Ly) - ke thua Nguoi
 // Quyen han: Nhap hang hoa moi, Tao tai khoan Quan ly / Nhan vien,

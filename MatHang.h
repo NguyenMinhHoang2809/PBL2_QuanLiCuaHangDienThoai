@@ -3,6 +3,7 @@
 #define MATHANG_H
 
 #include <string>
+using namespace std;
 
 // ============================================================
 // Lop co so MatHang - dai dien cho mot mat hang bat ky trong kho.
@@ -10,14 +11,14 @@
 // ============================================================
 class MatHang {
 protected:
-    std::string maSP;
-    std::string tenSP;
+    string maSP;
+    string tenSP;
     double giaNhap;
     double giaBan;
 
 public:
     MatHang();
-    MatHang(std::string maSP, std::string tenSP, double giaNhap, double giaBan);
+    MatHang(string maSP, string tenSP, double giaNhap, double giaBan);
     virtual ~MatHang();
 
     // ----- Getter -----

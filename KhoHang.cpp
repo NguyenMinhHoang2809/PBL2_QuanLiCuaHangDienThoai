@@ -58,6 +58,20 @@ vector<ThongTinMatHang> docToanBoKhoHang() {
             else if (dong.rfind("Gia Ban:", 0) == 0)              giaBanStr = giaTri;
             else if (dong.rfind("Tinh Trang:", 0) == 0)           mh.daBan = (giaTri == "Da Ban");
             else if (dong.rfind("Ma Khach Hang Da Mua:", 0) == 0) mh.maKhachHangDaMua = giaTri;
+            else if (dong.rfind("Lich Su Ban:", 0) == 0) {
+                // Dinh dang: "Lich Su Ban: <MaKhachHang>; <GiaBan>"
+                LichSuBanMatHang ls;
+                ls.giaBan = 0;
+                size_t viTriCham = giaTri.find(';');
+                ls.maKhachHang = giaTri.substr(0, viTriCham);
+                while (!ls.maKhachHang.empty() && (ls.maKhachHang.back() == ' ' || ls.maKhachHang.back() == '\r')) {
+                    ls.maKhachHang.pop_back();
+                }
+                if (viTriCham != string::npos) {
+                    try { ls.giaBan = stod(giaTri.substr(viTriCham + 1)); } catch (...) { ls.giaBan = 0; }
+                }
+                if (!ls.maKhachHang.empty()) mh.lichSuBan.push_back(ls);
+            }
         }
         fileDoc.close();
 
@@ -92,10 +106,10 @@ void XuatDanhSachKhoHang(bool hienGiaNhap) {
     }
 
     const vector<string> cacMuc = {
-        "Giá bán TỪ CAO đến THẤP",
-        "Giá bán TỪ THẤP đến CAO",
+        "Giá bán từ CAO đến THẤP ",
+        "Giá bán từ THẤP đến CAO",
         "Tên mặt hàng (A-Z)",
-        "Chỉ xem hàng CHƯA BÁN (giá từ thấp đến cao)",
+        "Chỉ xem hàng chưa bán (giá từ THẤP đến CAO)",
         "Quay lại"
     };
     int chiSo = chonMenu("SẮP XẾP DANH SÁCH KHO HÀNG THEO", cacMuc);
@@ -153,8 +167,8 @@ void XuatDanhSachKhoHang(bool hienGiaNhap) {
         string tieuDeCot = "  " + canTraiUTF8("STT", 5)
                          + canTraiUTF8("Tên mặt hàng", 24)
                          + canTraiUTF8("Số Seri", 15)
-                         + canTraiUTF8("Giá nhập (VNĐ)", 18)
-                         + canTraiUTF8("Giá bán (VNĐ)", 18)
+                         + canTraiUTF8("Giá nhập (Triệu VNĐ)", 18)
+                         + canTraiUTF8("Giá bán (Triệu VNĐ)", 18)
                          + canTraiUTF8("Tình trạng", 12);
         cout << khoangLe << "\033[48;5;236m\033[93;1m" << canTraiUTF8(tieuDeCot, rongBang) << "\033[0m\n";
 
@@ -174,7 +188,7 @@ void XuatDanhSachKhoHang(bool hienGiaNhap) {
         string tieuDeCot = "  " + canTraiUTF8("STT", 5)
                          + canTraiUTF8("Tên mặt hàng", 24)
                          + canTraiUTF8("Số Seri", 15)
-                         + canTraiUTF8("Giá bán (VNĐ)", 18)
+                         + canTraiUTF8("Giá bán (Triệu VNĐ)", 18)
                          + canTraiUTF8("Tình trạng", 12);
         cout << khoangLe << "\033[48;5;236m\033[93;1m" << canTraiUTF8(tieuDeCot, rongBang) << "\033[0m\n";
 
@@ -209,7 +223,7 @@ void TuVanBanHang() {
         return;
     }
 
-    double nganSach = nhapSoThucKhongAm("Ngân sách khách có (VNĐ)");
+    double nganSach = nhapSoThucKhongAm("Ngân sách (Triệu VNĐ)");
 
     vector<ThongTinMatHang> phuHop;
     for (const auto& mh : danhSach) {
@@ -219,7 +233,7 @@ void TuVanBanHang() {
     if (phuHop.empty()) {
         cout << "\n";
         inThongBaoForm("Rất tiếc, không có sản phẩm nào phù hợp với ngân sách "
-                       + dinhDangTien(nganSach) + " VNĐ!", LOAI_LOI);
+                       + dinhDangTien(nganSach) + " Triệu VNĐ!", LOAI_LOI);
         return;
     }
 
@@ -233,15 +247,15 @@ void TuVanBanHang() {
     int leTrai = tinhLeTraiCanGiua(rongBang);
     string khoangLe(leTrai, ' ');
 
-    inDongCanGiua("Ngân sách: " + dinhDangTien(nganSach) + " VNĐ  |  Số máy phù hợp: "
+    inDongCanGiua("Ngân sách: " + dinhDangTien(nganSach) + " Triệu VNĐ  |  Số máy phù hợp: "
                   + to_string(phuHop.size()), "\033[92;1m");
     cout << "\n";
 
     string tieuDeCot = "  " + canTraiUTF8("Tiêu chí", 20)
                      + canTraiUTF8("Tên mặt hàng", 24)
                      + canTraiUTF8("Số Seri", 14)
-                     + canTraiUTF8("Giá bán (VNĐ)", 17)
-                     + canTraiUTF8("Tiết kiệm (VNĐ)", 17);
+                     + canTraiUTF8("Giá bán (Triệu VNĐ)", 17)
+                     + canTraiUTF8("Tiết kiệm (Triệu VNĐ)", 17);
     cout << khoangLe << "\033[48;5;236m\033[93;1m" << canTraiUTF8(tieuDeCot, rongBang) << "\033[0m\n";
 
     auto inDongGoiY = [&](const string& tieuChi, const ThongTinMatHang& mh, bool dongLe) {

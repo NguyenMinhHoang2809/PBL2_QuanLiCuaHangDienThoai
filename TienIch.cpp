@@ -182,6 +182,17 @@ bool soSeriDaTonTai(const string& soSeri) {
 }
 
 // ------------------------------------------------------------
+// layDuongDanMatHangTheoSoSeri(): tra ve duong dan file <SoSeri>.txt
+// dang nam o bat ky thu muc con nao cua DataMatHang ("" neu khong co).
+// Dung khi NHAP LAI mot may da ban: can biet file cu nam o dau de doc
+// lich su ban va xoa/ghi de dung cho.
+// ------------------------------------------------------------
+string layDuongDanMatHangTheoSoSeri(const string& soSeri) {
+    fs::path duongDan = timDuongDanTheoSoSeri(soSeri);
+    return duongDan.empty() ? "" : duongDan.string();
+}
+
+// ------------------------------------------------------------
 // chuanHoaTenThuMuc(): bo toan bo khoang trang de "iPhone 15 Pro" va
 // "iPhone15Pro" cung quy ve DUNG MOT thu muc DataMatHang/iPhone15Pro.
 // ------------------------------------------------------------

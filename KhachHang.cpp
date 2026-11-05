@@ -86,7 +86,7 @@ void KhachHang::hienThiMenu() {
                     string tieuDeCot = "  " + canTraiUTF8("Mã Hóa đơn", 16)
                                      + canTraiUTF8("Nhân viên bán", 18)
                                      + canTraiUTF8("Ngày lập", 16)
-                                     + canTraiUTF8("Tổng tiền (VNĐ)", 20);
+                                     + canTraiUTF8("Tổng tiền (Triệu VNĐ)", 20);
                     cout << khoangLe << "\033[48;5;236m\033[93;1m" << canTraiUTF8(tieuDeCot, rongBang) << "\033[0m\n";
 
                     int stt = 0;

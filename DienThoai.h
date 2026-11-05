@@ -2,7 +2,7 @@
 #define DIENTHOAI_H
 
 #include "MatHang.h"
-
+using namespace std;
 // ============================================================
 // Lop DienThoai - ke thua MatHang (dung toan bo thuoc tinh cua lop cha:
 // maSP, tenSP, giaNhap, giaBan) va ghi de ham ao hienThiThongTin().

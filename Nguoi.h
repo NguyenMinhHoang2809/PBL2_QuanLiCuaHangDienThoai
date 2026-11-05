@@ -2,7 +2,7 @@
 #define NGUOI_H
 
 #include <string>
-
+using namespace std;
 // ============================================================
 // Lop co so TRUU TUONG (Abstract Base Class) cho toan bo he thong nguoi dung.
 // Khong the khoi tao truc tiep vi co ham thuan ao hienThiMenu().

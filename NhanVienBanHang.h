@@ -2,7 +2,7 @@
 #define NHANVIENBANHANG_H
 
 #include "Nguoi.h"
-
+using namespace std;
 // ============================================================
 // Lop NhanVienBanHang - ke thua Nguoi
 // Quyen han: Tao tai khoan Khach hang, Tim kiem thong tin Khach hang,

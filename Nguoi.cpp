@@ -6,8 +6,7 @@ Nguoi::Nguoi(const std::string& id, const std::string& mk, const std::string& te
     : ID(id), matKhau(mk), hoTen(ten) {}
 
 Nguoi::~Nguoi() {
-    // Khong co tai nguyen dong nao can giai phong thu cong o lop nay.
-    // Destructor van duoc khai bao virtual de dam bao an toan da hinh.
+   
 }
 
 std::string Nguoi::getID() const {

@@ -2,7 +2,7 @@
 #define ACCOUNT_H
 
 #include <string>
-
+using namespace std;
 // ============================================================
 // Module quan ly Tai khoan (dung chung cho ca he thong phan quyen)
 // Duoc goi lai boi: ChuCuaHang -> TaoAccount("QL")

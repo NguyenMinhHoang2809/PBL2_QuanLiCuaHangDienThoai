@@ -202,8 +202,8 @@ static void XemDoanhThuNhanVien() {
     string tieuDeCot = "  " + canTraiUTF8("Mã HĐ", 12)
                      + canTraiUTF8("Khách hàng", 14)
                      + canTraiUTF8("Ngày lập", 14)
-                     + canTraiUTF8("Tổng tiền (VNĐ)", 18)
-                     + canTraiUTF8("Doanh thu (VNĐ)", 18);
+                     + canTraiUTF8("Tổng tiền (Triệu VNĐ)", 18)
+                     + canTraiUTF8("Doanh thu (Triệu VNĐ)", 18);
     cout << khoangLe << "\033[48;5;236m\033[93;1m" << canTraiUTF8(tieuDeCot, rongBang) << "\033[0m\n";
 
     if (fs::exists(thuMucHoaDon) && fs::is_directory(thuMucHoaDon)) {
@@ -237,8 +237,8 @@ static void XemDoanhThuNhanVien() {
 
     cout << "\n";
     inTruongDaNhapForm("Số lượng hóa đơn", to_string(soLuongHoaDon) + " hóa đơn", 78, 22);
-    inTruongDaNhapForm("Tổng doanh số",    dinhDangTien(tongDoanhSo) + " VNĐ (tổng Giá bán)", 78, 22);
-    inTruongDaNhapForm("Tổng doanh thu",   dinhDangTien(tongDoanhThu) + " VNĐ (tổng Giá bán - Giá nhập)", 78, 22);
+    inTruongDaNhapForm("Tổng doanh số",    dinhDangTien(tongDoanhSo) + " Triệu VNĐ (tổng Giá bán)", 78, 22);
+    inTruongDaNhapForm("Tổng doanh thu",   dinhDangTien(tongDoanhThu) + " Triệu VNĐ (tổng Giá bán - Giá nhập)", 78, 22);
 }
 
 // ------------------------------------------------------------
@@ -309,8 +309,8 @@ static void XemDoanhThuTatCaNhanVien(bool theoNgay) {
 
     string tieuDeCot = "  " + canTraiUTF8("Mã Nhân viên", 16)
                      + canTraiUTF8("Số Hóa đơn", 14)
-                     + canTraiUTF8("Doanh số (VNĐ)", 20)
-                     + canTraiUTF8("Doanh thu (VNĐ)", 20);
+                     + canTraiUTF8("Doanh số (Triệu VNĐ)", 20)
+                     + canTraiUTF8("Doanh thu (Triệu VNĐ)", 20);
     cout << khoangLe << "\033[48;5;236m\033[93;1m" << canTraiUTF8(tieuDeCot, rongBang) << "\033[0m\n";
 
     int tongSoHoaDon = 0, demDong = 0;
@@ -392,14 +392,14 @@ void ChuCuaHang::hienThiMenu() {
     do {
         const vector<string> cacMuc = {
             "Nhập hàng hóa mới (1 thiết bị)",
-            "Nhập hàng LOẠT từ file",
+            "Nhập theo lô hàng trong ngày",
             "Xuất danh sách kho hàng",
             "Tạo tài khoản Nhân viên",
             "Tìm kiếm thông tin Nhân viên",
             "Xem doanh thu / hóa đơn theo Nhân viên",
-            "Xem doanh thu TẤT CẢ Nhân viên theo Ngày",
-            "Xem doanh thu TẤT CẢ Nhân viên theo Tháng",
-            "Xóa (vô hiệu hóa) tài khoản Nhân viên",
+            "Xem doanh thu tất cả Nhân viên theo Ngày",
+            "Xem doanh thu tất cả Nhân viên theo Tháng",
+            "Vô hiệu hóa tài khoản Nhân viên",
             "Đăng xuất"
         };
         int chiSo = chonMenu("MENU CHỦ CỬA HÀNG (" + getID() + ")", cacMuc);

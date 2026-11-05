@@ -3,7 +3,7 @@
 
 #include <string>
 #include <vector>
-
+using namespace std;
 // ============================================================
 // TienIch - tap hop cac ham tien ich DUNG CHUNG cho toan he thong,
 // tranh lap code (nguyen tac DRY) giua NhanVienBanHang va KhachHang
@@ -33,6 +33,10 @@ void danhDauMatHangDaBan(const std::string& soSeri, const std::string& maKhachHa
 // may/thu muc con nao (2 dien thoai khac dong khong the trung seri).
 // Duoc goi boi NhapHangHoa.cpp truoc khi tao mat hang moi.
 bool soSeriDaTonTai(const std::string& soSeri);
+
+// Tra ve duong dan file mat hang co So Seri nay trong DataMatHang
+// (chuoi rong "" neu khong ton tai). Dung khi nhap lai may da ban.
+std::string layDuongDanMatHangTheoSoSeri(const std::string& soSeri);
 
 // Bo TOAN BO khoang trang trong ten mat hang de dung lam TEN THU MUC.
 // Truoc day ham nay nam static trong NhapHangHoa.cpp, nay chuyen ra

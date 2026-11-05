@@ -1,0 +1,4 @@
+iPhone 16 Pro Max,A16001 , 28.5, 33
+iPhone 16 Pro Max,A16002, 28.5 , 32.5
+iPhone 16 Pro, A16003, 24, 27
+iPhone 15, A15001, 16.5, 19.5

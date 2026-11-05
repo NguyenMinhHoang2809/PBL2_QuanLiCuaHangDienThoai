@@ -112,12 +112,25 @@ static void TimKiemThongTinKhachHang() {
         }
     }
 
-    // Lay them danh sach san pham da mua tu DataMatHang (cho cac hoa don cu chua ghi dong San Pham:)
+    // Lay them danh sach san pham da mua tu DataMatHang (cho cac hoa don cu chua ghi dong San Pham:).
+    // Gom ca lan ban HIEN TAI (Ma Khach Hang Da Mua) lan cac lan ban TRUOC KHI
+    // may duoc nhap lai vao kho (dong "Lich Su Ban:") -> khach hang da mua
+    // trong qua khu van thay duoc san pham cua minh.
+    struct SanPhamDaMua {
+        string tenMatHang;
+        string soSeri;
+        double giaBan;
+    };
     vector<ThongTinMatHang> tatCaKho = docToanBoKhoHang();
-    vector<ThongTinMatHang> spDaMuaTrongKho;
+    vector<SanPhamDaMua> spDaMuaTrongKho;
     for (const auto& mh : tatCaKho) {
-        if (mh.daBan && mh.maKhachHangDaMua == maKhachHang) {
-            spDaMuaTrongKho.push_back(mh);
+        if (mh.daBan && catKhoangTrangDauCuoi(mh.maKhachHangDaMua) == maKhachHang) {
+            spDaMuaTrongKho.push_back({ mh.tenMatHang, mh.soSeri, mh.giaBan });
+        }
+        for (const auto& ls : mh.lichSuBan) {
+            if (catKhoangTrangDauCuoi(ls.maKhachHang) == maKhachHang) {
+                spDaMuaTrongKho.push_back({ mh.tenMatHang, mh.soSeri, ls.giaBan });
+            }
         }
     }
 
@@ -141,7 +154,7 @@ static void TimKiemThongTinKhachHang() {
                          + canTraiUTF8("Ngày mua", 15)
                          + canTraiUTF8("Nhân viên bán", 16)
                          + canTraiUTF8("Số lượng", 12)
-                         + canTraiUTF8("Tổng tiền (VNĐ)", 22);
+                         + canTraiUTF8("Tổng tiền (Triệu VNĐ)", 22);
         cout << khoangLe << "\033[48;5;236m\033[93;1m" << canTraiUTF8(tieuDeCot, rongBang) << "\033[0m\n";
 
         int stt = 0;
@@ -169,14 +182,14 @@ static void TimKiemThongTinKhachHang() {
         inDongTrongKhungForm("DANH SÁCH SẢN PHẨM ĐÃ MUA", rongBang, "\033[48;5;236m\033[93;1m");
         for (const auto& sp : spDaMuaTrongKho) {
             inDongTrongKhungForm("  • " + sp.tenMatHang + "  |  Số Seri: " + sp.soSeri
-                                 + "  |  Thành tiền: " + dinhDangTien(sp.giaBan) + " VNĐ",
+                                 + "  |  Thành tiền: " + dinhDangTien(sp.giaBan) + " Triệu VNĐ",
                                  rongBang, "\033[48;5;236m\033[92m");
         }
     }
 
     cout << "\n";
     inTruongDaNhapForm("Tổng số hóa đơn", to_string(lichSuHoaDon.size()) + " hóa đơn", rongBang, 20);
-    inTruongDaNhapForm("Tổng thành tiền", dinhDangTien(tongChiTieu) + " VNĐ", rongBang, 20);
+    inTruongDaNhapForm("Tổng thành tiền", dinhDangTien(tongChiTieu) + " Triệu VNĐ", rongBang, 20);
 }
 
 // ------------------------------------------------------------
@@ -249,9 +262,9 @@ static void LapHoaDonBanHang(const string& idNhanVien) {
             tongTien += giaBan;
             tongDoanhThu += (giaBan - giaNhap);
             daThemSoSeri.insert(soSeri);
-            dsSanPhamMua.push_back(tenMatHang + " (Seri: " + soSeri + ") - " + dinhDangTien(giaBan) + " VNĐ");
+            dsSanPhamMua.push_back(tenMatHang + " (Seri: " + soSeri + ") - " + dinhDangTien(giaBan) + " Triệu VNĐ");
 
-            inDongTrongKhungForm("+ Đã thêm: " + tenMatHang + " | Giá: " + dinhDangTien(giaBan) + " VNĐ",
+            inDongTrongKhungForm("+ Đã thêm: " + tenMatHang + " | Giá: " + dinhDangTien(giaBan) + " Triệu VNĐ",
                                  62, "\033[48;5;236m\033[92m");
         } else {
             xoaDongTruocForm(1);
@@ -280,7 +293,7 @@ static void LapHoaDonBanHang(const string& idNhanVien) {
     }
 
     cout << "\n";
-    inTruongDaNhapForm("Tổng tiền hóa đơn", dinhDangTien(tongTien) + " VNĐ", 62, 24);
+    inTruongDaNhapForm("Tổng tiền hóa đơn", dinhDangTien(tongTien) + " Triệu VNĐ", 62, 24);
 }
 
 void NhanVienBanHang::hienThiMenu() {

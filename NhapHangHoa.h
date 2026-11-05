@@ -1,6 +1,6 @@
 #ifndef NHAPHANGHOA_H
 #define NHAPHANGHOA_H
-
+using namespace std;
 // ============================================================
 // Chuc nang NHAP HANG HOA MOI - CHI danh cho ChuCuaHang (Quan Ly)
 // Duoc goi tu: ChuCuaHang::hienThiMenu() -> TaoMatHang()

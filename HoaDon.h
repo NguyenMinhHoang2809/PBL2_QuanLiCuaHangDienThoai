@@ -3,7 +3,7 @@
 
 #include <string>
 #include <vector>
-
+using namespace std;
 // ============================================================
 // Lop HoaDon - dai dien cho mot hoa don ban hang.
 // Duoc luu ra file: DataHoaDon/HD_[maHoaDon].txt

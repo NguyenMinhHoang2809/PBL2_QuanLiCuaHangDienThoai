@@ -2,7 +2,7 @@
 #define KHACHHANG_H
 
 #include "Nguoi.h"
-
+using namespace std;
 // ============================================================
 // Lop KhachHang - ke thua Nguoi
 // Quyen han: Xem lich su mua hang (Stack LIFO)
