@@ -4,45 +4,39 @@
 #include <string>
 #include <vector>
 using namespace std;
-// ============================================================
-// Lop HoaDon - dai dien cho mot hoa don ban hang.
-// Duoc luu ra file: DataHoaDon/HD_[maHoaDon].txt
-// ============================================================
+
 class HoaDon {
 private:
-    std::string maHoaDon;
-    std::string maKhachHang;
-    std::string maNhanVien;
-    std::string ngayLap;
-    double tongTien;
-    double doanhThu; // = tong (Gia Ban - Gia Nhap) cua tung san pham trong hoa don
-    std::vector<std::string> danhSachSanPham;
+    string MaHoaDon;
+    string MaKhachHang;
+    string MaNhanVien;
+    string NgayLap;
+    double TongTien;
+    double DoanhThu;
+    vector<string> DanhSachSanPham;
 
 public:
     HoaDon();
-    HoaDon(std::string maHoaDon, std::string maKhachHang, std::string maNhanVien,
-           std::string ngayLap, double tongTien, double doanhThu,
-           const std::vector<std::string>& dsSanPham = {});
+    HoaDon(string MaHoaDon, string MaKhachHang, string MaNhanVien,
+           string NgayLap, double TongTien, double DoanhThu,
+           const vector<string>& DsSanPham = {});
     // ----- Getter -----
-    std::string getMaHoaDon() const;
-    std::string getMaKhachHang() const;
-    std::string getMaNhanVien() const;
-    std::string getNgayLap() const;
-    double getTongTien() const;
-    double getDoanhThu() const;
+    string GetMaHoaDon();
+    string GetMaKhachHang();
+    string GetMaNhanVien();
+    string GetNgayLap();
+    double GetTongTien();
+    double GetDoanhThu();
     // ----- Setter -----
-    void setMaHoaDon(std::string maHoaDon);
-    void setMaKhachHang(std::string maKhachHang);
-    void setMaNhanVien(std::string maNhanVien);
-    void setNgayLap(std::string ngayLap);
-    void setTongTien(double tongTien);
-    void setDoanhThu(double doanhThu);
-    void themSanPham(const std::string& moTaSanPham);
-    // Tao thu muc DataHoaDon (neu chua co) va xuat thong tin hoa don
-    // ra file: DataHoaDon/HD_[maHoaDon].txt
-    void luuFile();
-    // Doc noi dung file hoa don (dua theo maHoaDon hien tai) va in len Console
-    void inHoaDon();
+    void SetMaHoaDon(string MaHoaDon);
+    void SetMaKhachHang(string MaKhachHang);
+    void SetMaNhanVien(string MaNhanVien);
+    void SetNgayLap(string NgayLap);
+    void SetTongTien(double TongTien);
+    void SetDoanhThu(double DoanhThu);
+    void ThemSanPham(const string& MoTaSanPham);
+    void LuuFile();
+    void InHoaDon();
 };
 
 #endif // HOADON_H

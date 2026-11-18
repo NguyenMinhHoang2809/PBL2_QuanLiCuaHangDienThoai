@@ -1,37 +1,119 @@
 #include "Nguoi.h"
+#include "Account.h"
+#include "TienIch.h"
+#include <iostream>
+#include <fstream>
 
-Nguoi::Nguoi() : ID(""), matKhau(""), hoTen("") {}
+using namespace std;
 
-Nguoi::Nguoi(const std::string& id, const std::string& mk, const std::string& ten)
-    : ID(id), matKhau(mk), hoTen(ten) {}
+Nguoi::Nguoi() : ID(""), MatKhau(""), HoTen("") {}
 
-Nguoi::~Nguoi() {
-   
-}
+Nguoi::Nguoi(const string& Id, const string& Mk, const string& Ten)
+    : ID(Id), MatKhau(Mk), HoTen(Ten) {}
 
-std::string Nguoi::getID() const {
+Nguoi::~Nguoi() {}
+
+string Nguoi::GetID() {
     return ID;
 }
 
-std::string Nguoi::getMatKhau() const {
-    return matKhau;
+string Nguoi::GetMatKhau() {
+    return MatKhau;
 }
 
-std::string Nguoi::getHoTen() const {
-    return hoTen;
+string Nguoi::GetHoTen() {
+    return HoTen;
 }
 
-void Nguoi::setID(const std::string& id) {
-    ID = id;
+void Nguoi::SetID(const string& Id) {
+    ID = Id;
 }
 
-void Nguoi::setMatKhau(const std::string& mk) {
-    matKhau = mk;
+void Nguoi::SetMatKhau(const string& Mk) {
+    MatKhau = Mk;
 }
 
-void Nguoi::setHoTen(const std::string& ten) {
-    hoTen = ten;
+void Nguoi::SetHoTen(const string& Ten) {
+    HoTen = Ten;
 }
 
+void Nguoi::XemThongTinCaNhan() {
+    ClearScreen();
+    VeTieuDeForm("THÔNG TIN CÁ NHÂN", "", 58);
 
+    string Mk, Ten;
+    if (DocThongTinTaiKhoan(LayThuMucDuLieu(), ID, Mk, Ten)) {
+        HoTen = Ten;
+    }
 
+    InTruongDaNhapForm("ID",        ID,             58, 16);
+    InTruongDaNhapForm("Họ và tên", HoTen.empty() ? "(Chưa cập nhật)" : HoTen, 58, 16);
+    InTruongDaNhapForm("Vai trò",   LayTenVaiTro(), 58, 16);
+}
+
+void Nguoi::DoiMatKhau() {
+    ClearScreen();
+    VeTieuDeForm("ĐỔI MẬT KHẨU", "(Tài khoản: " + ID + ")", 58);
+
+    const string ThuMuc = LayThuMucDuLieu();
+    string MkTrongFile, TenTrongFile;
+    if (!DocThongTinTaiKhoan(ThuMuc, ID, MkTrongFile, TenTrongFile)) {
+        InThongBaoForm("Không thể đọc dữ liệu tài khoản!", LOAI_LOI);
+        return;
+    }
+
+    string Loi = "";
+    while (true) {
+        string MkHienTai = NhapChuoiForm("Mật khẩu hiện tại", Loi, false, 58, 22);
+        if (MkHienTai != MkTrongFile) {
+            XoaDongTruocForm(1);
+            Loi = "Mật khẩu hiện tại không đúng!";
+            continue;
+        }
+        break;
+    }
+
+    string MkMoi;
+    Loi = "";
+    while (true) {
+        MkMoi = NhapChuoiForm("Mật khẩu mới", Loi, false, 58, 22);
+        if (MkMoi == MAT_KHAU_DA_XOA) {
+            XoaDongTruocForm(1);
+            Loi = "Mật khẩu này không hợp lệ, vui lòng chọn mật khẩu khác!";
+            continue;
+        }
+        if (MkMoi == MkTrongFile) {
+            XoaDongTruocForm(1);
+            Loi = "Mật khẩu mới phải khác mật khẩu hiện tại!";
+            continue;
+        }
+        break;
+    }
+
+    Loi = "";
+    while (true) {
+        string MkXacNhan = NhapChuoiForm("Nhập lại mật khẩu mới", Loi, false, 58, 22);
+        if (MkXacNhan != MkMoi) {
+            XoaDongTruocForm(1);
+            Loi = "Mật khẩu xác nhận không khớp!";
+            continue;
+        }
+        break;
+    }
+
+    ofstream File(ThuMuc + "/" + ID + ".txt", ios::trunc);
+    if (!File.is_open()) {
+        cout << "\n";
+        InThongBaoForm("Không thể cập nhật tài khoản!", LOAI_LOI);
+        return;
+    }
+    File << ID << "\n" << MkMoi << "\n";
+    if (!TenTrongFile.empty() && TenTrongFile != "(Chưa cập nhật)") {
+        File << TenTrongFile << "\n";
+    }
+    File.close();
+
+    MatKhau = MkMoi;
+    cout << "\n";
+    InThongBaoForm("Đổi mật khẩu thành công!", LOAI_THANH_CONG);
+}

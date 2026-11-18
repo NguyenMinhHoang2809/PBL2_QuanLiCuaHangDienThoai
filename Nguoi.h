@@ -3,36 +3,36 @@
 
 #include <string>
 using namespace std;
-// ============================================================
-// Lop co so TRUU TUONG (Abstract Base Class) cho toan bo he thong nguoi dung.
-// Khong the khoi tao truc tiep vi co ham thuan ao hienThiMenu().
-// Cac lop dan xuat: ChuCuaHang, NhanVienBanHang, KhachHang
-// ============================================================
+
 class Nguoi {
 protected:
-    std::string ID;
-    std::string matKhau;
-    std::string hoTen;
+    string ID;
+    string MatKhau;
+    string HoTen;
+
+    // ----- Chuc nang DUNG CHUNG (lop con goi trong menu cua minh) -----
+    void XemThongTinCaNhan();
+    void DoiMatKhau();
+
+    // ----- Ham thuan ao: moi lop con cho biet thong tin vai tro -----
+    virtual string LayThuMucDuLieu() = 0;
+    virtual string LayTenVaiTro() = 0;
 
 public:
     Nguoi();
-    Nguoi(const std::string& id, const std::string& mk, const std::string& ten = "");
-
-    // Destructor ao - BAT BUOC de giai phong dung lop dan xuat khi
-    // xoa doi tuong thong qua con tro lop co so (Nguoi*)
+    Nguoi(const string& Id, const string& Mk, const string& Ten = "");
     virtual ~Nguoi();
 
     // ----- Getter / Setter -----
-    std::string getID() const;
-    std::string getMatKhau() const;
-    std::string getHoTen() const;
-    void setID(const std::string& id);
-    void setMatKhau(const std::string& mk);
-    void setHoTen(const std::string& ten);
+    string GetID();
+    string GetMatKhau();
+    string GetHoTen();
+    void SetID(const string& Id);
+    void SetMatKhau(const string& Mk);
+    void SetHoTen(const string& Ten);
 
     // ----- Ham thuan ao (Pure Virtual Function) -----
-    // Moi lop con BAT BUOC phai hien thuc lai theo dac thu vai tro cua minh
-    virtual void hienThiMenu() = 0;
+    virtual void HienThiMenu() = 0;
 };
 
 #endif // NGUOI_H

@@ -6,85 +6,77 @@
 #include <iomanip>
 
 using namespace std;
-namespace fs = std::filesystem;
+namespace fs = filesystem;
 
-HoaDon::HoaDon() : maHoaDon(""), maKhachHang(""), maNhanVien(""), ngayLap(""), tongTien(0), doanhThu(0) {}
+HoaDon::HoaDon() : MaHoaDon(""), MaKhachHang(""), MaNhanVien(""), NgayLap(""), TongTien(0), DoanhThu(0) {}
 
-HoaDon::HoaDon(string maHoaDon, string maKhachHang, string maNhanVien, string ngayLap,
-               double tongTien, double doanhThu, const vector<string>& dsSanPham)
-    : maHoaDon(maHoaDon), maKhachHang(maKhachHang), maNhanVien(maNhanVien),
-      ngayLap(ngayLap), tongTien(tongTien), doanhThu(doanhThu), danhSachSanPham(dsSanPham) {}
+HoaDon::HoaDon(string MaHoaDon, string MaKhachHang, string MaNhanVien, string NgayLap,
+               double TongTien, double DoanhThu, const vector<string>& DsSanPham)
+    : MaHoaDon(MaHoaDon), MaKhachHang(MaKhachHang), MaNhanVien(MaNhanVien),
+      NgayLap(NgayLap), TongTien(TongTien), DoanhThu(DoanhThu), DanhSachSanPham(DsSanPham) {}
 
 // ----- Getter -----
-string HoaDon::getMaHoaDon() const { return maHoaDon; }
-string HoaDon::getMaKhachHang() const { return maKhachHang; }
-string HoaDon::getMaNhanVien() const { return maNhanVien; }
-string HoaDon::getNgayLap() const { return ngayLap; }
-double HoaDon::getTongTien() const { return tongTien; }
-double HoaDon::getDoanhThu() const { return doanhThu; }
+string HoaDon::GetMaHoaDon() { return MaHoaDon; }
+string HoaDon::GetMaKhachHang() { return MaKhachHang; }
+string HoaDon::GetMaNhanVien() { return MaNhanVien; }
+string HoaDon::GetNgayLap() { return NgayLap; }
+double HoaDon::GetTongTien() { return TongTien; }
+double HoaDon::GetDoanhThu() { return DoanhThu; }
 
 // ----- Setter -----
-void HoaDon::setMaHoaDon(string maHoaDon) { this->maHoaDon = maHoaDon; }
-void HoaDon::setMaKhachHang(string maKhachHang) { this->maKhachHang = maKhachHang; }
-void HoaDon::setMaNhanVien(string maNhanVien) { this->maNhanVien = maNhanVien; }
-void HoaDon::setNgayLap(string ngayLap) { this->ngayLap = ngayLap; }
-void HoaDon::setTongTien(double tongTien) { this->tongTien = tongTien; }
-void HoaDon::setDoanhThu(double doanhThu) { this->doanhThu = doanhThu; }
-void HoaDon::themSanPham(const string& moTaSanPham) { danhSachSanPham.push_back(moTaSanPham); }
+void HoaDon::SetMaHoaDon(string MaHoaDon) { this->MaHoaDon = MaHoaDon; }
+void HoaDon::SetMaKhachHang(string MaKhachHang) { this->MaKhachHang = MaKhachHang; }
+void HoaDon::SetMaNhanVien(string MaNhanVien) { this->MaNhanVien = MaNhanVien; }
+void HoaDon::SetNgayLap(string NgayLap) { this->NgayLap = NgayLap; }
+void HoaDon::SetTongTien(double TongTien) { this->TongTien = TongTien; }
+void HoaDon::SetDoanhThu(double DoanhThu) { this->DoanhThu = DoanhThu; }
+void HoaDon::ThemSanPham(const string& MoTaSanPham) { DanhSachSanPham.push_back(MoTaSanPham); }
 
-// ------------------------------------------------------------
-// luuFile(): tao thu muc DataHoaDon (neu chua co) va ghi thong tin
-// hoa don ra file DataHoaDon/HD_[maHoaDon].txt
-// ------------------------------------------------------------
-void HoaDon::luuFile() {
-    string thuMuc = "DataHoaDon";
-    fs::create_directories(thuMuc);
+void HoaDon::LuuFile() {
+    string ThuMuc = "DataHoaDon";
+    fs::create_directories(ThuMuc);
 
-    string tenFile = thuMuc + "/HD_" + maHoaDon + ".txt";
+    string TenFile = ThuMuc + "/HD_" + MaHoaDon + ".txt";
 
-    ofstream file(tenFile);
-    if (!file.is_open()) {
+    ofstream File(TenFile);
+    if (!File.is_open()) {
         cout << "\n";
-        inThongBaoForm("Không thể tạo file hóa đơn!", LOAI_LOI);
+        InThongBaoForm("Không thể tạo file hóa đơn!", LOAI_LOI);
         return;
     }
 
-    file << "Ma Hoa Don: HD_" << maHoaDon << "\n";
-    file << "Ma Khach Hang: " << maKhachHang << "\n";
-    file << "Ma Nhan Vien: " << maNhanVien << "\n";
-    file << "Ngay Lap: " << ngayLap << "\n";
-    if (!danhSachSanPham.empty()) {
-        file << "So Luong: " << danhSachSanPham.size() << "\n";
+    File << "Ma Hoa Don: HD_" << MaHoaDon << "\n";
+    File << "Ma Khach Hang: " << MaKhachHang << "\n";
+    File << "Ma Nhan Vien: " << MaNhanVien << "\n";
+    File << "Ngay Lap: " << NgayLap << "\n";
+    if (!DanhSachSanPham.empty()) {
+        File << "So Luong: " << DanhSachSanPham.size() << "\n";
     }
-    file << fixed << setprecision(0);
-    file << "Tong Tien: " << tongTien << "\n";
-    file << "Doanh Thu: " << doanhThu << "\n";
-    for (const string& sp : danhSachSanPham) {
-        file << "San Pham: " << sp << "\n";
+    File << fixed << setprecision(0);
+    File << "Tong Tien: " << TongTien << "\n";
+    File << "Doanh Thu: " << DoanhThu << "\n";
+    for (const string& Sp : DanhSachSanPham) {
+        File << "San Pham: " << Sp << "\n";
     }
-    file.close();
+    File.close();
 
     cout << "\n";
-    inThongBaoForm("Đã lưu hóa đơn thành công: " + tenFile, LOAI_THANH_CONG);
+    InThongBaoForm("Đã lưu hóa đơn thành công: " + TenFile, LOAI_THANH_CONG);
 }
 
-// ------------------------------------------------------------
-// inHoaDon(): doc lai chinh file DataHoaDon/HD_[maHoaDon].txt va in
-// noi dung trong khung phang can giua man hinh.
-// ------------------------------------------------------------
-void HoaDon::inHoaDon() {
-    string tenFile = "DataHoaDon/HD_" + maHoaDon + ".txt";
+void HoaDon::InHoaDon() {
+    string TenFile = "DataHoaDon/HD_" + MaHoaDon + ".txt";
 
-    ifstream file(tenFile);
-    if (!file.is_open()) {
-        inThongBaoForm("Không tìm thấy hóa đơn " + tenFile + "!", LOAI_LOI);
+    ifstream File(TenFile);
+    if (!File.is_open()) {
+        InThongBaoForm("Không tìm thấy hóa đơn " + TenFile + "!", LOAI_LOI);
         return;
     }
 
-    veTieuDeForm("NỘI DUNG HÓA ĐƠN", "", 58);
-    string dong;
-    while (getline(file, dong)) {
-        inDongTrongKhungForm(dong, 58);
+    VeTieuDeForm("NỘI DUNG HÓA ĐƠN", "", 58);
+    string Dong;
+    while (getline(File, Dong)) {
+        InDongTrongKhungForm(Dong, 58);
     }
-    file.close();
+    File.close();
 }

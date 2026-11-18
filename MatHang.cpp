@@ -3,28 +3,28 @@
 
 using namespace std;
 
-MatHang::MatHang() : maSP(""), tenSP(""), giaNhap(0), giaBan(0) {}
+MatHang::MatHang() : MaSP(""), TenSP(""), GiaNhap(0), GiaBan(0) {}
 
-MatHang::MatHang(string maSP, string tenSP, double giaNhap, double giaBan)
-    : maSP(maSP), tenSP(tenSP), giaNhap(giaNhap), giaBan(giaBan) {}
+MatHang::MatHang(string MaSP, string TenSP, double GiaNhap, double GiaBan)
+    : MaSP(MaSP), TenSP(TenSP), GiaNhap(GiaNhap), GiaBan(GiaBan) {}
 
 MatHang::~MatHang() {}
 
 // ----- Getter -----
-string MatHang::getMaSP() const { return maSP; }
-string MatHang::getTenSP() const { return tenSP; }
-double MatHang::getGiaNhap() const { return giaNhap; }
-double MatHang::getGiaBan() const { return giaBan; }
+string MatHang::GetMaSP() { return MaSP; }
+string MatHang::GetTenSP() { return TenSP; }
+double MatHang::GetGiaNhap() { return GiaNhap; }
+double MatHang::GetGiaBan() { return GiaBan; }
 
 // ----- Setter -----
-void MatHang::setMaSP(string maSP) { this->maSP = maSP; }
-void MatHang::setTenSP(string tenSP) { this->tenSP = tenSP; }
-void MatHang::setGiaNhap(double giaNhap) { this->giaNhap = giaNhap; }
-void MatHang::setGiaBan(double giaBan) { this->giaBan = giaBan; }
+void MatHang::SetMaSP(string MaSP) { this->MaSP = MaSP; }
+void MatHang::SetTenSP(string TenSP) { this->TenSP = TenSP; }
+void MatHang::SetGiaNhap(double GiaNhap) { this->GiaNhap = GiaNhap; }
+void MatHang::SetGiaBan(double GiaBan) { this->GiaBan = GiaBan; }
 
-void MatHang::hienThiThongTin() {
-    cout << "Ma SP   : " << maSP << "\n";
-    cout << "Ten SP  : " << tenSP << "\n";
-    cout << "Gia Nhap: " << giaNhap << "\n";
-    cout << "Gia Ban : " << giaBan << "\n";
+void MatHang::HienThiThongTin() {
+    cout << "Ma SP   : " << MaSP << "\n";
+    cout << "Ten SP  : " << TenSP << "\n";
+    cout << "Gia Nhap: " << GiaNhap << "\n";
+    cout << "Gia Ban : " << GiaBan << "\n";
 }

@@ -5,38 +5,30 @@
 #include <string>
 using namespace std;
 
-// ============================================================
-// Lop co so MatHang - dai dien cho mot mat hang bat ky trong kho.
-// Lop dan xuat: DienThoai
-// ============================================================
 class MatHang {
 protected:
-    string maSP;
-    string tenSP;
-    double giaNhap;
-    double giaBan;
-
+    string MaSP;
+    string TenSP;
+    double GiaNhap;
+    double GiaBan;
 public:
     MatHang();
-    MatHang(string maSP, string tenSP, double giaNhap, double giaBan);
+    MatHang(string MaSP, string TenSP, double GiaNhap, double GiaBan);
     virtual ~MatHang();
 
     // ----- Getter -----
-    std::string getMaSP() const;
-    std::string getTenSP() const;
-    double getGiaNhap() const;
-    double getGiaBan() const;
+    string GetMaSP();
+    string GetTenSP();
+    double GetGiaNhap();
+    double GetGiaBan();
 
     // ----- Setter -----
-    void setMaSP(std::string maSP);
-    void setTenSP(std::string tenSP);
-    void setGiaNhap(double giaNhap);
-    void setGiaBan(double giaBan);
+    void SetMaSP(string MaSP);
+    void SetTenSP(string TenSP);
+    void SetGiaNhap(double GiaNhap);
+    void SetGiaBan(double GiaBan);
 
-    // Ham ao - cac lop con co the (nhung khong bat buoc) ghi de lai
-    // de bo sung thong tin rieng (vd: loai san pham)
-    virtual void hienThiThongTin();
+    virtual void HienThiThongTin();
 };
 
 #endif // MATHANG_H
-

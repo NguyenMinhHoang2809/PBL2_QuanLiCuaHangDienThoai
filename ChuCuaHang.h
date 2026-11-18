@@ -3,19 +3,26 @@
 
 #include "Nguoi.h"
 using namespace std;
-// ============================================================
-// Lop ChuCuaHang (Quan Ly) - ke thua Nguoi
-// Quyen han: Nhap hang hoa moi, Tao tai khoan Quan ly / Nhan vien,
-//            Tim kiem & quan ly Nhan vien, Xem bao cao doanh thu
-// ============================================================
+
 class ChuCuaHang : public Nguoi {
+protected:
+    string LayThuMucDuLieu() override;
+    string LayTenVaiTro() override;
+
 public:
     ChuCuaHang();
-    ChuCuaHang(std::string id, std::string mk, std::string hoTen = "");
+    ChuCuaHang(string Id, string Mk, string HoTen = "");
     ~ChuCuaHang() override;
 
-    // Hien thuc lai ham thuan ao cua lop co so Nguoi
-    void hienThiMenu() override;
+    void HienThiMenu() override;
+
+private:
+    void NhapHangHoaMoi();
+    void NhapHangLoatTuFile();
+    void TimKiemThongTinNhanVien();
+    void XemDoanhThuNhanVien();
+    void XemDoanhThuTatCaNhanVien(bool TheoNgay);
+    void VoHieuHoaTaiKhoanNhanVien();
 };
 
 #endif // CHUCUAHANG_H

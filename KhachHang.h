@@ -3,17 +3,21 @@
 
 #include "Nguoi.h"
 using namespace std;
-// ============================================================
-// Lop KhachHang - ke thua Nguoi
-// Quyen han: Xem lich su mua hang (Stack LIFO)
-// ============================================================
+
 class KhachHang : public Nguoi {
+protected:
+    string LayThuMucDuLieu() override;
+    string LayTenVaiTro() override;
+
 public:
     KhachHang();
-    KhachHang(std::string id, std::string mk, std::string hoTen = "");
+    KhachHang(string Id, string Mk, string HoTen = "");
     ~KhachHang() override;
 
-    void hienThiMenu() override;
+    void HienThiMenu() override;
+
+private:
+    void XemLichSuMuaHang();
 };
 
 #endif // KHACHHANG_H

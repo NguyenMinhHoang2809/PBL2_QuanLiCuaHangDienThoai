@@ -6,128 +6,145 @@
 #include <stack>
 
 using namespace std;
-namespace fs = std::filesystem;
+namespace fs = filesystem;
 
 KhachHang::KhachHang() : Nguoi() {}
 
-KhachHang::KhachHang(string id, string mk, string hoTen) : Nguoi(id, mk, hoTen) {}
+KhachHang::KhachHang(string Id, string Mk, string HoTen) : Nguoi(Id, Mk, HoTen) {}
 
 KhachHang::~KhachHang() {}
 
-static string canTraiUTF8(const string& s, int rongCot) {
-    int hienThi = doRongHienThi(s);
-    if (hienThi >= rongCot) return s;
-    return s + string(rongCot - hienThi, ' ');
+string KhachHang::LayThuMucDuLieu() { return "DataKhachHang"; }
+string KhachHang::LayTenVaiTro()    { return "Khách hàng"; }
+
+static string CanTraiUTF8(const string& S, int RongCot) {
+    int HienThi = DoRongHienThi(S);
+    if (HienThi >= RongCot) return S;
+    return S + string(RongCot - HienThi, ' ');
 }
 
-static string catKhoangTrangDau(const string& s) {
-    size_t vt = s.find_first_not_of(" \t");
-    return (vt == string::npos) ? "" : s.substr(vt);
+static string CatKhoangTrangDau(const string& S) {
+    size_t Vt = S.find_first_not_of(" \t");
+    return (Vt == string::npos) ? "" : S.substr(Vt);
 }
 
-void KhachHang::hienThiMenu() {
-    int luaChon;
-    do {
-        const vector<string> cacMuc = { "Xem lịch sử mua hàng", "Đăng xuất" };
-        int chiSo = chonMenu("MENU KHÁCH HÀNG (" + getID() + ")", cacMuc);
-        luaChon = (chiSo == static_cast<int>(cacMuc.size()) - 1) ? 0 : chiSo + 1;
+void KhachHang::XemLichSuMuaHang() {
+    ClearScreen();
+    int RongBang = 72;
+    string ThongTinPhu = "Khách hàng: " + GetID();
+    if (!GetHoTen().empty() && GetHoTen() != "(Chưa cập nhật)") {
+        ThongTinPhu += " - " + GetHoTen();
+    }
+    ThongTinPhu += " (Mới nhất trước - LIFO)";
+    VeTieuDeForm("LỊCH SỬ MUA HÀNG", ThongTinPhu, RongBang);
 
-        try {
-            switch (luaChon) {
-                case 1: {
-                    clearScreen();
-                    int rongBang = 72;
-                    string thongTinPhu = "Khách hàng: " + getID();
-                    if (!getHoTen().empty() && getHoTen() != "(Chưa cập nhật)") {
-                        thongTinPhu += " - " + getHoTen();
+    string ThuMucHoaDon = "DataHoaDon";
+    stack<string> LichSuHoaDon;
+
+    if (fs::exists(ThuMucHoaDon) && fs::is_directory(ThuMucHoaDon)) {
+        for (const auto& Entry : fs::directory_iterator(ThuMucHoaDon)) {
+            if (!Entry.is_regular_file()) continue;
+
+            string DuongDanFile = Entry.path().string();
+            ifstream FileDoc(DuongDanFile);
+            if (!FileDoc.is_open()) continue;
+
+            bool ThuocVeKhachNay = false;
+            string Dong;
+            while (getline(FileDoc, Dong)) {
+                if (Dong.rfind("Ma Khach Hang:", 0) == 0) {
+                    string MaKH = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+                    if (MaKH == GetID()) {
+                        ThuocVeKhachNay = true;
                     }
-                    thongTinPhu += " (Mới nhất trước - LIFO)";
-                    veTieuDeForm("LỊCH SỬ MUA HÀNG", thongTinPhu, rongBang);
-
-                    string thuMucHoaDon = "DataHoaDon";
-                    stack<string> lichSuHoaDon;
-
-                    if (fs::exists(thuMucHoaDon) && fs::is_directory(thuMucHoaDon)) {
-                        for (const auto& entry : fs::directory_iterator(thuMucHoaDon)) {
-                            if (!entry.is_regular_file()) continue;
-
-                            string duongDanFile = entry.path().string();
-                            ifstream fileDoc(duongDanFile);
-                            if (!fileDoc.is_open()) continue;
-
-                            bool thuocVeKhachNay = false;
-                            string dong;
-                            while (getline(fileDoc, dong)) {
-                                if (dong.rfind("Ma Khach Hang:", 0) == 0) {
-                                    string maKH = catKhoangTrangDau(dong.substr(dong.find(":") + 1));
-                                    if (maKH == getID()) {
-                                        thuocVeKhachNay = true;
-                                    }
-                                    break;
-                                }
-                            }
-                            fileDoc.close();
-
-                            if (thuocVeKhachNay) {
-                                lichSuHoaDon.push(duongDanFile);
-                            }
-                        }
-                    }
-
-                    if (lichSuHoaDon.empty()) {
-                        inThongBaoForm("Bạn chưa có hóa đơn mua hàng nào.", LOAI_GHI_CHU);
-                        pauseScreen();
-                        break;
-                    }
-
-                    int leTrai = tinhLeTraiCanGiua(rongBang);
-                    string khoangLe(leTrai, ' ');
-
-                    string tieuDeCot = "  " + canTraiUTF8("Mã Hóa đơn", 16)
-                                     + canTraiUTF8("Nhân viên bán", 18)
-                                     + canTraiUTF8("Ngày lập", 16)
-                                     + canTraiUTF8("Tổng tiền (Triệu VNĐ)", 20);
-                    cout << khoangLe << "\033[48;5;236m\033[93;1m" << canTraiUTF8(tieuDeCot, rongBang) << "\033[0m\n";
-
-                    int stt = 0;
-                    while (!lichSuHoaDon.empty()) {
-                        string duongDanFile = lichSuHoaDon.top();
-                        lichSuHoaDon.pop();
-
-                        ifstream fileDoc(duongDanFile);
-                        if (!fileDoc.is_open()) continue;
-
-                        string dong, maHD = "(không rõ)", maNV = "(không rõ)", ngayLap = "(không rõ)", tongTienStr = "0";
-                        while (getline(fileDoc, dong)) {
-                            if (dong.rfind("Ma Hoa Don:", 0) == 0) {
-                                maHD = catKhoangTrangDau(dong.substr(dong.find(":") + 1));
-                            } else if (dong.rfind("Ma Nhan Vien:", 0) == 0) {
-                                maNV = catKhoangTrangDau(dong.substr(dong.find(":") + 1));
-                            } else if (dong.rfind("Ngay Lap:", 0) == 0) {
-                                ngayLap = catKhoangTrangDau(dong.substr(dong.find(":") + 1));
-                            } else if (dong.rfind("Tong Tien:", 0) == 0) {
-                                tongTienStr = catKhoangTrangDau(dong.substr(dong.find(":") + 1));
-                            }
-                        }
-                        fileDoc.close();
-
-                        string hienThiTien = tongTienStr;
-                        try {
-                            hienThiTien = dinhDangTien(stod(tongTienStr));
-                        } catch (...) {}
-
-                        stt++;
-                        const char* mauNen = (stt % 2 == 1) ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
-                        string dongIn = "  " + canTraiUTF8(maHD, 16)
-                                      + canTraiUTF8(maNV, 18)
-                                      + canTraiUTF8(ngayLap, 16)
-                                      + canTraiUTF8(hienThiTien, 20);
-                        cout << khoangLe << mauNen << canTraiUTF8(dongIn, rongBang) << "\033[0m\n";
-                    }
-
-                    pauseScreen();
                     break;
                 }
+            }
+            FileDoc.close();
+
+            if (ThuocVeKhachNay) {
+                LichSuHoaDon.push(DuongDanFile);
+            }
+        }
+    }
+
+    if (LichSuHoaDon.empty()) {
+        InThongBaoForm("Bạn chưa có hóa đơn mua hàng nào.", LOAI_GHI_CHU);
+        return;
+    }
+
+    int LeTrai = TinhLeTraiCanGiua(RongBang);
+    string KhoangLe(LeTrai, ' ');
+
+    string TieuDeCot = "  " + CanTraiUTF8("Mã Hóa đơn", 16)
+                     + CanTraiUTF8("Nhân viên bán", 18)
+                     + CanTraiUTF8("Ngày lập", 16)
+                     + CanTraiUTF8("Tổng tiền (Triệu VNĐ)", 20);
+    cout << KhoangLe << "\033[48;5;236m\033[93;1m" << CanTraiUTF8(TieuDeCot, RongBang) << "\033[0m\n";
+
+    int Stt = 0;
+    while (!LichSuHoaDon.empty()) {
+        string DuongDanFile = LichSuHoaDon.top();
+        LichSuHoaDon.pop();
+
+        ifstream FileDoc(DuongDanFile);
+        if (!FileDoc.is_open()) continue;
+
+        string Dong, MaHD = "(không rõ)", MaNV = "(không rõ)", NgayLap = "(không rõ)", TongTienStr = "0";
+        while (getline(FileDoc, Dong)) {
+            if (Dong.rfind("Ma Hoa Don:", 0) == 0) {
+                MaHD = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+            } else if (Dong.rfind("Ma Nhan Vien:", 0) == 0) {
+                MaNV = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+            } else if (Dong.rfind("Ngay Lap:", 0) == 0) {
+                NgayLap = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+            } else if (Dong.rfind("Tong Tien:", 0) == 0) {
+                TongTienStr = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+            }
+        }
+        FileDoc.close();
+
+        string HienThiTien = TongTienStr;
+        try {
+            HienThiTien = DinhDangTien(stod(TongTienStr));
+        } catch (...) {}
+
+        Stt++;
+        const char* MauNen = (Stt % 2 == 1) ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
+        string DongIn = "  " + CanTraiUTF8(MaHD, 16)
+                      + CanTraiUTF8(MaNV, 18)
+                      + CanTraiUTF8(NgayLap, 16)
+                      + CanTraiUTF8(HienThiTien, 20);
+        cout << KhoangLe << MauNen << CanTraiUTF8(DongIn, RongBang) << "\033[0m\n";
+    }
+}
+
+void KhachHang::HienThiMenu() {
+    int LuaChon;
+    do {
+        const vector<string> CacMuc = {
+            "Xem lịch sử mua hàng",
+            "Xem thông tin cá nhân",
+            "Đổi mật khẩu",
+            "Đăng xuất"
+        };
+        int ChiSo = ChonMenu("MENU KHÁCH HÀNG (" + GetID() + ")", CacMuc);
+        LuaChon = (ChiSo == static_cast<int>(CacMuc.size()) - 1) ? 0 : ChiSo + 1;
+
+        try {
+            switch (LuaChon) {
+                case 1:
+                    XemLichSuMuaHang();
+                    PauseScreen();
+                    break;
+                case 2:
+                    XemThongTinCaNhan();
+                    PauseScreen();
+                    break;
+                case 3:
+                    DoiMatKhau();
+                    PauseScreen();
+                    break;
                 case 0:
                     break;
                 default:
@@ -136,5 +153,5 @@ void KhachHang::hienThiMenu() {
         } catch (const HuyThaoTac&) {
             // Huy thao tac -> quay lai menu
         }
-    } while (luaChon != 0);
+    } while (LuaChon != 0);
 }
