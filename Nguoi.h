@@ -35,4 +35,4 @@ public:
     virtual void HienThiMenu() = 0;
 };
 
-#endif // NGUOI_H
+#endif // NGUOI_

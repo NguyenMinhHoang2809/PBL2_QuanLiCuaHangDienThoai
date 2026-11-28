@@ -4,6 +4,7 @@
 #include <fstream>
 #include <filesystem>
 #include <iomanip>
+#include <random>
 
 using namespace std;
 namespace fs = filesystem;
@@ -79,4 +80,19 @@ void HoaDon::InHoaDon() {
         InDongTrongKhungForm(Dong, 58);
     }
     File.close();
+}
+
+string HoaDon::TaoMaHoaDonNgauNhien() {
+    string ThuMuc = "DataHoaDon";
+    fs::create_directories(ThuMuc);
+
+    static mt19937 BoSinh(random_device{}());
+    uniform_int_distribution<int> PhanPhoi(100000, 999999);
+
+    while (true) {
+        string MaMoi = to_string(PhanPhoi(BoSinh));
+        if (!fs::exists(ThuMuc + "/HD_" + MaMoi + ".txt")) {
+            return MaMoi;
+        }
+    }
 }

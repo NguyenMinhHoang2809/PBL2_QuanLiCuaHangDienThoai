@@ -1,0 +1,3955 @@
+=== FILE: Account.h === 
+#ifndef ACCOUNT_H
+#define ACCOUNT_H
+
+#include <string>
+using namespace std;
+
+const char* const MAT_KHAU_DA_XOA = "__DELETED_ACCOUNT__";
+
+void TaoAccount(string VaiTroNguoiTao);
+
+bool DocThongTinTaiKhoan(const string& ThuMuc, const string& Id,
+                         string& MatKhauRa, string& HoTenRa);
+
+string LayHoTenTaiKhoan(const string& ThuMuc, const string& Id);
+
+string DangNhap(string& IdOut);
+
+#endif // ACCOUNT_H
+
+=== FILE: ChuCuaHang.h === 
+#ifndef CHUCUAHANG_H
+#define CHUCUAHANG_H
+
+#include "Nguoi.h"
+using namespace std;
+
+class ChuCuaHang : public Nguoi {
+protected:
+    string LayThuMucDuLieu() override;
+    string LayTenVaiTro() override;
+
+public:
+    ChuCuaHang();
+    ChuCuaHang(string Id, string Mk, string HoTen = "");
+    ~ChuCuaHang() override;
+
+    void HienThiMenu() override;
+
+private:
+    void NhapHangHoaMoi();
+    void NhapHangLoatTuFile();
+    void TimKiemThongTinNhanVien();
+    void XemDoanhThuNhanVien();
+    void XemDoanhThuTatCaNhanVien(bool TheoNgay);
+    void VoHieuHoaTaiKhoanNhanVien();
+};
+
+#endif // CHUCUAHANG_H
+
+=== FILE: DienThoai.h === 
+#ifndef DIENTHOAI_H
+#define DIENTHOAI_H
+
+#include "MatHang.h"
+using namespace std;
+
+class DienThoai : public MatHang {
+public:
+    DienThoai();
+    DienThoai(string MaSP, string TenSP, double GiaNhap, double GiaBan);
+    ~DienThoai() override;
+
+    void HienThiThongTin() override;
+};
+
+#endif // DIENTHOAI_H
+
+=== FILE: HoaDon.h === 
+#ifndef HOADON_H
+#define HOADON_H
+
+#include <string>
+#include <vector>
+using namespace std;
+
+class HoaDon {
+private:
+    string MaHoaDon;
+    string MaKhachHang;
+    string MaNhanVien;
+    string NgayLap;
+    double TongTien;
+    double DoanhThu;
+    vector<string> DanhSachSanPham;
+
+public:
+    HoaDon();
+    HoaDon(string MaHoaDon, string MaKhachHang, string MaNhanVien,
+           string NgayLap, double TongTien, double DoanhThu,
+           const vector<string>& DsSanPham = {});
+    // ----- Getter -----
+    string GetMaHoaDon();
+    string GetMaKhachHang();
+    string GetMaNhanVien();
+    string GetNgayLap();
+    double GetTongTien();
+    double GetDoanhThu();
+    // ----- Setter -----
+    void SetMaHoaDon(string MaHoaDon);
+    void SetMaKhachHang(string MaKhachHang);
+    void SetMaNhanVien(string MaNhanVien);
+    void SetNgayLap(string NgayLap);
+    void SetTongTien(double TongTien);
+    void SetDoanhThu(double DoanhThu);
+    void ThemSanPham(const string& MoTaSanPham);
+    void LuuFile();
+    void InHoaDon();
+};
+
+#endif // HOADON_H
+
+=== FILE: KhachHang.h === 
+#ifndef KHACHHANG_H
+#define KHACHHANG_H
+
+#include "Nguoi.h"
+using namespace std;
+
+class KhachHang : public Nguoi {
+protected:
+    string LayThuMucDuLieu() override;
+    string LayTenVaiTro() override;
+public:
+    KhachHang();
+    KhachHang(string Id, string Mk, string HoTen = "");
+    ~KhachHang() override;
+    void HienThiMenu() override;
+
+private:
+    void XemLichSuMuaHang();
+};
+
+#endif // KHACHHANG_H
+
+=== FILE: KhoHang.h === 
+#ifndef KHOHANG_H
+#define KHOHANG_H
+
+#include <string>
+#include <vector>
+using namespace std;
+
+struct LichSuBanMatHang {
+    string MaKhachHang;
+    double GiaBan;
+};
+
+struct ThongTinMatHang {
+    string TenMatHang;
+    string SoSeri;
+    double GiaNhap;
+    double GiaBan;
+    bool DaBan;
+    string MaKhachHangDaMua;
+    vector<LichSuBanMatHang> LichSuBan;
+};
+
+vector<ThongTinMatHang> DocToanBoKhoHang();
+
+void XuatDanhSachKhoHang(bool HienGiaNhap);
+
+void TuVanBanHang();
+
+#endif // KHOHANG_H
+
+=== FILE: MatHang.h === 
+#pragma once
+#ifndef MATHANG_H
+#define MATHANG_H
+
+#include <string>
+using namespace std;
+
+class MatHang {
+protected:
+    string MaSP;
+    string TenSP;
+    double GiaNhap;
+    double GiaBan;
+public:
+    MatHang();
+    MatHang(string MaSP, string TenSP, double GiaNhap, double GiaBan);
+    virtual ~MatHang();
+
+    // ----- Getter -----
+    string GetMaSP();
+    string GetTenSP();
+    double GetGiaNhap();
+    double GetGiaBan();
+
+    // ----- Setter -----
+    void SetMaSP(string MaSP);
+    void SetTenSP(string TenSP);
+    void SetGiaNhap(double GiaNhap);
+    void SetGiaBan(double GiaBan);
+
+    virtual void HienThiThongTin();
+};
+
+#endif // MATHANG_H
+
+=== FILE: Nguoi.h === 
+#ifndef NGUOI_H
+#define NGUOI_H
+
+#include <string>
+using namespace std;
+
+class Nguoi {
+protected:
+    string ID;
+    string MatKhau;
+    string HoTen;
+
+    // ----- Chuc nang DUNG CHUNG (lop con goi trong menu cua minh) -----
+    void XemThongTinCaNhan();
+    void DoiMatKhau();
+
+    // ----- Ham thuan ao: moi lop con cho biet thong tin vai tro -----
+    virtual string LayThuMucDuLieu() = 0;
+    virtual string LayTenVaiTro() = 0;
+
+public:
+    Nguoi();
+    Nguoi(const string& Id, const string& Mk, const string& Ten = "");
+    virtual ~Nguoi();
+
+    // ----- Getter / Setter -----
+    string GetID();
+    string GetMatKhau();
+    string GetHoTen();
+    void SetID(const string& Id);
+    void SetMatKhau(const string& Mk);
+    void SetHoTen(const string& Ten);
+
+    // ----- Ham thuan ao (Pure Virtual Function) -----
+    virtual void HienThiMenu() = 0;
+};
+
+#endif // NGUOI_H
+
+=== FILE: NhanVienBanHang.h === 
+#ifndef NHANVIENBANHANG_H
+#define NHANVIENBANHANG_H
+
+#include "Nguoi.h"
+using namespace std;
+
+class NhanVienBanHang : public Nguoi {
+protected:
+    string LayThuMucDuLieu() override;
+    string LayTenVaiTro() override;
+
+public:
+    NhanVienBanHang();
+    NhanVienBanHang(string Id, string Mk, string HoTen = "");
+    ~NhanVienBanHang() override;
+
+    void HienThiMenu() override;
+
+private:
+    void TimKiemThongTinKhachHang();
+    void LapHoaDonBanHang();
+    void TuVanBanHang();
+};
+
+#endif // NHANVIENBANHANG_H
+
+=== FILE: NhapHangHoa.h === 
+#ifndef NHAPHANGHOA_H
+#define NHAPHANGHOA_H
+using namespace std;
+// ============================================================
+// Chuc nang NHAP HANG HOA MOI - CHI danh cho ChuCuaHang (Quan Ly)
+// Duoc goi tu: ChuCuaHang::hienThiMenu() -> TaoMatHang()
+// ============================================================
+void TaoMatHang();
+
+// ============================================================
+// NHAP HANG LOAT tu mot file .txt - CHI danh cho ChuCuaHang (Quan Ly)
+// Moi dong trong file la 1 thiet bi, dinh dang:
+//     <Ten Mat Hang> <So Seri> <Gia Nhap> <Gia Ban>
+// Vi du: iphone15 a1508 15000000 18000000
+// Cung chap nhan dinh dang phan cach bang dau phay:
+//     iphone 15 Pro,a1508,15000000,18000000
+// ============================================================
+void NhapHangLoatTuFile();
+
+#endif // NHAPHANGHOA_H
+=== FILE: TienIch.h === 
+#ifndef TienIch_H
+#define TienIch_H
+
+#include <string>
+#include <vector>
+using namespace std;
+
+string LayNgayHeThong();
+
+bool TimMatHangTheoSoSeri(const string& SoSeri, string& TenMatHangRa,
+                          double& GiaNhapRa, double& GiaBanRa, bool& DaBanRoi);
+
+void DanhDauMatHangDaBan(const string& SoSeri, const string& MaKhachHang);
+
+bool SoSeriDaTonTai(const string& SoSeri);
+
+string LayDuongDanMatHangTheoSoSeri(const string& SoSeri);
+
+string ChuanHoaTenThuMuc(const string& Ten);
+
+string DinhDangTien(double SoTien);
+
+void ClearScreen();
+
+void PauseScreen();
+
+struct HuyThaoTac {};
+
+int NhapSoNguyen(const string& ThongBao);
+
+double NhapSoThucKhongAm(const string& ThongBao);
+
+void KhoiTaoConsole();
+
+void CaiDatHinhNenWindowsTerminal();
+
+int DoRongHienThi(const string& S);
+
+int LayChieuRongConsole();
+int TinhLeTraiCanGiua(int ChieuRongKhoi);
+
+enum LoaiThongBaoForm {
+    LOAI_THONG_TIN,
+    LOAI_GHI_CHU,
+    LOAI_LOI,
+    LOAI_THANH_CONG
+};
+
+void VeTieuDeForm(const string& TieuDe,
+                  const string& GhiChu = "",
+                  int RongKhung = 56);
+
+void InDongCanGiua(const string& NoiDung, const char* MaMauANSI = "");
+
+void InDongTrongKhungForm(const string& NoiDung,
+                          int RongKhung = 56,
+                          const char* MaMauANSI = "\033[48;5;236m\033[97m");
+
+void InThongBaoForm(const string& NoiDung,
+                    LoaiThongBaoForm Loai = LOAI_THONG_TIN);
+
+void InTruongDaNhapForm(const string& Nhan,
+                        const string& GiaTri,
+                        int RongKhung = 56,
+                        int RongNhan = 22);
+
+string NhapChuoiForm(const string& Nhan,
+                     const string& ThongBaoLoi = "",
+                     bool ChoPhepRong = false,
+                     int RongKhung = 56,
+                     int RongNhan = 22);
+
+void XoaDongTruocForm(int SoDong = 1);
+
+string NhapDongKemThongBaoLoi(const string& NhanDe, const string& ThongBaoLoi);
+
+int ChonMenu(const string& TieuDe, const vector<string>& CacMuc);
+int ChonMenuConsole(const string& TieuDe, const vector<string>& CacMuc);
+
+#endif // TienIch_H
+
+=== FILE: Account.cpp === 
+#include "Account.h"
+#include "TienIch.h"
+#include <iostream>
+#include <fstream>
+#include <filesystem>
+
+using namespace std;
+namespace fs = filesystem;
+
+static void XoaKyTuCuoiDong(string& S) {
+    while (!S.empty() && (S.back() == '\r' || S.back() == '\n')) {
+        S.pop_back();
+    }
+}
+
+bool DocThongTinTaiKhoan(const string& ThuMuc, const string& Id,
+                         string& MatKhauRa, string& HoTenRa) {
+    string TenFile = ThuMuc + "/" + Id + ".txt";
+    if (!fs::exists(TenFile)) return false;
+
+    ifstream File(TenFile);
+    if (!File.is_open()) return false;
+
+    string IdTrongFile;
+    getline(File, IdTrongFile);
+    getline(File, MatKhauRa);
+    if (!getline(File, HoTenRa)) {
+        HoTenRa = "";
+    }
+    File.close();
+
+    XoaKyTuCuoiDong(MatKhauRa);
+    XoaKyTuCuoiDong(HoTenRa);
+
+    size_t Dau = HoTenRa.find_first_not_of(" \t");
+    if (Dau == string::npos) {
+        HoTenRa = "(Chưa cập nhật)";
+    } else {
+        size_t Cuoi = HoTenRa.find_last_not_of(" \t");
+        HoTenRa = HoTenRa.substr(Dau, Cuoi - Dau + 1);
+    }
+    return true;
+}
+
+string LayHoTenTaiKhoan(const string& ThuMuc, const string& Id) {
+    string Mk, HoTen;
+    if (DocThongTinTaiKhoan(ThuMuc, Id, Mk, HoTen)) {
+        return HoTen;
+    }
+    return "(Chưa cập nhật)";
+}
+
+void TaoAccount(string VaiTroNguoiTao) {
+    ClearScreen();
+    string GhiChu = (VaiTroNguoiTao == "NV")
+        ? "(Nhân viên tạo tài khoản Khách hàng - bắt đầu bằng KH_)"
+        : "(Định dạng ID: QL_... hoặc NV_...)";
+    VeTieuDeForm("TẠO TÀI KHOẢN", GhiChu, 56);
+
+    if (VaiTroNguoiTao == "KH") {
+        InThongBaoForm("Khách hàng không có quyền tạo tài khoản!", LOAI_LOI);
+        return;
+    }
+
+    string ID, HoTen, MatKhau, ThuMuc;
+    ID = NhapChuoiForm("Nhập ID", "", false, 56, 16);
+
+    string TienTo = (ID.size() >= 3) ? ID.substr(0, 3) : "";
+
+    if (VaiTroNguoiTao == "QL") {
+        if (TienTo == "QL_") {
+            ThuMuc = "DataQuanLi";
+        } else if (TienTo == "NV_") {
+            ThuMuc = "DataNhanVien";
+        } else if (TienTo == "KH_") {
+            cout << "\n";
+            InThongBaoForm("ID không hợp lệ! Chủ cửa hàng chỉ được tạo tài khoản QL_... hoặc NV_...", LOAI_LOI);
+            return;
+        } else {
+            cout << "\n";
+            InThongBaoForm("ID không hợp lệ! (phải bắt đầu bằng QL_ hoặc NV_)", LOAI_LOI);
+            return;
+        }
+    } else if (VaiTroNguoiTao == "NV") {
+        if (TienTo == "KH_") {
+            ThuMuc = "DataKhachHang";
+        } else {
+            cout << "\n";
+            InThongBaoForm("Nhân viên chỉ được tạo tài khoản Khách hàng (bắt đầu bằng KH_)!", LOAI_LOI);
+            return;
+        }
+    } else {
+        cout << "\n";
+        InThongBaoForm("Vai trò không hợp lệ!", LOAI_LOI);
+        return;
+    }
+
+    fs::create_directories(ThuMuc);
+    string TenFile = ThuMuc + "/" + ID + ".txt";
+
+    bool LaKhoiPhucTaiKhoanDaXoa = false;
+    if (fs::exists(TenFile)) {
+        string MkHienTai, HoTenHienTai;
+        if (DocThongTinTaiKhoan(ThuMuc, ID, MkHienTai, HoTenHienTai)
+            && MkHienTai == MAT_KHAU_DA_XOA) {
+            LaKhoiPhucTaiKhoanDaXoa = true;
+        } else {
+            cout << "\n";
+            InThongBaoForm("ID này đã tồn tại!", LOAI_LOI);
+            return;
+        }
+    }
+
+    HoTen = NhapChuoiForm("Họ và tên", "", false, 56, 16);
+
+    string LoiMatKhau = "";
+    while (true) {
+        MatKhau = NhapChuoiForm("Mật khẩu", LoiMatKhau, false, 56, 16);
+        if (MatKhau == MAT_KHAU_DA_XOA) {
+            XoaDongTruocForm(1);
+            LoiMatKhau = "Mật khẩu này không hợp lệ, vui lòng chọn mật khẩu khác!";
+            continue;
+        }
+        break;
+    }
+
+    ofstream File(TenFile, ios::trunc);
+    File << ID << "\n" << MatKhau << "\n" << HoTen << "\n";
+    File.close();
+
+    cout << "\n";
+    if (LaKhoiPhucTaiKhoanDaXoa) {
+        InThongBaoForm("Đã tạo lại (khôi phục) tài khoản thành công!", LOAI_THANH_CONG);
+    } else {
+        InThongBaoForm("Đã tạo tài khoản thành công!", LOAI_THANH_CONG);
+    }
+}
+
+static string DangNhapNoiBo(string& IdOut) {
+    string ID, ThuMuc, VaiTro, ThongBaoLoi;
+
+    while (true) {
+        ClearScreen();
+        VeTieuDeForm("ĐĂNG NHẬP",
+                     "(ESC hoặc nút Quay lại để trở về | Để trống mật khẩu để đổi ID)",
+                     56);
+
+        if (ID.empty()) {
+            ID = NhapChuoiForm("ID", ThongBaoLoi, true, 56, 16);
+            ThongBaoLoi = "";
+
+            if (ID.empty()) {
+                ThongBaoLoi = "Vui lòng nhập ID!";
+                continue;
+            }
+
+            string TienTo = (ID.size() >= 3) ? ID.substr(0, 3) : "";
+            if (TienTo == "KH_")      { ThuMuc = "DataKhachHang"; VaiTro = "KH"; }
+            else if (TienTo == "NV_") { ThuMuc = "DataNhanVien";  VaiTro = "NV"; }
+            else if (TienTo == "QL_") { ThuMuc = "DataQuanLi";    VaiTro = "QL"; }
+            else {
+                ThongBaoLoi = "ID không hợp lệ! (phải bắt đầu bằng QL_, NV_ hoặc KH_)";
+                ID = "";
+                continue;
+            }
+
+            if (!fs::exists(ThuMuc + "/" + ID + ".txt")) {
+                ThongBaoLoi = "Tài khoản không tồn tại!";
+                ID = "";
+                continue;
+            }
+
+            string MkKiemTra, HoTenKiemTra;
+            if (DocThongTinTaiKhoan(ThuMuc, ID, MkKiemTra, HoTenKiemTra)
+                && MkKiemTra == MAT_KHAU_DA_XOA) {
+                ThongBaoLoi = "Tài khoản này đã bị vô hiệu hóa!";
+                ID = "";
+                continue;
+            }
+        } else {
+            InTruongDaNhapForm("ID", ID, 56, 16);
+        }
+
+        string MatKhau = NhapChuoiForm("Mật khẩu", ThongBaoLoi, true, 56, 16);
+        ThongBaoLoi = "";
+
+        if (MatKhau.empty()) {
+            ID = "";
+            continue;
+        }
+
+        string MkTrongFile, HoTenTrongFile;
+        if (!DocThongTinTaiKhoan(ThuMuc, ID, MkTrongFile, HoTenTrongFile)) {
+            ThongBaoLoi = "Không thể đọc dữ liệu tài khoản!";
+            ID = "";
+            continue;
+        }
+
+        if (MkTrongFile == MAT_KHAU_DA_XOA) {
+            ThongBaoLoi = "Tài khoản này đã bị vô hiệu hóa!";
+            ID = "";
+            continue;
+        }
+
+        if (MkTrongFile != MatKhau) {
+            ThongBaoLoi = "Sai mật khẩu! Vui lòng nhập lại.";
+            continue;
+        }
+
+        IdOut = ID;
+        return VaiTro;
+    }
+}
+
+string DangNhap(string& IdOut) {
+    try {
+        return DangNhapNoiBo(IdOut);
+    } catch (const HuyThaoTac&) {
+        return "";
+    }
+}
+
+=== FILE: ChuCuaHang.cpp === 
+#include "ChuCuaHang.h"
+#include "NhapHangHoa.h"
+#include "Account.h"
+#include "TienIch.h"
+#include "KhoHang.h"
+#include <iostream>
+#include <fstream>
+#include <filesystem>
+#include <iomanip>
+#include <map>
+#include <sstream>
+#include <vector>
+
+using namespace std;
+namespace fs = filesystem;
+
+ChuCuaHang::ChuCuaHang() : Nguoi() {}
+
+ChuCuaHang::ChuCuaHang(string Id, string Mk, string HoTen) : Nguoi(Id, Mk, HoTen) {}
+
+ChuCuaHang::~ChuCuaHang() {}
+
+string ChuCuaHang::LayThuMucDuLieu() { return "DataQuanLi"; }
+string ChuCuaHang::LayTenVaiTro()    { return "Chủ cửa hàng"; }
+
+static string CanTraiUTF8(const string& S, int RongCot) {
+    int HienThi = DoRongHienThi(S);
+    if (HienThi >= RongCot) return S;
+    return S + string(RongCot - HienThi, ' ');
+}
+
+static bool PhanTichNgay(const string& NgayLap, int& Ngay, int& Thang, int& Nam) {
+    size_t ViTriDau = NgayLap.find('-');
+    if (ViTriDau == string::npos) return false;
+
+    size_t ViTriHai = NgayLap.find('-', ViTriDau + 1);
+    if (ViTriHai == string::npos) return false;
+
+    try {
+        Ngay = stoi(NgayLap.substr(0, ViTriDau));
+        Thang = stoi(NgayLap.substr(ViTriDau + 1, ViTriHai - ViTriDau - 1));
+        Nam = stoi(NgayLap.substr(ViTriHai + 1));
+    } catch (...) {
+        return false;
+    }
+    return true;
+}
+
+struct ThongTinHoaDon {
+    string MaHD, MaKH, MaNV, NgayLap;
+    string TongTienStr, DoanhThuStr;
+    double TongTien = 0;
+    double DoanhThu = 0;
+};
+
+static string BoKhoangTrangDau(const string& S) {
+    size_t Vt = S.find_first_not_of(" \t");
+    return (Vt == string::npos) ? "" : S.substr(Vt);
+}
+
+static bool DocHoaDon(const fs::path& DuongDan, ThongTinHoaDon& Hd) {
+    ifstream FileDoc(DuongDan);
+    if (!FileDoc.is_open()) return false;
+
+    string Dong;
+    while (getline(FileDoc, Dong)) {
+        size_t ViTriHaiCham = Dong.find(":");
+        if (ViTriHaiCham == string::npos) continue;
+        string GiaTri = BoKhoangTrangDau(Dong.substr(ViTriHaiCham + 1));
+
+        if (Dong.rfind("Ma Hoa Don:", 0) == 0)          Hd.MaHD = GiaTri;
+        else if (Dong.rfind("Ma Khach Hang:", 0) == 0)  Hd.MaKH = GiaTri;
+        else if (Dong.rfind("Ma Nhan Vien:", 0) == 0)   Hd.MaNV = GiaTri;
+        else if (Dong.rfind("Ngay Lap:", 0) == 0)       Hd.NgayLap = GiaTri;
+        else if (Dong.rfind("Tong Tien:", 0) == 0)      Hd.TongTienStr = GiaTri;
+        else if (Dong.rfind("Doanh Thu:", 0) == 0)      Hd.DoanhThuStr = GiaTri;
+    }
+    FileDoc.close();
+
+    try { if (!Hd.TongTienStr.empty()) Hd.TongTien = stod(Hd.TongTienStr); } catch (...) { Hd.TongTien = 0; }
+    try { if (!Hd.DoanhThuStr.empty()) Hd.DoanhThu = stod(Hd.DoanhThuStr); } catch (...) { Hd.DoanhThu = 0; }
+    return true;
+}
+
+static bool KhopThoiGian(const string& NgayLap, int LocTheo, int NgayLoc, int ThangLoc, int NamLoc) {
+    if (LocTheo != 1 && LocTheo != 2 && LocTheo != 3) return true;
+
+    int Ngay, Thang, Nam;
+    if (!PhanTichNgay(NgayLap, Ngay, Thang, Nam)) return false;
+
+    if (LocTheo == 1) return Ngay == NgayLoc && Thang == ThangLoc && Nam == NamLoc;
+    if (LocTheo == 2) return Thang == ThangLoc && Nam == NamLoc;
+    return Nam == NamLoc;
+}
+
+static int NhapSoTrongKhoang(const string& ThongBao, int NhoNhat, int LonNhat) {
+    string Loi = "";
+    while (true) {
+        string Chuoi = NhapChuoiForm(ThongBao, Loi, false, 58, 22);
+        try {
+            size_t ViTri = 0;
+            int GiaTri = stoi(Chuoi, &ViTri);
+            if (ViTri == Chuoi.size()) {
+                if (GiaTri >= NhoNhat && GiaTri <= LonNhat) return GiaTri;
+                XoaDongTruocForm(1);
+                Loi = "Giá trị phải nằm trong khoảng " + to_string(NhoNhat) + " - " + to_string(LonNhat) + "!";
+                continue;
+            }
+        } catch (...) {}
+
+        XoaDongTruocForm(1);
+        Loi = "Dữ liệu không hợp lệ! Vui lòng nhập số nguyên.";
+    }
+}
+
+void ChuCuaHang::NhapHangHoaMoi() {
+    TaoMatHang();
+}
+
+void ChuCuaHang::NhapHangLoatTuFile() {
+    ::NhapHangLoatTuFile();
+}
+
+void ChuCuaHang::TimKiemThongTinNhanVien() {
+    ClearScreen();
+    VeTieuDeForm("TÌM KIẾM THÔNG TIN NHÂN VIÊN",
+                 "(Nhập ID Nhân viên cần tra cứu, ví dụ: NV_01)",
+                 58);
+
+    string MaNhanVien = NhapChuoiForm("ID Nhân viên", "", false, 58, 20);
+
+    string MatKhauNV, HoTenNV;
+    if (!DocThongTinTaiKhoan("DataNhanVien", MaNhanVien, MatKhauNV, HoTenNV)) {
+        cout << "\n";
+        InThongBaoForm("Không tìm thấy nhân viên với ID này!", LOAI_LOI);
+        return;
+    }
+
+    cout << "\n";
+    InDongTrongKhungForm("THÔNG TIN NHÂN VIÊN", 58, "\033[48;5;236m\033[93;1m");
+    InTruongDaNhapForm("ID Nhân viên", MaNhanVien, 58, 20);
+    InTruongDaNhapForm("Họ và tên",    HoTenNV,    58, 20);
+    InTruongDaNhapForm("Trạng thái",   (MatKhauNV == MAT_KHAU_DA_XOA) ? "Đã bị vô hiệu hóa" : "Đang hoạt động", 58, 20);
+}
+
+void ChuCuaHang::XemDoanhThuNhanVien() {
+    ClearScreen();
+    VeTieuDeForm("DOANH THU & HÓA ĐƠN THEO NHÂN VIÊN",
+                 "(Nhập Mã nhân viên cần tra cứu, ví dụ: NV_01)",
+                 58);
+
+    string MaNhanVien;
+    string Loi = "";
+    while (true) {
+        MaNhanVien = NhapChuoiForm("Nhập Mã nhân viên", Loi, false, 58, 22);
+        if (!fs::exists("DataNhanVien/" + MaNhanVien + ".txt")) {
+            XoaDongTruocForm(1);
+            Loi = "Không tồn tại tài khoản Nhân viên này! Vui lòng nhập lại.";
+            continue;
+        }
+        break;
+    }
+
+    const vector<string> CacMucLoc = {
+        "Ngày cụ thể (dd-mm-yyyy)",
+        "Tháng (mm-yyyy)",
+        "Năm (yyyy)",
+        "Tất cả (không lọc thời gian)",
+        "Quay lại"
+    };
+    int ChiSoLoc = ChonMenu("LỌC BÁO CÁO CỦA " + MaNhanVien + " THEO", CacMucLoc);
+    if (ChiSoLoc == static_cast<int>(CacMucLoc.size()) - 1) throw HuyThaoTac();
+    int LocTheo = ChiSoLoc + 1;
+
+    ClearScreen();
+    string HoTenNV = LayHoTenTaiKhoan("DataNhanVien", MaNhanVien);
+    VeTieuDeForm("HÓA ĐƠN CỦA NHÂN VIÊN " + MaNhanVien,
+                 "Họ và tên: " + HoTenNV,
+                 78);
+
+    int NgayLoc = 0, ThangLoc = 0, NamLoc = 0;
+    if (LocTheo == 1) {
+        NgayLoc  = NhapSoTrongKhoang("Nhập ngày (dd)", 1, 31);
+        ThangLoc = NhapSoTrongKhoang("Nhập tháng (mm)", 1, 12);
+        NamLoc   = NhapSoTrongKhoang("Nhập năm (yyyy)", 1900, 9999);
+        cout << "\n";
+    } else if (LocTheo == 2) {
+        ThangLoc = NhapSoTrongKhoang("Nhập tháng (mm)", 1, 12);
+        NamLoc   = NhapSoTrongKhoang("Nhập năm (yyyy)", 1900, 9999);
+        cout << "\n";
+    } else if (LocTheo == 3) {
+        NamLoc   = NhapSoTrongKhoang("Nhập năm (yyyy)", 1900, 9999);
+        cout << "\n";
+    }
+
+    string ThuMucHoaDon = "DataHoaDon";
+    double TongDoanhThu = 0;
+    double TongDoanhSo = 0;
+    int SoLuongHoaDon = 0;
+
+    int RongBang = 78;
+    int LeTrai = TinhLeTraiCanGiua(RongBang);
+    string KhoangLe(LeTrai, ' ');
+
+    string TieuDeCot = "  " + CanTraiUTF8("Mã HĐ", 12)
+                     + CanTraiUTF8("Khách hàng", 14)
+                     + CanTraiUTF8("Ngày lập", 14)
+                     + CanTraiUTF8("Tổng tiền (Triệu VNĐ)", 18)
+                     + CanTraiUTF8("Doanh thu (Triệu VNĐ)", 18);
+    cout << KhoangLe << "\033[48;5;236m\033[93;1m" << CanTraiUTF8(TieuDeCot, RongBang) << "\033[0m\n";
+
+    if (fs::exists(ThuMucHoaDon) && fs::is_directory(ThuMucHoaDon)) {
+        for (const auto& Entry : fs::directory_iterator(ThuMucHoaDon)) {
+            if (!Entry.is_regular_file()) continue;
+
+            ThongTinHoaDon Hd;
+            if (!DocHoaDon(Entry.path(), Hd)) continue;
+            if (Hd.MaNV != MaNhanVien) continue;
+            if (!KhopThoiGian(Hd.NgayLap, LocTheo, NgayLoc, ThangLoc, NamLoc)) continue;
+
+            SoLuongHoaDon++;
+            const char* MauNen = (SoLuongHoaDon % 2 == 1) ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
+            string Dong = "  " + CanTraiUTF8(Hd.MaHD, 12)
+                        + CanTraiUTF8(Hd.MaKH, 14)
+                        + CanTraiUTF8(Hd.NgayLap, 14)
+                        + CanTraiUTF8(DinhDangTien(Hd.TongTien), 18)
+                        + CanTraiUTF8(DinhDangTien(Hd.DoanhThu), 18);
+            cout << KhoangLe << MauNen << CanTraiUTF8(Dong, RongBang) << "\033[0m\n";
+
+            TongDoanhSo += Hd.TongTien;
+            TongDoanhThu += Hd.DoanhThu;
+        }
+    }
+
+    if (SoLuongHoaDon == 0) {
+        cout << "\n";
+        InThongBaoForm("Không tìm thấy hóa đơn nào phù hợp.", LOAI_GHI_CHU);
+        return;
+    }
+
+    cout << "\n";
+    InTruongDaNhapForm("Số lượng hóa đơn", to_string(SoLuongHoaDon) + " hóa đơn", 78, 22);
+    InTruongDaNhapForm("Tổng doanh số",    DinhDangTien(TongDoanhSo) + " Triệu VNĐ (tổng Giá bán)", 78, 22);
+    InTruongDaNhapForm("Tổng doanh thu",   DinhDangTien(TongDoanhThu) + " Triệu VNĐ (tổng Giá bán - Giá nhập)", 78, 22);
+}
+
+void ChuCuaHang::XemDoanhThuTatCaNhanVien(bool TheoNgay) {
+    ClearScreen();
+    VeTieuDeForm(TheoNgay ? "DOANH THU TẤT CẢ NHÂN VIÊN THEO NGÀY"
+                          : "DOANH THU TẤT CẢ NHÂN VIÊN THEO THÁNG",
+                 "(Nhập thời gian cần thống kê doanh thu)",
+                 72);
+
+    int NgayLoc = 0;
+    if (TheoNgay) NgayLoc = NhapSoTrongKhoang("Nhập ngày (dd)", 1, 31);
+    int ThangLoc = NhapSoTrongKhoang("Nhập tháng (mm)", 1, 12);
+    int NamLoc   = NhapSoTrongKhoang("Nhập năm (yyyy)", 1900, 9999);
+    int LocTheo  = TheoNgay ? 1 : 2;
+
+    struct TongKetNhanVien {
+        int SoHoaDon = 0;
+        double DoanhSo = 0;
+        double DoanhThu = 0;
+    };
+    map<string, TongKetNhanVien> BangTongKet;
+
+    string ThuMucNhanVien = "DataNhanVien";
+    if (fs::exists(ThuMucNhanVien) && fs::is_directory(ThuMucNhanVien)) {
+        for (const auto& Entry : fs::directory_iterator(ThuMucNhanVien)) {
+            if (!Entry.is_regular_file() || Entry.path().extension() != ".txt") continue;
+            BangTongKet[Entry.path().stem().string()];
+        }
+    }
+
+    string ThuMucHoaDon = "DataHoaDon";
+    if (fs::exists(ThuMucHoaDon) && fs::is_directory(ThuMucHoaDon)) {
+        for (const auto& Entry : fs::directory_iterator(ThuMucHoaDon)) {
+            if (!Entry.is_regular_file()) continue;
+
+            ThongTinHoaDon Hd;
+            if (!DocHoaDon(Entry.path(), Hd)) continue;
+            if (Hd.MaNV.empty()) continue;
+            if (!KhopThoiGian(Hd.NgayLap, LocTheo, NgayLoc, ThangLoc, NamLoc)) continue;
+
+            TongKetNhanVien& Tk = BangTongKet[Hd.MaNV];
+            Tk.SoHoaDon++;
+            Tk.DoanhSo += Hd.TongTien;
+            Tk.DoanhThu += Hd.DoanhThu;
+        }
+    }
+
+    ostringstream KyBaoCao;
+    KyBaoCao << setfill('0');
+    if (TheoNgay) KyBaoCao << setw(2) << NgayLoc << "-";
+    KyBaoCao << setw(2) << ThangLoc << "-" << setw(4) << NamLoc;
+
+    cout << "\n";
+    InDongCanGiua(string("KỲ BÁO CÁO: ") + (TheoNgay ? "NGÀY " : "THÁNG ") + KyBaoCao.str(), "\033[93;1m");
+    cout << "\n";
+
+    if (BangTongKet.empty()) {
+        InThongBaoForm("Chưa có nhân viên / hóa đơn nào trong hệ thống.", LOAI_GHI_CHU);
+        return;
+    }
+
+    int RongBang = 72;
+    int LeTrai = TinhLeTraiCanGiua(RongBang);
+    string KhoangLe(LeTrai, ' ');
+
+    string TieuDeCot = "  " + CanTraiUTF8("Mã Nhân viên", 16)
+                     + CanTraiUTF8("Số Hóa đơn", 14)
+                     + CanTraiUTF8("Doanh số (Triệu VNĐ)", 20)
+                     + CanTraiUTF8("Doanh thu (Triệu VNĐ)", 20);
+    cout << KhoangLe << "\033[48;5;236m\033[93;1m" << CanTraiUTF8(TieuDeCot, RongBang) << "\033[0m\n";
+
+    int TongSoHoaDon = 0, DemDong = 0;
+    double TongDoanhSo = 0, TongDoanhThu = 0;
+    for (const auto& Cap : BangTongKet) {
+        DemDong++;
+        const TongKetNhanVien& Tk = Cap.second;
+        const char* MauNen = (DemDong % 2 == 1) ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
+        string Dong = "  " + CanTraiUTF8(Cap.first, 16)
+                    + CanTraiUTF8(to_string(Tk.SoHoaDon), 14)
+                    + CanTraiUTF8(DinhDangTien(Tk.DoanhSo), 20)
+                    + CanTraiUTF8(DinhDangTien(Tk.DoanhThu), 20);
+        cout << KhoangLe << MauNen << CanTraiUTF8(Dong, RongBang) << "\033[0m\n";
+
+        TongSoHoaDon += Tk.SoHoaDon;
+        TongDoanhSo += Tk.DoanhSo;
+        TongDoanhThu += Tk.DoanhThu;
+    }
+
+    string DongTong = "  " + CanTraiUTF8("TỔNG CỘNG", 16)
+                    + CanTraiUTF8(to_string(TongSoHoaDon), 14)
+                    + CanTraiUTF8(DinhDangTien(TongDoanhSo), 20)
+                    + CanTraiUTF8(DinhDangTien(TongDoanhThu), 20);
+    cout << KhoangLe << "\033[48;5;236m\033[92;1m" << CanTraiUTF8(DongTong, RongBang) << "\033[0m\n\n";
+
+    InThongBaoForm("Doanh số = tổng Giá bán  |  Doanh thu = tổng (Giá bán - Giá nhập)", LOAI_GHI_CHU);
+    if (TongSoHoaDon == 0) {
+        InThongBaoForm("Không có hóa đơn nào được lập trong kỳ này.", LOAI_GHI_CHU);
+    }
+}
+
+void ChuCuaHang::VoHieuHoaTaiKhoanNhanVien() {
+    ClearScreen();
+    VeTieuDeForm("VÔ HIỆU HÓA TÀI KHOẢN NHÂN VIÊN",
+                 "(Khóa quyền đăng nhập của nhân viên nhưng vẫn giữ lịch sử hóa đơn)",
+                 58);
+
+    string MaNhanVien;
+    string Loi = "";
+    while (true) {
+        MaNhanVien = NhapChuoiForm("Mã nhân viên cần khóa", Loi, false, 58, 24);
+        if (!fs::exists("DataNhanVien/" + MaNhanVien + ".txt")) {
+            XoaDongTruocForm(1);
+            Loi = "Không tồn tại tài khoản Nhân viên này! Vui lòng nhập lại.";
+            continue;
+        }
+        break;
+    }
+
+    string MatKhauCu, HoTenCu;
+    DocThongTinTaiKhoan("DataNhanVien", MaNhanVien, MatKhauCu, HoTenCu);
+
+    string TenFile = "DataNhanVien/" + MaNhanVien + ".txt";
+    ofstream File(TenFile, ios::trunc);
+    if (!File.is_open()) {
+        cout << "\n";
+        InThongBaoForm("Không thể cập nhật tài khoản này!", LOAI_LOI);
+        return;
+    }
+
+    File << MaNhanVien << "\n" << MAT_KHAU_DA_XOA << "\n";
+    if (!HoTenCu.empty() && HoTenCu != "(Chưa cập nhật)") {
+        File << HoTenCu << "\n";
+    }
+    File.close();
+
+    cout << "\n";
+    InThongBaoForm("Đã vô hiệu hóa tài khoản " + MaNhanVien + " thành công!", LOAI_THANH_CONG);
+}
+
+void ChuCuaHang::HienThiMenu() {
+    int LuaChon;
+    do {
+        const vector<string> CacMuc = {
+            "Nhập hàng hóa mới (1 thiết bị)",
+            "Nhập theo lô hàng trong ngày",
+            "Xuất danh sách kho hàng",
+            "Tạo tài khoản Nhân viên",
+            "Tìm kiếm thông tin Nhân viên",
+            "Xem doanh thu / hóa đơn theo Nhân viên",
+            "Xem doanh thu tất cả Nhân viên theo Ngày",
+            "Xem doanh thu tất cả Nhân viên theo Tháng",
+            "Vô hiệu hóa tài khoản Nhân viên",
+            "Xem thông tin cá nhân",
+            "Đổi mật khẩu",
+            "Đăng xuất"
+        };
+        int ChiSo = ChonMenu("MENU CHỦ CỬA HÀNG (" + GetID() + ")", CacMuc);
+        LuaChon = (ChiSo == static_cast<int>(CacMuc.size()) - 1) ? 0 : ChiSo + 1;
+
+        try {
+            switch (LuaChon) {
+                case 1:
+                    NhapHangHoaMoi();
+                    PauseScreen();
+                    break;
+                case 2:
+                    NhapHangLoatTuFile();
+                    PauseScreen();
+                    break;
+                case 3:
+                    XuatDanhSachKhoHang(true);
+                    PauseScreen();
+                    break;
+                case 4:
+                    TaoAccount("QL");
+                    PauseScreen();
+                    break;
+                case 5:
+                    TimKiemThongTinNhanVien();
+                    PauseScreen();
+                    break;
+                case 6:
+                    XemDoanhThuNhanVien();
+                    PauseScreen();
+                    break;
+                case 7:
+                    XemDoanhThuTatCaNhanVien(true);
+                    PauseScreen();
+                    break;
+                case 8:
+                    XemDoanhThuTatCaNhanVien(false);
+                    PauseScreen();
+                    break;
+                case 9:
+                    VoHieuHoaTaiKhoanNhanVien();
+                    PauseScreen();
+                    break;
+                case 10:
+                    XemThongTinCaNhan();
+                    PauseScreen();
+                    break;
+                case 11:
+                    DoiMatKhau();
+                    PauseScreen();
+                    break;
+                case 0:
+                    break;
+                default:
+                    break;
+            }
+        } catch (const HuyThaoTac&) {
+            // Huy thao tac -> quay lai menu
+        }
+    } while (LuaChon != 0);
+}
+
+=== FILE: DienThoai.cpp === 
+#include "DienThoai.h"
+#include <iostream>
+
+using namespace std;
+
+DienThoai::DienThoai() : MatHang() {}
+
+DienThoai::DienThoai(string MaSP, string TenSP, double GiaNhap, double GiaBan)
+    : MatHang(MaSP, TenSP, GiaNhap, GiaBan) {}
+
+DienThoai::~DienThoai() {}
+
+void DienThoai::HienThiThongTin() {
+    MatHang::HienThiThongTin();
+    cout << "Loai SP : Dien Thoai\n";
+}
+
+=== FILE: HoaDon.cpp === 
+#include "HoaDon.h"
+#include "TienIch.h"
+#include <iostream>
+#include <fstream>
+#include <filesystem>
+#include <iomanip>
+
+using namespace std;
+namespace fs = filesystem;
+
+HoaDon::HoaDon() : MaHoaDon(""), MaKhachHang(""), MaNhanVien(""), NgayLap(""), TongTien(0), DoanhThu(0) {}
+
+HoaDon::HoaDon(string MaHoaDon, string MaKhachHang, string MaNhanVien, string NgayLap,
+               double TongTien, double DoanhThu, const vector<string>& DsSanPham)
+    : MaHoaDon(MaHoaDon), MaKhachHang(MaKhachHang), MaNhanVien(MaNhanVien),
+      NgayLap(NgayLap), TongTien(TongTien), DoanhThu(DoanhThu), DanhSachSanPham(DsSanPham) {}
+
+// ----- Getter -----
+string HoaDon::GetMaHoaDon() { return MaHoaDon; }
+string HoaDon::GetMaKhachHang() { return MaKhachHang; }
+string HoaDon::GetMaNhanVien() { return MaNhanVien; }
+string HoaDon::GetNgayLap() { return NgayLap; }
+double HoaDon::GetTongTien() { return TongTien; }
+double HoaDon::GetDoanhThu() { return DoanhThu; }
+
+// ----- Setter -----
+void HoaDon::SetMaHoaDon(string MaHoaDon) { this->MaHoaDon = MaHoaDon; }
+void HoaDon::SetMaKhachHang(string MaKhachHang) { this->MaKhachHang = MaKhachHang; }
+void HoaDon::SetMaNhanVien(string MaNhanVien) { this->MaNhanVien = MaNhanVien; }
+void HoaDon::SetNgayLap(string NgayLap) { this->NgayLap = NgayLap; }
+void HoaDon::SetTongTien(double TongTien) { this->TongTien = TongTien; }
+void HoaDon::SetDoanhThu(double DoanhThu) { this->DoanhThu = DoanhThu; }
+void HoaDon::ThemSanPham(const string& MoTaSanPham) { DanhSachSanPham.push_back(MoTaSanPham); }
+
+void HoaDon::LuuFile() {
+    string ThuMuc = "DataHoaDon";
+    fs::create_directories(ThuMuc);
+
+    string TenFile = ThuMuc + "/HD_" + MaHoaDon + ".txt";
+
+    ofstream File(TenFile);
+    if (!File.is_open()) {
+        cout << "\n";
+        InThongBaoForm("Không thể tạo file hóa đơn!", LOAI_LOI);
+        return;
+    }
+
+    File << "Ma Hoa Don: HD_" << MaHoaDon << "\n";
+    File << "Ma Khach Hang: " << MaKhachHang << "\n";
+    File << "Ma Nhan Vien: " << MaNhanVien << "\n";
+    File << "Ngay Lap: " << NgayLap << "\n";
+    if (!DanhSachSanPham.empty()) {
+        File << "So Luong: " << DanhSachSanPham.size() << "\n";
+    }
+    File << fixed << setprecision(0);
+    File << "Tong Tien: " << TongTien << "\n";
+    File << "Doanh Thu: " << DoanhThu << "\n";
+    for (const string& Sp : DanhSachSanPham) {
+        File << "San Pham: " << Sp << "\n";
+    }
+    File.close();
+
+    cout << "\n";
+    InThongBaoForm("Đã lưu hóa đơn thành công: " + TenFile, LOAI_THANH_CONG);
+}
+
+void HoaDon::InHoaDon() {
+    string TenFile = "DataHoaDon/HD_" + MaHoaDon + ".txt";
+
+    ifstream File(TenFile);
+    if (!File.is_open()) {
+        InThongBaoForm("Không tìm thấy hóa đơn " + TenFile + "!", LOAI_LOI);
+        return;
+    }
+
+    VeTieuDeForm("NỘI DUNG HÓA ĐƠN", "", 58);
+    string Dong;
+    while (getline(File, Dong)) {
+        InDongTrongKhungForm(Dong, 58);
+    }
+    File.close();
+}
+
+=== FILE: KhachHang.cpp === 
+#include "KhachHang.h"
+#include "TienIch.h"
+#include <iostream>
+#include <fstream>
+#include <filesystem>
+#include <stack>
+
+using namespace std;
+namespace fs = filesystem;
+
+KhachHang::KhachHang() : Nguoi() {}
+
+KhachHang::KhachHang(string Id, string Mk, string HoTen) : Nguoi(Id, Mk, HoTen) {}
+
+KhachHang::~KhachHang() {}
+
+string KhachHang::LayThuMucDuLieu() { return "DataKhachHang"; }
+string KhachHang::LayTenVaiTro()    { return "Khách hàng"; }
+
+static string CanTraiUTF8(const string& S, int RongCot) {
+    int HienThi = DoRongHienThi(S);
+    if (HienThi >= RongCot) return S;
+    return S + string(RongCot - HienThi, ' ');
+}
+
+static string CatKhoangTrangDau(const string& S) {
+    size_t Vt = S.find_first_not_of(" \t");
+    return (Vt == string::npos) ? "" : S.substr(Vt);
+}
+
+void KhachHang::XemLichSuMuaHang() {
+    ClearScreen();
+    int RongBang = 72;
+    string ThongTinPhu = "Khách hàng: " + GetID();
+    if (!GetHoTen().empty() && GetHoTen() != "(Chưa cập nhật)") {
+        ThongTinPhu += " - " + GetHoTen();
+    }
+    ThongTinPhu += " (Mới nhất trước - LIFO)";
+    VeTieuDeForm("LỊCH SỬ MUA HÀNG", ThongTinPhu, RongBang);
+
+    string ThuMucHoaDon = "DataHoaDon";
+    stack<string> LichSuHoaDon;
+
+    if (fs::exists(ThuMucHoaDon) && fs::is_directory(ThuMucHoaDon)) {
+        for (const auto& Entry : fs::directory_iterator(ThuMucHoaDon)) {
+            if (!Entry.is_regular_file()) continue;
+
+            string DuongDanFile = Entry.path().string();
+            ifstream FileDoc(DuongDanFile);
+            if (!FileDoc.is_open()) continue;
+
+            bool ThuocVeKhachNay = false;
+            string Dong;
+            while (getline(FileDoc, Dong)) {
+                if (Dong.rfind("Ma Khach Hang:", 0) == 0) {
+                    string MaKH = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+                    if (MaKH == GetID()) {
+                        ThuocVeKhachNay = true;
+                    }
+                    break;
+                }
+            }
+            FileDoc.close();
+
+            if (ThuocVeKhachNay) {
+                LichSuHoaDon.push(DuongDanFile);
+            }
+        }
+    }
+
+    if (LichSuHoaDon.empty()) {
+        InThongBaoForm("Bạn chưa có hóa đơn mua hàng nào.", LOAI_GHI_CHU);
+        return;
+    }
+
+    int LeTrai = TinhLeTraiCanGiua(RongBang);
+    string KhoangLe(LeTrai, ' ');
+
+    string TieuDeCot = "  " + CanTraiUTF8("Mã Hóa đơn", 16)
+                     + CanTraiUTF8("Nhân viên bán", 18)
+                     + CanTraiUTF8("Ngày lập", 16)
+                     + CanTraiUTF8("Tổng tiền (Triệu VNĐ)", 20);
+    cout << KhoangLe << "\033[48;5;236m\033[93;1m" << CanTraiUTF8(TieuDeCot, RongBang) << "\033[0m\n";
+
+    int Stt = 0;
+    while (!LichSuHoaDon.empty()) {
+        string DuongDanFile = LichSuHoaDon.top();
+        LichSuHoaDon.pop();
+
+        ifstream FileDoc(DuongDanFile);
+        if (!FileDoc.is_open()) continue;
+
+        string Dong, MaHD = "(không rõ)", MaNV = "(không rõ)", NgayLap = "(không rõ)", TongTienStr = "0";
+        while (getline(FileDoc, Dong)) {
+            if (Dong.rfind("Ma Hoa Don:", 0) == 0) {
+                MaHD = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+            } else if (Dong.rfind("Ma Nhan Vien:", 0) == 0) {
+                MaNV = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+            } else if (Dong.rfind("Ngay Lap:", 0) == 0) {
+                NgayLap = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+            } else if (Dong.rfind("Tong Tien:", 0) == 0) {
+                TongTienStr = CatKhoangTrangDau(Dong.substr(Dong.find(":") + 1));
+            }
+        }
+        FileDoc.close();
+
+        string HienThiTien = TongTienStr;
+        try {
+            HienThiTien = DinhDangTien(stod(TongTienStr));
+        } catch (...) {}
+
+        Stt++;
+        const char* MauNen = (Stt % 2 == 1) ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
+        string DongIn = "  " + CanTraiUTF8(MaHD, 16)
+                      + CanTraiUTF8(MaNV, 18)
+                      + CanTraiUTF8(NgayLap, 16)
+                      + CanTraiUTF8(HienThiTien, 20);
+        cout << KhoangLe << MauNen << CanTraiUTF8(DongIn, RongBang) << "\033[0m\n";
+    }
+}
+
+void KhachHang::HienThiMenu() {
+    int LuaChon;
+    do {
+        const vector<string> CacMuc = {
+            "Xem lịch sử mua hàng",
+            "Xem thông tin cá nhân",
+            "Đổi mật khẩu",
+            "Đăng xuất"
+        };
+        int ChiSo = ChonMenu("MENU KHÁCH HÀNG (" + GetID() + ")", CacMuc);
+        LuaChon = (ChiSo == static_cast<int>(CacMuc.size()) - 1) ? 0 : ChiSo + 1;
+
+        try {
+            switch (LuaChon) {
+                case 1:
+                    XemLichSuMuaHang();
+                    PauseScreen();
+                    break;
+                case 2:
+                    XemThongTinCaNhan();
+                    PauseScreen();
+                    break;
+                case 3:
+                    DoiMatKhau();
+                    PauseScreen();
+                    break;
+                case 0:
+                    break;
+                default:
+                    break;
+            }
+        } catch (const HuyThaoTac&) {
+            // Huy thao tac -> quay lai menu
+        }
+    } while (LuaChon != 0);
+}
+
+=== FILE: KhoHang.cpp === 
+#include "KhoHang.h"
+#include "TienIch.h"
+#include <iostream>
+#include <fstream>
+#include <filesystem>
+#include <iomanip>
+#include <algorithm>
+
+using namespace std;
+namespace fs = filesystem;
+
+static string CanTraiUTF8(const string& S, int RongCot) {
+    int HienThi = DoRongHienThi(S);
+    if (HienThi >= RongCot) return S;
+    return S + string(RongCot - HienThi, ' ');
+}
+
+vector<ThongTinMatHang> DocToanBoKhoHang() {
+    vector<ThongTinMatHang> DanhSach;
+    string ThuMucGoc = "DataMatHang";
+
+    if (!fs::exists(ThuMucGoc) || !fs::is_directory(ThuMucGoc)) {
+        return DanhSach;
+    }
+
+    for (const auto& Entry : fs::recursive_directory_iterator(ThuMucGoc)) {
+        if (!Entry.is_regular_file()) continue;
+        if (Entry.path().extension() != ".txt") continue;
+
+        ifstream FileDoc(Entry.path());
+        if (!FileDoc.is_open()) continue;
+
+        ThongTinMatHang Mh;
+        Mh.GiaNhap = 0;
+        Mh.GiaBan = 0;
+        Mh.DaBan = false;
+        Mh.MaKhachHangDaMua = "";
+
+        string Dong, GiaNhapStr = "", GiaBanStr = "";
+        while (getline(FileDoc, Dong)) {
+            string GiaTri;
+            size_t ViTriHai = Dong.find(":");
+            if (ViTriHai != string::npos) {
+                GiaTri = Dong.substr(ViTriHai + 1);
+                size_t Vt = GiaTri.find_first_not_of(" \t");
+                GiaTri = (Vt == string::npos) ? "" : GiaTri.substr(Vt);
+            }
+
+            if (Dong.rfind("Ten Mat Hang:", 0) == 0)              Mh.TenMatHang = GiaTri;
+            else if (Dong.rfind("So Seri:", 0) == 0)              Mh.SoSeri = GiaTri;
+            else if (Dong.rfind("Gia Nhap:", 0) == 0)             GiaNhapStr = GiaTri;
+            else if (Dong.rfind("Gia Ban:", 0) == 0)              GiaBanStr = GiaTri;
+            else if (Dong.rfind("Tinh Trang:", 0) == 0)           Mh.DaBan = (GiaTri == "Da Ban");
+            else if (Dong.rfind("Ma Khach Hang Da Mua:", 0) == 0) Mh.MaKhachHangDaMua = GiaTri;
+            else if (Dong.rfind("Lich Su Ban:", 0) == 0) {
+                LichSuBanMatHang Ls;
+                Ls.GiaBan = 0;
+                size_t ViTriCham = GiaTri.find(';');
+                Ls.MaKhachHang = GiaTri.substr(0, ViTriCham);
+                while (!Ls.MaKhachHang.empty() && (Ls.MaKhachHang.back() == ' ' || Ls.MaKhachHang.back() == '\r')) {
+                    Ls.MaKhachHang.pop_back();
+                }
+                if (ViTriCham != string::npos) {
+                    try { Ls.GiaBan = stod(GiaTri.substr(ViTriCham + 1)); } catch (...) { Ls.GiaBan = 0; }
+                }
+                if (!Ls.MaKhachHang.empty()) Mh.LichSuBan.push_back(Ls);
+            }
+        }
+        FileDoc.close();
+
+        try {
+            if (!GiaNhapStr.empty()) Mh.GiaNhap = stod(GiaNhapStr);
+            if (!GiaBanStr.empty())  Mh.GiaBan = stod(GiaBanStr);
+        } catch (...) {
+            continue;
+        }
+
+        if (Mh.SoSeri.empty()) Mh.SoSeri = Entry.path().stem().string();
+        if (Mh.TenMatHang.empty()) Mh.TenMatHang = "(không rõ)";
+
+        DanhSach.push_back(Mh);
+    }
+
+    return DanhSach;
+}
+
+void XuatDanhSachKhoHang(bool HienGiaNhap) {
+    vector<ThongTinMatHang> DanhSach = DocToanBoKhoHang();
+
+    if (DanhSach.empty()) {
+        ClearScreen();
+        VeTieuDeForm("DANH SÁCH KHO HÀNG");
+        InThongBaoForm("Kho hàng hiện đang rỗng!", LOAI_GHI_CHU);
+        return;
+    }
+
+    const vector<string> CacMuc = {
+        "Giá bán TỪ CAO đến THẤP",
+        "Giá bán TỪ THẤP đến CAO",
+        "Tên mặt hàng (A-Z)",
+        "Chỉ xem hàng CHƯA BÁN (giá từ thấp đến cao)",
+        "Quay lại"
+    };
+    int ChiSo = ChonMenu("SẮP XẾP DANH SÁCH KHO HÀNG THEO", CacMuc);
+    if (ChiSo == static_cast<int>(CacMuc.size()) - 1) throw HuyThaoTac();
+    int KieuSapXep = ChiSo + 1;
+
+    if (KieuSapXep == 4) {
+        vector<ThongTinMatHang> ConHang;
+        for (const auto& Mh : DanhSach) {
+            if (!Mh.DaBan) ConHang.push_back(Mh);
+        }
+        DanhSach = ConHang;
+
+        if (DanhSach.empty()) {
+            ClearScreen();
+            VeTieuDeForm("DANH SÁCH KHO HÀNG");
+            InThongBaoForm("Không còn mặt hàng nào chưa bán trong kho!", LOAI_GHI_CHU);
+            return;
+        }
+    }
+
+    switch (KieuSapXep) {
+        case 1:
+            sort(DanhSach.begin(), DanhSach.end(),
+                 [](const ThongTinMatHang& A, const ThongTinMatHang& B) {
+                     return A.GiaBan > B.GiaBan;
+                 });
+            break;
+        case 3:
+            sort(DanhSach.begin(), DanhSach.end(),
+                 [](const ThongTinMatHang& A, const ThongTinMatHang& B) {
+                     return A.TenMatHang < B.TenMatHang;
+                 });
+            break;
+        case 2:
+        case 4:
+        default:
+            sort(DanhSach.begin(), DanhSach.end(),
+                 [](const ThongTinMatHang& A, const ThongTinMatHang& B) {
+                     return A.GiaBan < B.GiaBan;
+                 });
+            break;
+    }
+
+    ClearScreen();
+    int RongBang = HienGiaNhap ? 94 : 76;
+    VeTieuDeForm("DANH SÁCH KHO HÀNG",
+                 "Tổng số lượng: " + to_string(DanhSach.size()) + " thiết bị",
+                 RongBang);
+
+    int LeTrai = TinhLeTraiCanGiua(RongBang);
+    string KhoangLe(LeTrai, ' ');
+
+    if (HienGiaNhap) {
+        string TieuDeCot = "  " + CanTraiUTF8("STT", 5)
+                         + CanTraiUTF8("Tên mặt hàng", 24)
+                         + CanTraiUTF8("Số Seri", 15)
+                         + CanTraiUTF8("Giá nhập (Triệu VNĐ)", 18)
+                         + CanTraiUTF8("Giá bán (Triệu VNĐ)", 18)
+                         + CanTraiUTF8("Tình trạng", 12);
+        cout << KhoangLe << "\033[48;5;236m\033[93;1m" << CanTraiUTF8(TieuDeCot, RongBang) << "\033[0m\n";
+
+        int Stt = 0;
+        for (const auto& Mh : DanhSach) {
+            Stt++;
+            const char* MauNen = (Stt % 2 == 1) ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
+            string Dong = "  " + CanTraiUTF8(to_string(Stt), 5)
+                        + CanTraiUTF8(Mh.TenMatHang, 24)
+                        + CanTraiUTF8(Mh.SoSeri, 15)
+                        + CanTraiUTF8(DinhDangTien(Mh.GiaNhap), 18)
+                        + CanTraiUTF8(DinhDangTien(Mh.GiaBan), 18)
+                        + CanTraiUTF8(Mh.DaBan ? "Đã bán" : "Chưa bán", 12);
+            cout << KhoangLe << MauNen << CanTraiUTF8(Dong, RongBang) << "\033[0m\n";
+        }
+    } else {
+        string TieuDeCot = "  " + CanTraiUTF8("STT", 5)
+                         + CanTraiUTF8("Tên mặt hàng", 24)
+                         + CanTraiUTF8("Số Seri", 15)
+                         + CanTraiUTF8("Giá bán (Triệu VNĐ)", 18)
+                         + CanTraiUTF8("Tình trạng", 12);
+        cout << KhoangLe << "\033[48;5;236m\033[93;1m" << CanTraiUTF8(TieuDeCot, RongBang) << "\033[0m\n";
+
+        int Stt = 0;
+        for (const auto& Mh : DanhSach) {
+            Stt++;
+            const char* MauNen = (Stt % 2 == 1) ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
+            string Dong = "  " + CanTraiUTF8(to_string(Stt), 5)
+                        + CanTraiUTF8(Mh.TenMatHang, 24)
+                        + CanTraiUTF8(Mh.SoSeri, 15)
+                        + CanTraiUTF8(DinhDangTien(Mh.GiaBan), 18)
+                        + CanTraiUTF8(Mh.DaBan ? "Đã bán" : "Chưa bán", 12);
+            cout << KhoangLe << MauNen << CanTraiUTF8(Dong, RongBang) << "\033[0m\n";
+        }
+    }
+}
+
+void TuVanBanHang() {
+    ClearScreen();
+    vector<ThongTinMatHang> DanhSach = DocToanBoKhoHang();
+
+    VeTieuDeForm("TƯ VẤN BÁN HÀNG",
+                 "(Gợi ý thiết bị chưa bán phù hợp với ngân sách khách hàng)",
+                 58);
+
+    if (DanhSach.empty()) {
+        InThongBaoForm("Kho hàng hiện đang rỗng, không thể tư vấn!", LOAI_LOI);
+        return;
+    }
+
+    double NganSach = NhapSoThucKhongAm("Ngân sách (Triệu VNĐ)");
+
+    vector<ThongTinMatHang> PhuHop;
+    for (const auto& Mh : DanhSach) {
+        if (!Mh.DaBan && Mh.GiaBan <= NganSach) PhuHop.push_back(Mh);
+    }
+
+    if (PhuHop.empty()) {
+        cout << "\n";
+        InThongBaoForm("Rất tiếc, không có sản phẩm nào phù hợp với ngân sách "
+                       + DinhDangTien(NganSach) + " Triệu VNĐ!", LOAI_LOI);
+        return;
+    }
+
+    sort(PhuHop.begin(), PhuHop.end(),
+         [](const ThongTinMatHang& A, const ThongTinMatHang& B) {
+             return A.GiaBan < B.GiaBan;
+         });
+
+    cout << "\n";
+    int RongBang = 94;
+    int LeTrai = TinhLeTraiCanGiua(RongBang);
+    string KhoangLe(LeTrai, ' ');
+
+    InDongCanGiua("Ngân sách: " + DinhDangTien(NganSach) + " Triệu VNĐ  |  Số máy phù hợp: "
+                  + to_string(PhuHop.size()), "\033[92;1m");
+    cout << "\n";
+
+    string TieuDeCot = "  " + CanTraiUTF8("Tiêu chí", 20)
+                     + CanTraiUTF8("Tên mặt hàng", 24)
+                     + CanTraiUTF8("Số Seri", 14)
+                     + CanTraiUTF8("Giá bán (Triệu VNĐ)", 17)
+                     + CanTraiUTF8("Tiết kiệm (Triệu VNĐ)", 17);
+    cout << KhoangLe << "\033[48;5;236m\033[93;1m" << CanTraiUTF8(TieuDeCot, RongBang) << "\033[0m\n";
+
+    auto InDongGoiY = [&](const string& TieuChi, const ThongTinMatHang& Mh, bool DongLe) {
+        const char* MauNen = DongLe ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
+        string Dong = "  " + CanTraiUTF8(TieuChi, 20)
+                    + CanTraiUTF8(Mh.TenMatHang, 24)
+                    + CanTraiUTF8(Mh.SoSeri, 14)
+                    + CanTraiUTF8(DinhDangTien(Mh.GiaBan), 17)
+                    + CanTraiUTF8(DinhDangTien(NganSach - Mh.GiaBan), 17);
+        cout << KhoangLe << MauNen << CanTraiUTF8(Dong, RongBang) << "\033[0m\n";
+    };
+
+    InDongGoiY("1. Tối ưu chi phí", PhuHop.front(), true);
+
+    if (PhuHop.size() >= 3) {
+        InDongGoiY("2. Trung bình", PhuHop[PhuHop.size() / 2], false);
+    }
+
+    if (PhuHop.size() >= 2) {
+        string TenMuc = (PhuHop.size() == 2) ? "2. Tốt nhất" : "3. Tốt nhất";
+        InDongGoiY(TenMuc, PhuHop.back(), PhuHop.size() == 2 ? false : true);
+    }
+}
+
+=== FILE: main.cpp === 
+#include <iostream>
+#include <filesystem>
+#include "Account.h"
+#include "NhapHangHoa.h"
+#include "Nguoi.h"
+#include "ChuCuaHang.h"
+#include "NhanVienBanHang.h"
+#include "KhachHang.h"
+#include "TienIch.h"
+
+using namespace std;
+namespace fs = filesystem;
+
+void KhoiTaoTaiKhoanQuanLyDauTien() {
+    if (!fs::exists("DataQuanLi") || fs::is_empty("DataQuanLi")) {
+        try {
+            TaoAccount("QL");
+            PauseScreen();
+        } catch (const HuyThaoTac&) {
+        }
+    }
+}
+
+Nguoi* TaoNguoiDungTheoVaiTro(const string& VaiTro, const string& Id) {
+    if (VaiTro == "QL") return new ChuCuaHang(Id, "", LayHoTenTaiKhoan("DataQuanLi", Id));
+    if (VaiTro == "NV") return new NhanVienBanHang(Id, "", LayHoTenTaiKhoan("DataNhanVien", Id));
+    if (VaiTro == "KH") return new KhachHang(Id, "", LayHoTenTaiKhoan("DataKhachHang", Id));
+    return nullptr;
+}
+
+int main() {
+    KhoiTaoConsole();
+
+    KhoiTaoTaiKhoanQuanLyDauTien();
+
+    int LuaChon;
+    do {
+        const vector<string> CacMuc = { "Đăng nhập", "Thoát chương trình" };
+        int ChiSo = ChonMenu("HOÀNG CỬU BẢO MOBILE", CacMuc);
+        LuaChon = (ChiSo == static_cast<int>(CacMuc.size()) - 1) ? 0 : ChiSo + 1;
+
+        if (LuaChon == 1) {
+            string Id;
+            string VaiTro = DangNhap(Id);
+
+            if (!VaiTro.empty()) {
+                Nguoi* NguoiDungHienTai = TaoNguoiDungTheoVaiTro(VaiTro, Id);
+
+                if (NguoiDungHienTai != nullptr) {
+                    NguoiDungHienTai->HienThiMenu();
+                    delete NguoiDungHienTai;
+                    NguoiDungHienTai = nullptr;
+                }
+            }
+        } else if (LuaChon != 0) {
+            InThongBaoForm("Lựa chọn không hợp lệ!", LOAI_LOI);
+            PauseScreen();
+        }
+
+    } while (LuaChon != 0);
+
+    ClearScreen();
+    VeTieuDeForm("HOÀNG CỬU BẢO MOBILE", "Cảm ơn quý khách đã sử dụng chương trình!", 56);
+    return 0;
+}
+
+=== FILE: MatHang.cpp === 
+#include "MatHang.h"
+#include <iostream>
+
+using namespace std;
+
+MatHang::MatHang() : MaSP(""), TenSP(""), GiaNhap(0), GiaBan(0) {}
+
+MatHang::MatHang(string MaSP, string TenSP, double GiaNhap, double GiaBan)
+    : MaSP(MaSP), TenSP(TenSP), GiaNhap(GiaNhap), GiaBan(GiaBan) {}
+
+MatHang::~MatHang() {}
+
+// ----- Getter -----
+string MatHang::GetMaSP() { return MaSP; }
+string MatHang::GetTenSP() { return TenSP; }
+double MatHang::GetGiaNhap() { return GiaNhap; }
+double MatHang::GetGiaBan() { return GiaBan; }
+
+// ----- Setter -----
+void MatHang::SetMaSP(string MaSP) { this->MaSP = MaSP; }
+void MatHang::SetTenSP(string TenSP) { this->TenSP = TenSP; }
+void MatHang::SetGiaNhap(double GiaNhap) { this->GiaNhap = GiaNhap; }
+void MatHang::SetGiaBan(double GiaBan) { this->GiaBan = GiaBan; }
+
+void MatHang::HienThiThongTin() {
+    cout << "Ma SP   : " << MaSP << "\n";
+    cout << "Ten SP  : " << TenSP << "\n";
+    cout << "Gia Nhap: " << GiaNhap << "\n";
+    cout << "Gia Ban : " << GiaBan << "\n";
+}
+
+=== FILE: MenuSDL.cpp === 
+#ifdef DUNG_SDL
+
+#define SDL_MAIN_HANDLED
+#include <SDL.h>
+#include <SDL_ttf.h>
+
+#include "TienIch.h"
+#include <iostream>
+#include <string>
+#include <vector>
+#include <cstdlib>
+
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+
+using namespace std;
+
+namespace {
+
+const char* const TEN_DO_AN = "HOÀNG CỬU BẢO MOBILE";
+const int RONG_CUA_SO = 640;
+const int RONG_NUT = 460;
+const int Y_NUT_DAU = 150;
+const int LE_DUOI = 50;
+
+const SDL_Color MAU_NEN_CUA_SO  = { 25, 25, 25, 255 };
+const SDL_Color MAU_NUT_THUONG  = { 55, 55, 55, 255 };
+const SDL_Color MAU_NUT_SANG    = { 255, 220, 0, 255 };
+const SDL_Color MAU_TRANG       = { 255, 255, 255, 255 };
+const SDL_Color MAU_DEN         = { 0, 0, 0, 255 };
+const SDL_Color MAU_TIEU_DE_PHU = { 255, 220, 0, 255 };
+
+SDL_Window*   G_CuaSo = nullptr;
+SDL_Renderer* G_ButVe = nullptr;
+TTF_Font*     G_FontTieuDe = nullptr;
+TTF_Font*     G_FontTieuDePhu = nullptr;
+TTF_Font*     G_FontNut = nullptr;
+TTF_Font*     G_FontGoiY = nullptr;
+bool G_DaThuKhoiTao = false;
+bool G_SanSang = false;
+
+TTF_Font* MoFont(int CoChu, bool Dam) {
+    const char* DsFontDam[]    = { "C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/tahomabd.ttf" };
+    const char* DsFontThuong[] = { "C:/Windows/Fonts/segoeui.ttf",  "C:/Windows/Fonts/arial.ttf",   "C:/Windows/Fonts/tahoma.ttf" };
+    const char** Ds = Dam ? DsFontDam : DsFontThuong;
+    for (int I = 0; I < 3; ++I) {
+        TTF_Font* F = TTF_OpenFont(Ds[I], CoChu);
+        if (F != nullptr) return F;
+    }
+    return nullptr;
+}
+
+void DonDepSDL() {
+    TTF_Font** DsFont[] = { &G_FontTieuDe, &G_FontTieuDePhu, &G_FontNut, &G_FontGoiY };
+    for (TTF_Font** F : DsFont) {
+        if (*F) { TTF_CloseFont(*F); *F = nullptr; }
+    }
+    if (G_ButVe) { SDL_DestroyRenderer(G_ButVe); G_ButVe = nullptr; }
+    if (G_CuaSo) { SDL_DestroyWindow(G_CuaSo); G_CuaSo = nullptr; }
+    if (TTF_WasInit()) TTF_Quit();
+    SDL_Quit();
+}
+
+bool KhoiTaoSDL() {
+    if (G_DaThuKhoiTao) return G_SanSang;
+    G_DaThuKhoiTao = true;
+
+    SDL_SetMainReady();
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        cerr << "[SDL] Khong khoi tao duoc: " << SDL_GetError() << "\n";
+        return false;
+    }
+    if (TTF_Init() != 0) {
+        cerr << "[SDL_ttf] Khong khoi tao duoc: " << TTF_GetError() << "\n";
+        SDL_Quit();
+        return false;
+    }
+
+    G_FontTieuDe    = MoFont(30, true);
+    G_FontTieuDePhu = MoFont(20, true);
+    G_FontNut       = MoFont(18, false);
+    G_FontGoiY      = MoFont(14, false);
+    if (!G_FontTieuDe || !G_FontTieuDePhu || !G_FontNut || !G_FontGoiY) {
+        cerr << "[SDL_ttf] Khong tim thay font chu trong C:/Windows/Fonts\n";
+        DonDepSDL();
+        return false;
+    }
+
+    SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
+    G_CuaSo = SDL_CreateWindow("HOANG CUU BAO MOBILE - PBL2",
+                               SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+                               RONG_CUA_SO, 480, SDL_WINDOW_HIDDEN);
+    if (!G_CuaSo) {
+        cerr << "[SDL] Khong tao duoc cua so: " << SDL_GetError() << "\n";
+        DonDepSDL();
+        return false;
+    }
+
+    G_ButVe = SDL_CreateRenderer(G_CuaSo, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+    if (!G_ButVe) G_ButVe = SDL_CreateRenderer(G_CuaSo, -1, SDL_RENDERER_SOFTWARE);
+    if (!G_ButVe) {
+        cerr << "[SDL] Khong tao duoc renderer: " << SDL_GetError() << "\n";
+        DonDepSDL();
+        return false;
+    }
+
+    atexit(DonDepSDL);
+    G_SanSang = true;
+    return true;
+}
+
+struct VanBan {
+    SDL_Texture* Texture = nullptr;
+    int Rong = 0, Cao = 0;
+};
+
+VanBan TaoVanBan(TTF_Font* Font, const string& NoiDung, SDL_Color Mau) {
+    VanBan Vb;
+    if (NoiDung.empty()) return Vb;
+    SDL_Surface* Be = TTF_RenderUTF8_Blended(Font, NoiDung.c_str(), Mau);
+    if (!Be) return Vb;
+    Vb.Texture = SDL_CreateTextureFromSurface(G_ButVe, Be);
+    Vb.Rong = Be->w;
+    Vb.Cao = Be->h;
+    SDL_FreeSurface(Be);
+    return Vb;
+}
+
+void HuyVanBan(VanBan& Vb) {
+    if (Vb.Texture) SDL_DestroyTexture(Vb.Texture);
+    Vb.Texture = nullptr;
+}
+
+void VeCanGiua(const VanBan& Vb, int TamX, int TamY) {
+    if (!Vb.Texture) return;
+    SDL_Rect ViTri = { TamX - Vb.Rong / 2, TamY - Vb.Cao / 2, Vb.Rong, Vb.Cao };
+    SDL_RenderCopy(G_ButVe, Vb.Texture, nullptr, &ViTri);
+}
+
+void DatMau(SDL_Color M) {
+    SDL_SetRenderDrawColor(G_ButVe, M.r, M.g, M.b, M.a);
+}
+
+} // namespace
+
+int ChonMenu(const string& TieuDe, const vector<string>& CacMuc) {
+    const int SoMuc = static_cast<int>(CacMuc.size());
+    if (SoMuc == 0) return -1;
+    if (!KhoiTaoSDL()) return ChonMenuConsole(TieuDe, CacMuc);
+
+    ClearScreen();
+    cout << "\n  >> Menu \"" << TieuDe << "\" dang hien thi o cua so do hoa...\n" << flush;
+
+    int CaoNut = 46, KhoangCach = 12;
+    SDL_Rect VungManHinh;
+    int CaoCuaSo = Y_NUT_DAU + SoMuc * CaoNut + (SoMuc - 1) * KhoangCach + LE_DUOI;
+    if (SDL_GetDisplayUsableBounds(0, &VungManHinh) == 0 && CaoCuaSo > VungManHinh.h - 40) {
+        CaoNut = 36; KhoangCach = 6;
+        CaoCuaSo = Y_NUT_DAU + SoMuc * CaoNut + (SoMuc - 1) * KhoangCach + LE_DUOI;
+    }
+
+    vector<SDL_Rect> CacNut(SoMuc);
+    for (int I = 0; I < SoMuc; ++I) {
+        CacNut[I] = { (RONG_CUA_SO - RONG_NUT) / 2, Y_NUT_DAU + I * (CaoNut + KhoangCach), RONG_NUT, CaoNut };
+    }
+
+    SDL_SetWindowSize(G_CuaSo, RONG_CUA_SO, CaoCuaSo);
+    SDL_SetWindowPosition(G_CuaSo, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+    SDL_ShowWindow(G_CuaSo);
+    SDL_RaiseWindow(G_CuaSo);
+
+    VanBan VbTenDoAn = TaoVanBan(G_FontTieuDe, TEN_DO_AN, MAU_TRANG);
+    VanBan VbTieuDe  = TaoVanBan(G_FontTieuDePhu, TieuDe, MAU_TIEU_DE_PHU);
+    vector<VanBan> VbThuong(SoMuc), VbSang(SoMuc);
+    for (int I = 0; I < SoMuc; ++I) {
+        VbThuong[I] = TaoVanBan(G_FontNut, CacMuc[I], MAU_TRANG);
+        VbSang[I]   = TaoVanBan(G_FontNut, CacMuc[I], MAU_DEN);
+    }
+
+    auto TimNut = [&](int X, int Y) -> int {
+        SDL_Point Diem = { X, Y };
+        for (int I = 0; I < SoMuc; ++I) {
+            if (SDL_PointInRect(&Diem, &CacNut[I])) return I;
+        }
+        return -1;
+    };
+
+    int ChuotX = 0, ChuotY = 0;
+    SDL_GetMouseState(&ChuotX, &ChuotY);
+    int DangChon = TimNut(ChuotX, ChuotY);
+
+    auto VeManHinh = [&]() {
+        DatMau(MAU_NEN_CUA_SO);
+        SDL_RenderClear(G_ButVe);
+
+        VeCanGiua(VbTenDoAn, RONG_CUA_SO / 2, 50);
+        VeCanGiua(VbTieuDe, RONG_CUA_SO / 2, 98);
+
+        for (int I = 0; I < SoMuc; ++I) {
+            bool Sang = (I == DangChon);
+            DatMau(Sang ? MAU_NUT_SANG : MAU_NUT_THUONG);
+            SDL_RenderFillRect(G_ButVe, &CacNut[I]);
+            DatMau(MAU_TRANG);
+            SDL_RenderDrawRect(G_ButVe, &CacNut[I]);
+            VeCanGiua(Sang ? VbSang[I] : VbThuong[I],
+                      CacNut[I].x + CacNut[I].w / 2, CacNut[I].y + CacNut[I].h / 2);
+        }
+
+        SDL_RenderPresent(G_ButVe);
+    };
+
+    int KetQua = -1;
+    bool CanVeLai = true;
+    while (KetQua < 0) {
+        if (CanVeLai) { VeManHinh(); CanVeLai = false; }
+
+        SDL_Event E;
+        if (!SDL_WaitEvent(&E)) continue;
+
+        switch (E.type) {
+            case SDL_QUIT:
+                KetQua = SoMuc - 1;
+                break;
+            case SDL_WINDOWEVENT:
+                if (E.window.event == SDL_WINDOWEVENT_CLOSE) KetQua = SoMuc - 1;
+                else if (E.window.event == SDL_WINDOWEVENT_EXPOSED) CanVeLai = true;
+                break;
+            case SDL_MOUSEMOTION: {
+                int ViTri = TimNut(E.motion.x, E.motion.y);
+                if (ViTri != DangChon) { DangChon = ViTri; CanVeLai = true; }
+                break;
+            }
+            case SDL_MOUSEBUTTONDOWN:
+                if (E.button.button == SDL_BUTTON_LEFT) {
+                    int ViTri = TimNut(E.button.x, E.button.y);
+                    if (ViTri >= 0) KetQua = ViTri;
+                }
+                break;
+            case SDL_KEYDOWN:
+                switch (E.key.keysym.sym) {
+                    case SDLK_UP:
+                        DangChon = (DangChon <= 0) ? SoMuc - 1 : DangChon - 1;
+                        CanVeLai = true;
+                        break;
+                    case SDLK_DOWN:
+                        DangChon = (DangChon < 0 || DangChon >= SoMuc - 1) ? 0 : DangChon + 1;
+                        CanVeLai = true;
+                        break;
+                    case SDLK_RETURN:
+                    case SDLK_KP_ENTER:
+                        if (DangChon >= 0) KetQua = DangChon;
+                        break;
+                    case SDLK_ESCAPE:
+                        KetQua = SoMuc - 1;
+                        break;
+                    default:
+                        break;
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    HuyVanBan(VbTenDoAn);
+    HuyVanBan(VbTieuDe);
+    for (int I = 0; I < SoMuc; ++I) {
+        HuyVanBan(VbThuong[I]);
+        HuyVanBan(VbSang[I]);
+    }
+
+    SDL_HideWindow(G_CuaSo);
+    SDL_PumpEvents();
+
+#ifdef _WIN32
+    HWND HConsole = GetConsoleWindow();
+    if (HConsole) {
+        ShowWindow(HConsole, SW_RESTORE);
+        SetForegroundWindow(HConsole);
+    }
+    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
+#endif
+    ClearScreen();
+
+    return KetQua;
+}
+
+#endif // DUNG_SDL
+
+=== FILE: Nguoi.cpp === 
+#include "Nguoi.h"
+#include "Account.h"
+#include "TienIch.h"
+#include <iostream>
+#include <fstream>
+
+using namespace std;
+
+Nguoi::Nguoi() : ID(""), MatKhau(""), HoTen("") {}
+
+Nguoi::Nguoi(const string& Id, const string& Mk, const string& Ten)
+    : ID(Id), MatKhau(Mk), HoTen(Ten) {}
+
+Nguoi::~Nguoi() {}
+
+string Nguoi::GetID() {
+    return ID;
+}
+
+string Nguoi::GetMatKhau() {
+    return MatKhau;
+}
+
+string Nguoi::GetHoTen() {
+    return HoTen;
+}
+
+void Nguoi::SetID(const string& Id) {
+    ID = Id;
+}
+
+void Nguoi::SetMatKhau(const string& Mk) {
+    MatKhau = Mk;
+}
+
+void Nguoi::SetHoTen(const string& Ten) {
+    HoTen = Ten;
+}
+
+void Nguoi::XemThongTinCaNhan() {
+    ClearScreen();
+    VeTieuDeForm("THÔNG TIN CÁ NHÂN", "", 58);
+
+    string Mk, Ten;
+    if (DocThongTinTaiKhoan(LayThuMucDuLieu(), ID, Mk, Ten)) {
+        HoTen = Ten;
+    }
+
+    InTruongDaNhapForm("ID",        ID,             58, 16);
+    InTruongDaNhapForm("Họ và tên", HoTen.empty() ? "(Chưa cập nhật)" : HoTen, 58, 16);
+    InTruongDaNhapForm("Vai trò",   LayTenVaiTro(), 58, 16);
+}
+
+void Nguoi::DoiMatKhau() {
+    ClearScreen();
+    VeTieuDeForm("ĐỔI MẬT KHẨU", "(Tài khoản: " + ID + ")", 58);
+
+    const string ThuMuc = LayThuMucDuLieu();
+    string MkTrongFile, TenTrongFile;
+    if (!DocThongTinTaiKhoan(ThuMuc, ID, MkTrongFile, TenTrongFile)) {
+        InThongBaoForm("Không thể đọc dữ liệu tài khoản!", LOAI_LOI);
+        return;
+    }
+
+    string Loi = "";
+    while (true) {
+        string MkHienTai = NhapChuoiForm("Mật khẩu hiện tại", Loi, false, 58, 22);
+        if (MkHienTai != MkTrongFile) {
+            XoaDongTruocForm(1);
+            Loi = "Mật khẩu hiện tại không đúng!";
+            continue;
+        }
+        break;
+    }
+
+    string MkMoi;
+    Loi = "";
+    while (true) {
+        MkMoi = NhapChuoiForm("Mật khẩu mới", Loi, false, 58, 22);
+        if (MkMoi == MAT_KHAU_DA_XOA) {
+            XoaDongTruocForm(1);
+            Loi = "Mật khẩu này không hợp lệ, vui lòng chọn mật khẩu khác!";
+            continue;
+        }
+        if (MkMoi == MkTrongFile) {
+            XoaDongTruocForm(1);
+            Loi = "Mật khẩu mới phải khác mật khẩu hiện tại!";
+            continue;
+        }
+        break;
+    }
+
+    Loi = "";
+    while (true) {
+        string MkXacNhan = NhapChuoiForm("Nhập lại mật khẩu mới", Loi, false, 58, 22);
+        if (MkXacNhan != MkMoi) {
+            XoaDongTruocForm(1);
+            Loi = "Mật khẩu xác nhận không khớp!";
+            continue;
+        }
+        break;
+    }
+
+    ofstream File(ThuMuc + "/" + ID + ".txt", ios::trunc);
+    if (!File.is_open()) {
+        cout << "\n";
+        InThongBaoForm("Không thể cập nhật tài khoản!", LOAI_LOI);
+        return;
+    }
+    File << ID << "\n" << MkMoi << "\n";
+    if (!TenTrongFile.empty() && TenTrongFile != "(Chưa cập nhật)") {
+        File << TenTrongFile << "\n";
+    }
+    File.close();
+
+    MatKhau = MkMoi;
+    cout << "\n";
+    InThongBaoForm("Đổi mật khẩu thành công!", LOAI_THANH_CONG);
+}
+
+=== FILE: NhanVienBanHang.cpp === 
+#include "NhanVienBanHang.h"
+#include "Account.h"
+#include "HoaDon.h"
+#include "TienIch.h"
+#include "KhoHang.h"
+#include <iostream>
+#include <fstream>
+#include <filesystem>
+#include <iomanip>
+#include <set>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+namespace fs = filesystem;
+
+NhanVienBanHang::NhanVienBanHang() : Nguoi() {}
+
+NhanVienBanHang::NhanVienBanHang(string Id, string Mk, string HoTen) : Nguoi(Id, Mk, HoTen) {}
+
+NhanVienBanHang::~NhanVienBanHang() {}
+
+string NhanVienBanHang::LayThuMucDuLieu() { return "DataNhanVien"; }
+string NhanVienBanHang::LayTenVaiTro()    { return "Nhân viên bán hàng"; }
+
+static string CanTraiUTF8(const string& S, int RongCot) {
+    int HienThi = DoRongHienThi(S);
+    if (HienThi >= RongCot) return S;
+    return S + string(RongCot - HienThi, ' ');
+}
+
+static string CatKhoangTrangDauCuoi(const string& S) {
+    size_t Dau = S.find_first_not_of(" \t\r\n");
+    if (Dau == string::npos) return "";
+    size_t Cuoi = S.find_last_not_of(" \t\r\n");
+    return S.substr(Dau, Cuoi - Dau + 1);
+}
+
+void NhanVienBanHang::TimKiemThongTinKhachHang() {
+    ClearScreen();
+    int RongBang = 82;
+    VeTieuDeForm("TÌM KIẾM THÔNG TIN KHÁCH HÀNG",
+                 "(Nhập ID Khách hàng cần tra cứu, ví dụ: KH_01)",
+                 RongBang);
+
+    string MaKhachHang = NhapChuoiForm("ID Khách hàng", "", false, 58, 20);
+
+    string MatKhauKH, HoTenKH;
+    if (!DocThongTinTaiKhoan("DataKhachHang", MaKhachHang, MatKhauKH, HoTenKH)) {
+        cout << "\n";
+        InThongBaoForm("Không tìm thấy khách hàng với ID này!", LOAI_LOI);
+        return;
+    }
+
+    cout << "\n";
+    InDongTrongKhungForm("THÔNG TIN KHÁCH HÀNG", RongBang, "\033[48;5;236m\033[93;1m");
+    InTruongDaNhapForm("ID Khách hàng", MaKhachHang, RongBang, 20);
+    InTruongDaNhapForm("Họ và tên",     HoTenKH,     RongBang, 20);
+
+    struct HoaDonKhachHang {
+        string MaHD;
+        string NgayLap;
+        string MaNV;
+        string SoLuongStr;
+        double TongTien = 0;
+        vector<string> DsSanPham;
+    };
+
+    vector<HoaDonKhachHang> LichSuHoaDon;
+    string ThuMucHoaDon = "DataHoaDon";
+
+    if (fs::exists(ThuMucHoaDon) && fs::is_directory(ThuMucHoaDon)) {
+        for (const auto& Entry : fs::directory_iterator(ThuMucHoaDon)) {
+            if (!Entry.is_regular_file()) continue;
+
+            ifstream FileDoc(Entry.path());
+            if (!FileDoc.is_open()) continue;
+
+            HoaDonKhachHang Hd;
+            Hd.MaHD = "(không rõ)";
+            Hd.NgayLap = "(không rõ)";
+            Hd.MaNV = "(không rõ)";
+            string MaKHTrongFile = "", TongTienStr = "0";
+
+            string Dong;
+            while (getline(FileDoc, Dong)) {
+                if (Dong.rfind("Ma Hoa Don:", 0) == 0) {
+                    Hd.MaHD = CatKhoangTrangDauCuoi(Dong.substr(Dong.find(":") + 1));
+                } else if (Dong.rfind("Ma Khach Hang:", 0) == 0) {
+                    MaKHTrongFile = CatKhoangTrangDauCuoi(Dong.substr(Dong.find(":") + 1));
+                } else if (Dong.rfind("Ma Nhan Vien:", 0) == 0) {
+                    Hd.MaNV = CatKhoangTrangDauCuoi(Dong.substr(Dong.find(":") + 1));
+                } else if (Dong.rfind("Ngay Lap:", 0) == 0) {
+                    Hd.NgayLap = CatKhoangTrangDauCuoi(Dong.substr(Dong.find(":") + 1));
+                } else if (Dong.rfind("So Luong:", 0) == 0) {
+                    Hd.SoLuongStr = CatKhoangTrangDauCuoi(Dong.substr(Dong.find(":") + 1));
+                } else if (Dong.rfind("Tong Tien:", 0) == 0) {
+                    TongTienStr = CatKhoangTrangDauCuoi(Dong.substr(Dong.find(":") + 1));
+                } else if (Dong.rfind("San Pham:", 0) == 0) {
+                    Hd.DsSanPham.push_back(CatKhoangTrangDauCuoi(Dong.substr(Dong.find(":") + 1)));
+                }
+            }
+            FileDoc.close();
+
+            if (MaKHTrongFile == MaKhachHang) {
+                try { Hd.TongTien = stod(TongTienStr); } catch (...) { Hd.TongTien = 0; }
+                if (Hd.SoLuongStr.empty()) {
+                    Hd.SoLuongStr = Hd.DsSanPham.empty() ? "1" : to_string(Hd.DsSanPham.size());
+                }
+                LichSuHoaDon.push_back(Hd);
+            }
+        }
+    }
+
+    struct SanPhamDaMua {
+        string TenMatHang;
+        string SoSeri;
+        double GiaBan;
+    };
+    vector<ThongTinMatHang> TatCaKho = DocToanBoKhoHang();
+    vector<SanPhamDaMua> SpDaMuaTrongKho;
+    for (const auto& Mh : TatCaKho) {
+        if (Mh.DaBan && CatKhoangTrangDauCuoi(Mh.MaKhachHangDaMua) == MaKhachHang) {
+            SpDaMuaTrongKho.push_back({ Mh.TenMatHang, Mh.SoSeri, Mh.GiaBan });
+        }
+        for (const auto& Ls : Mh.LichSuBan) {
+            if (CatKhoangTrangDauCuoi(Ls.MaKhachHang) == MaKhachHang) {
+                SpDaMuaTrongKho.push_back({ Mh.TenMatHang, Mh.SoSeri, Ls.GiaBan });
+            }
+        }
+    }
+
+    cout << "\n";
+    InDongTrongKhungForm("LỊCH SỬ MUA HÀNG CỦA KHÁCH HÀNG", RongBang, "\033[48;5;236m\033[93;1m");
+
+    if (LichSuHoaDon.empty() && SpDaMuaTrongKho.empty()) {
+        cout << "\n";
+        InThongBaoForm("Chưa có lịch sử mua hàng", LOAI_GHI_CHU);
+        return;
+    }
+
+    int LeTrai = TinhLeTraiCanGiua(RongBang);
+    string KhoangLe(LeTrai, ' ');
+
+    double TongChiTieu = 0;
+    bool CoChiTietSanPhamTrongHD = false;
+
+    if (!LichSuHoaDon.empty()) {
+        string TieuDeCot = "  " + CanTraiUTF8("Mã Hóa đơn", 15)
+                         + CanTraiUTF8("Ngày mua", 15)
+                         + CanTraiUTF8("Nhân viên bán", 16)
+                         + CanTraiUTF8("Số lượng", 12)
+                         + CanTraiUTF8("Tổng tiền (Triệu VNĐ)", 22);
+        cout << KhoangLe << "\033[48;5;236m\033[93;1m" << CanTraiUTF8(TieuDeCot, RongBang) << "\033[0m\n";
+
+        int Stt = 0;
+        for (const auto& Hd : LichSuHoaDon) {
+            Stt++;
+            TongChiTieu += Hd.TongTien;
+            const char* MauNen = (Stt % 2 == 1) ? "\033[48;5;235m\033[97m" : "\033[48;5;237m\033[97m";
+            string DongIn = "  " + CanTraiUTF8(Hd.MaHD, 15)
+                          + CanTraiUTF8(Hd.NgayLap, 15)
+                          + CanTraiUTF8(Hd.MaNV, 16)
+                          + CanTraiUTF8(Hd.SoLuongStr, 12)
+                          + CanTraiUTF8(DinhDangTien(Hd.TongTien), 22);
+            cout << KhoangLe << MauNen << CanTraiUTF8(DongIn, RongBang) << "\033[0m\n";
+
+            for (const string& Sp : Hd.DsSanPham) {
+                CoChiTietSanPhamTrongHD = true;
+                InDongTrongKhungForm("   • Sản phẩm: " + Sp, RongBang, "\033[48;5;236m\033[92m");
+            }
+        }
+    }
+
+    if (!CoChiTietSanPhamTrongHD && !SpDaMuaTrongKho.empty()) {
+        cout << "\n";
+        InDongTrongKhungForm("DANH SÁCH SẢN PHẨM ĐÃ MUA", RongBang, "\033[48;5;236m\033[93;1m");
+        for (const auto& Sp : SpDaMuaTrongKho) {
+            InDongTrongKhungForm("  • " + Sp.TenMatHang + "  |  Số Seri: " + Sp.SoSeri
+                                 + "  |  Thành tiền: " + DinhDangTien(Sp.GiaBan) + " Triệu VNĐ",
+                                 RongBang, "\033[48;5;236m\033[92m");
+        }
+    }
+
+    cout << "\n";
+    InTruongDaNhapForm("Tổng số hóa đơn", to_string(LichSuHoaDon.size()) + " hóa đơn", RongBang, 20);
+    InTruongDaNhapForm("Tổng thành tiền", DinhDangTien(TongChiTieu) + " Triệu VNĐ", RongBang, 20);
+}
+
+void NhanVienBanHang::LapHoaDonBanHang() {
+    ClearScreen();
+    VeTieuDeForm("LẬP HÓA ĐƠN BÁN HÀNG",
+                 "(Nhập thông tin khách hàng và Số Seri từng sản phẩm)",
+                 62);
+
+    string MaHoaDon;
+    string Loi = "";
+    while (true) {
+        MaHoaDon = NhapChuoiForm("Nhập Mã hóa đơn", Loi, false, 62, 24);
+        if (fs::exists("DataHoaDon/HD_" + MaHoaDon + ".txt")) {
+            XoaDongTruocForm(1);
+            Loi = "Mã hóa đơn này đã tồn tại! Vui lòng nhập mã khác.";
+            continue;
+        }
+        break;
+    }
+
+    string MaKhachHang;
+    Loi = "";
+    while (true) {
+        MaKhachHang = NhapChuoiForm("Nhập Mã khách hàng", Loi, false, 62, 24);
+        if (!fs::exists("DataKhachHang/" + MaKhachHang + ".txt")) {
+            XoaDongTruocForm(1);
+            Loi = "Không tồn tại thông tin khách hàng này! Vui lòng nhập lại.";
+            continue;
+        }
+        break;
+    }
+
+    double TongTien = 0;
+    double TongDoanhThu = 0;
+    string SoSeri;
+    set<string> DaThemSoSeri;
+    vector<string> DsSanPhamMua;
+
+    cout << "\n";
+    InDongTrongKhungForm("NHẬP SỐ SERI MẶT HÀNG (Nhập 0 để kết thúc và chốt đơn)",
+                         62, "\033[48;5;236m\033[93;1m");
+
+    string LoiSeri = "";
+    do {
+        SoSeri = NhapChuoiForm("Số Seri", LoiSeri, false, 62, 24);
+        LoiSeri = "";
+
+        if (SoSeri == "0") break;
+
+        if (DaThemSoSeri.count(SoSeri) > 0) {
+            XoaDongTruocForm(1);
+            LoiSeri = "Số seri này đã được thêm vào hóa đơn rồi!";
+            continue;
+        }
+
+        string TenMatHang;
+        double GiaNhap, GiaBan;
+        bool DaBanRoi;
+
+        if (TimMatHangTheoSoSeri(SoSeri, TenMatHang, GiaNhap, GiaBan, DaBanRoi)) {
+            if (DaBanRoi) {
+                XoaDongTruocForm(1);
+                LoiSeri = "Sản phẩm (Seri: " + SoSeri + ") đã được bán rồi!";
+                continue;
+            }
+
+            TongTien += GiaBan;
+            TongDoanhThu += (GiaBan - GiaNhap);
+            DaThemSoSeri.insert(SoSeri);
+            DsSanPhamMua.push_back(TenMatHang + " (Seri: " + SoSeri + ") - " + DinhDangTien(GiaBan) + " Triệu VNĐ");
+
+            InDongTrongKhungForm("+ Đã thêm: " + TenMatHang + " | Giá: " + DinhDangTien(GiaBan) + " Triệu VNĐ",
+                                 62, "\033[48;5;236m\033[92m");
+        } else {
+            XoaDongTruocForm(1);
+            LoiSeri = "Không tồn tại số seri '" + SoSeri + "' trong kho!";
+        }
+
+    } while (SoSeri != "0");
+
+    if (TongTien <= 0) {
+        cout << "\n";
+        InThongBaoForm("Hóa đơn chưa có mặt hàng nào, hủy lập hóa đơn!", LOAI_LOI);
+        return;
+    }
+
+    cout << "\n";
+    string NgayLap = NhapChuoiForm("Ngày lập (trống = hôm nay)", "", true, 62, 24);
+    if (NgayLap.empty()) {
+        NgayLap = LayNgayHeThong();
+    }
+
+    HoaDon HoaDonMoi(MaHoaDon, MaKhachHang, GetID(), NgayLap, TongTien, TongDoanhThu, DsSanPhamMua);
+    HoaDonMoi.LuuFile();
+
+    for (const string& Seri : DaThemSoSeri) {
+        DanhDauMatHangDaBan(Seri, MaKhachHang);
+    }
+
+    cout << "\n";
+    InTruongDaNhapForm("Tổng tiền hóa đơn", DinhDangTien(TongTien) + " Triệu VNĐ", 62, 24);
+}
+
+void NhanVienBanHang::TuVanBanHang() {
+    ::TuVanBanHang();
+}
+
+void NhanVienBanHang::HienThiMenu() {
+    int LuaChon;
+    do {
+        const vector<string> CacMuc = {
+            "Tạo tài khoản Khách hàng",
+            "Tìm kiếm thông tin Khách hàng",
+            "Lập hóa đơn bán hàng",
+            "Xuất danh sách kho hàng",
+            "Tư vấn bán hàng (theo ngân sách khách)",
+            "Xem thông tin cá nhân",
+            "Đổi mật khẩu",
+            "Đăng xuất"
+        };
+        int ChiSo = ChonMenu("MENU NHÂN VIÊN BÁN HÀNG (" + GetID() + ")", CacMuc);
+        LuaChon = (ChiSo == static_cast<int>(CacMuc.size()) - 1) ? 0 : ChiSo + 1;
+
+        try {
+            switch (LuaChon) {
+                case 1:
+                    TaoAccount("NV");
+                    PauseScreen();
+                    break;
+                case 2:
+                    TimKiemThongTinKhachHang();
+                    PauseScreen();
+                    break;
+                case 3:
+                    LapHoaDonBanHang();
+                    PauseScreen();
+                    break;
+                case 4:
+                    XuatDanhSachKhoHang(false);
+                    PauseScreen();
+                    break;
+                case 5:
+                    TuVanBanHang();
+                    PauseScreen();
+                    break;
+                case 6:
+                    XemThongTinCaNhan();
+                    PauseScreen();
+                    break;
+                case 7:
+                    DoiMatKhau();
+                    PauseScreen();
+                    break;
+                case 0:
+                    break;
+                default:
+                    break;
+            }
+        } catch (const HuyThaoTac&) {
+            // Huy thao tac -> quay lai menu
+        }
+    } while (LuaChon != 0);
+}
+
+=== FILE: NhapHangHoa.cpp === 
+#include "NhapHangHoa.h"
+#include "TienIch.h"
+#include <iostream>
+#include <fstream>
+#include <filesystem>
+#include <iomanip>
+#include <sstream>
+#include <vector>
+#include <system_error>
+
+using namespace std;
+namespace fs = filesystem;
+
+enum TrangThaiSoSeri { SERI_MOI, SERI_NHAP_LAI, SERI_CON_TRONG_KHO };
+
+static string CatKhoangTrang(const string& S) {
+    size_t Dau = S.find_first_not_of(" \t\r\n");
+    if (Dau == string::npos) return "";
+    size_t Cuoi = S.find_last_not_of(" \t\r\n");
+    return S.substr(Dau, Cuoi - Dau + 1);
+}
+
+static TrangThaiSoSeri KiemTraSoSeri(const string& SoSeri, vector<string>& LichSuBanRa,
+                                     string& DuongDanCuRa) {
+    LichSuBanRa.clear();
+    DuongDanCuRa = LayDuongDanMatHangTheoSoSeri(SoSeri);
+    if (DuongDanCuRa.empty()) return SERI_MOI;
+
+    ifstream FileDoc(DuongDanCuRa);
+    if (!FileDoc.is_open()) return SERI_CON_TRONG_KHO;
+
+    string Dong, TinhTrang, MaKhachHang, GiaBanCu;
+    while (getline(FileDoc, Dong)) {
+        size_t ViTriHaiCham = Dong.find(':');
+        string GiaTri = (ViTriHaiCham == string::npos) ? "" : CatKhoangTrang(Dong.substr(ViTriHaiCham + 1));
+
+        if (Dong.rfind("Tinh Trang:", 0) == 0)                 TinhTrang = GiaTri;
+        else if (Dong.rfind("Ma Khach Hang Da Mua:", 0) == 0)  MaKhachHang = GiaTri;
+        else if (Dong.rfind("Gia Ban:", 0) == 0)               GiaBanCu = GiaTri;
+        else if (Dong.rfind("Lich Su Ban:", 0) == 0) {
+            if (!GiaTri.empty()) LichSuBanRa.push_back(GiaTri);
+        }
+    }
+    FileDoc.close();
+
+    if (TinhTrang != "Da Ban") {
+        LichSuBanRa.clear();
+        return SERI_CON_TRONG_KHO;
+    }
+
+    if (!MaKhachHang.empty()) {
+        LichSuBanRa.push_back(MaKhachHang + "; " + (GiaBanCu.empty() ? "0" : GiaBanCu));
+    }
+    return SERI_NHAP_LAI;
+}
+
+static bool LuuMotMatHang(const string& TenMatHang, const string& SoSeri,
+                           double GiaNhap, double GiaBan,
+                           const vector<string>& LichSuBan = {},
+                           const string& DuongDanCu = "") {
+    string ThuMucCon = "DataMatHang/" + ChuanHoaTenThuMuc(TenMatHang);
+    string TenFile = ThuMucCon + "/" + SoSeri + ".txt";
+
+    fs::create_directories(ThuMucCon);
+    ofstream File(TenFile, ios::trunc);
+    if (!File.is_open()) return false;
+
+    File << "Ten Mat Hang: " << TenMatHang << "\n";
+    File << "So Seri: " << SoSeri << "\n";
+    File << fixed << setprecision(0);
+    File << "Gia Nhap: " << GiaNhap << "\n";
+    File << "Gia Ban: " << GiaBan << "\n";
+    File << "Tinh Trang: Chua Ban\n";
+    File << "Ma Khach Hang Da Mua: \n";
+    for (const string& Ls : LichSuBan) {
+        File << "Lich Su Ban: " << Ls << "\n";
+    }
+    File.close();
+
+    if (!DuongDanCu.empty()) {
+        error_code Ec;
+        if (fs::exists(DuongDanCu, Ec) && !fs::equivalent(DuongDanCu, TenFile, Ec)) {
+            fs::path ThuMucCu = fs::path(DuongDanCu).parent_path();
+            fs::remove(DuongDanCu, Ec);
+            if (fs::exists(ThuMucCu, Ec) && fs::is_empty(ThuMucCu, Ec)) {
+                fs::remove(ThuMucCu, Ec);
+            }
+        }
+    }
+    return true;
+}
+
+void TaoMatHang() {
+    ClearScreen();
+    VeTieuDeForm("NHẬP HÀNG HÓA MỚI",
+                 "(Điền đầy đủ thông tin thiết bị để lưu vào kho)",
+                 58);
+
+    string TenMatHang = NhapChuoiForm("Nhập tên mặt hàng", "", false, 58, 20);
+    string SoSeri     = NhapChuoiForm("Số seri", "", false, 58, 20);
+
+    vector<string> LichSuBan;
+    string DuongDanCu;
+    TrangThaiSoSeri TrangThai = KiemTraSoSeri(SoSeri, LichSuBan, DuongDanCu);
+
+    if (TrangThai == SERI_CON_TRONG_KHO) {
+        cout << "\n";
+        InThongBaoForm("Số seri này đã tồn tại và đang còn trong kho (chưa bán)!", LOAI_LOI);
+        return;
+    }
+    if (TrangThai == SERI_NHAP_LAI) {
+        InThongBaoForm("Máy này đã bán trước đây -> sẽ NHẬP LẠI vào kho (giữ nguyên hóa đơn cũ)", LOAI_GHI_CHU);
+    }
+
+    double GiaNhap = NhapSoThucKhongAm("Giá nhập (Triệu VNĐ)");
+    double GiaBan  = NhapSoThucKhongAm("Giá bán (Triệu VNĐ)");
+
+    if (!LuuMotMatHang(TenMatHang, SoSeri, GiaNhap, GiaBan, LichSuBan, DuongDanCu)) {
+        cout << "\n";
+        InThongBaoForm("Không thể ghi file mặt hàng!", LOAI_LOI);
+        return;
+    }
+
+    cout << "\n";
+    if (TrangThai == SERI_NHAP_LAI) {
+        InThongBaoForm("Đã nhập lại mặt hàng thành công! (Lịch sử hóa đơn cũ được giữ nguyên)", LOAI_THANH_CONG);
+    } else {
+        InThongBaoForm("Đã lưu mặt hàng thành công!", LOAI_THANH_CONG);
+    }
+}
+
+static bool TachDong(const string& Dong, string& TenRa, string& SeriRa,
+                      double& GiaNhapRa, double& GiaBanRa) {
+    string PhanConLai = Dong;
+
+    while (!PhanConLai.empty() &&
+           (PhanConLai.back() == '\r' || PhanConLai.back() == '\n')) {
+        PhanConLai.pop_back();
+    }
+    if (PhanConLai.empty()) return false;
+
+    vector<string> PhanTu;
+
+    if (PhanConLai.find(',') != string::npos) {
+        stringstream Ss(PhanConLai);
+        string O;
+        while (getline(Ss, O, ',')) {
+            size_t Dau = O.find_first_not_of(" \t");
+            size_t Cuoi = O.find_last_not_of(" \t");
+            PhanTu.push_back(Dau == string::npos ? "" : O.substr(Dau, Cuoi - Dau + 1));
+        }
+        if (PhanTu.size() < 4) return false;
+
+        TenRa = PhanTu[0];
+        SeriRa = PhanTu[1];
+        try {
+            GiaNhapRa = stod(PhanTu[2]);
+            GiaBanRa = stod(PhanTu[3]);
+        } catch (...) { return false; }
+    } else {
+        stringstream Ss(PhanConLai);
+        string O;
+        while (Ss >> O) PhanTu.push_back(O);
+        if (PhanTu.size() < 4) return false;
+
+        size_t N = PhanTu.size();
+        SeriRa = PhanTu[N - 3];
+        try {
+            GiaNhapRa = stod(PhanTu[N - 2]);
+            GiaBanRa = stod(PhanTu[N - 1]);
+        } catch (...) { return false; }
+
+        TenRa = "";
+        for (size_t I = 0; I + 3 < N; ++I) {
+            if (!TenRa.empty()) TenRa += " ";
+            TenRa += PhanTu[I];
+        }
+    }
+
+    if (TenRa.empty() || SeriRa.empty()) return false;
+    if (GiaNhapRa < 0 || GiaBanRa < 0) return false;
+    return true;
+}
+
+void NhapHangLoatTuFile() {
+    ClearScreen();
+    string ThuMucNhapHang = "NhapHang";
+    fs::create_directories(ThuMucNhapHang);
+
+    VeTieuDeForm("NHẬP HÀNG LOẠT TỪ FILE",
+                 "(Đặt file .txt / .csv vào thư mục \"NhapHang\" trước khi nhập)",
+                 58);
+
+    InDongTrongKhungForm("Các file dữ liệu hiện có trong thư mục \"" + ThuMucNhapHang + "\":",
+                         58, "\033[48;5;236m\033[93;1m");
+
+    int DemFile = 0;
+    for (const auto& Entry : fs::directory_iterator(ThuMucNhapHang)) {
+        if (!Entry.is_regular_file()) continue;
+        string Duoi = Entry.path().extension().string();
+        if (Duoi == ".txt" || Duoi == ".csv") {
+            InDongTrongKhungForm("  • " + Entry.path().filename().string(), 58);
+            DemFile++;
+        }
+    }
+    if (DemFile == 0) {
+        cout << "\n";
+        InThongBaoForm("Không tìm thấy file .txt/.csv nào trong thư mục \"" + ThuMucNhapHang + "\"!", LOAI_LOI);
+        return;
+    }
+
+    cout << "\n";
+    string TenFile = NhapChuoiForm("Nhập tên file lô hàng", "", false, 58, 22);
+    string DuongDanFile = ThuMucNhapHang + "/" + TenFile;
+
+    if (!fs::exists(DuongDanFile)) {
+        cout << "\n";
+        InThongBaoForm("Không tìm thấy file '" + TenFile + "' trong thư mục \"" + ThuMucNhapHang + "\"!", LOAI_LOI);
+        return;
+    }
+
+    ifstream FileDoc(DuongDanFile);
+    if (!FileDoc.is_open()) {
+        cout << "\n";
+        InThongBaoForm("Không thể mở file '" + TenFile + "'!", LOAI_LOI);
+        return;
+    }
+
+    int SoDongThanhCong = 0, SoDongNhapLai = 0, SoDongLoi = 0, SoDongTrungSeri = 0, SoThuTuDong = 0;
+    string Dong;
+
+    cout << "\n";
+    InDongTrongKhungForm("KẾT QUẢ NHẬP HÀNG LOẠT", 58, "\033[48;5;236m\033[93;1m");
+
+    while (getline(FileDoc, Dong)) {
+        SoThuTuDong++;
+
+        if (Dong.find_first_not_of(" \t\r\n") == string::npos) continue;
+
+        string TenMatHang, SoSeri;
+        double GiaNhap = 0, GiaBan = 0;
+
+        if (!TachDong(Dong, TenMatHang, SoSeri, GiaNhap, GiaBan)) {
+            InDongTrongKhungForm("[Dòng " + to_string(SoThuTuDong) + "] LỖI ĐỊNH DẠNG: " + Dong,
+                                 58, "\033[48;5;236m\033[91m");
+            SoDongLoi++;
+            continue;
+        }
+
+        vector<string> LichSuBan;
+        string DuongDanCu;
+        TrangThaiSoSeri TrangThai = KiemTraSoSeri(SoSeri, LichSuBan, DuongDanCu);
+
+        if (TrangThai == SERI_CON_TRONG_KHO) {
+            InDongTrongKhungForm("[Dòng " + to_string(SoThuTuDong) + "] TRÙNG SỐ SERI '" + SoSeri + "' (còn trong kho) - bỏ qua",
+                                 58, "\033[48;5;236m\033[93m");
+            SoDongTrungSeri++;
+            continue;
+        }
+
+        if (LuuMotMatHang(TenMatHang, SoSeri, GiaNhap, GiaBan, LichSuBan, DuongDanCu)) {
+            if (TrangThai == SERI_NHAP_LAI) {
+                InDongTrongKhungForm("[Dòng " + to_string(SoThuTuDong) + "] NHẬP LẠI: " + TenMatHang + " (Seri: " + SoSeri + ")",
+                                     58, "\033[48;5;236m\033[96m");
+                SoDongNhapLai++;
+            } else {
+                InDongTrongKhungForm("[Dòng " + to_string(SoThuTuDong) + "] OK: " + TenMatHang + " (Seri: " + SoSeri + ")",
+                                     58, "\033[48;5;236m\033[92m");
+                SoDongThanhCong++;
+            }
+        } else {
+            InDongTrongKhungForm("[Dòng " + to_string(SoThuTuDong) + "] Không ghi được file - bỏ qua",
+                                 58, "\033[48;5;236m\033[91m");
+            SoDongLoi++;
+        }
+    }
+    FileDoc.close();
+
+    cout << "\n";
+    InTruongDaNhapForm("Nhập mới",          to_string(SoDongThanhCong) + " thiết bị", 58, 20);
+    InTruongDaNhapForm("Nhập lại (đã bán)", to_string(SoDongNhapLai) + " thiết bị", 58, 20);
+    InTruongDaNhapForm("Trùng số seri",     to_string(SoDongTrungSeri) + " dòng (bỏ qua)", 58, 20);
+    InTruongDaNhapForm("Lỗi định dạng",     to_string(SoDongLoi) + " dòng (bỏ qua)", 58, 20);
+}
+
+=== FILE: TienIch.cpp === 
+#include "TienIch.h"
+#include <fstream>
+#include <filesystem>
+#include <sstream>
+#include <iomanip>
+#include <ctime>
+#include <iostream>
+#include <limits>
+#include <vector>
+#include <algorithm>
+#include <cstdlib>
+
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#ifndef ENABLE_VIRTUAL_TERMINAL_PROCESSING
+#define ENABLE_VIRTUAL_TERMINAL_PROCESSING 0x0004
+#endif
+#endif
+
+using namespace std;
+namespace fs = filesystem;
+
+string LayNgayHeThong() {
+    time_t Now = time(nullptr);
+    tm* Ltm = localtime(&Now);
+
+    ostringstream Oss;
+    Oss << setw(2) << setfill('0') << Ltm->tm_mday << "-"
+        << setw(2) << setfill('0') << (1 + Ltm->tm_mon) << "-"
+        << setw(4) << setfill('0') << (1900 + Ltm->tm_year);
+    return Oss.str();
+}
+
+static fs::path TimDuongDanTheoSoSeri(const string& SoSeri) {
+    string ThuMucGoc = "DataMatHang";
+
+    if (!fs::exists(ThuMucGoc) || !fs::is_directory(ThuMucGoc)) {
+        return fs::path();
+    }
+
+    for (const auto& Entry : fs::recursive_directory_iterator(ThuMucGoc)) {
+        if (!Entry.is_regular_file()) continue;
+        if (Entry.path().stem().string() == SoSeri) return Entry.path();
+    }
+
+    return fs::path();
+}
+
+bool TimMatHangTheoSoSeri(const string& SoSeri, string& TenMatHangRa,
+                          double& GiaNhapRa, double& GiaBanRa, bool& DaBanRoi) {
+    fs::path DuongDan = TimDuongDanTheoSoSeri(SoSeri);
+    if (DuongDan.empty()) return false;
+
+    ifstream FileDoc(DuongDan);
+    if (!FileDoc.is_open()) return false;
+
+    string Dong, TenMatHang = "", GiaNhapStr = "", GiaBanStr = "", TinhTrang = "";
+    while (getline(FileDoc, Dong)) {
+        if (Dong.rfind("Ten Mat Hang:", 0) == 0) {
+            TenMatHang = Dong.substr(Dong.find(":") + 1);
+            size_t ViTriDau = TenMatHang.find_first_not_of(" \t");
+            if (ViTriDau != string::npos) TenMatHang = TenMatHang.substr(ViTriDau);
+        } else if (Dong.rfind("Gia Nhap:", 0) == 0) {
+            GiaNhapStr = Dong.substr(Dong.find(":") + 1);
+            size_t ViTriDau = GiaNhapStr.find_first_not_of(" \t");
+            if (ViTriDau != string::npos) GiaNhapStr = GiaNhapStr.substr(ViTriDau);
+        } else if (Dong.rfind("Gia Ban:", 0) == 0) {
+            GiaBanStr = Dong.substr(Dong.find(":") + 1);
+            size_t ViTriDau = GiaBanStr.find_first_not_of(" \t");
+            if (ViTriDau != string::npos) GiaBanStr = GiaBanStr.substr(ViTriDau);
+        } else if (Dong.rfind("Tinh Trang:", 0) == 0) {
+            TinhTrang = Dong.substr(Dong.find(":") + 1);
+            size_t ViTriDau = TinhTrang.find_first_not_of(" \t");
+            if (ViTriDau != string::npos) TinhTrang = TinhTrang.substr(ViTriDau);
+        }
+    }
+    FileDoc.close();
+
+    if (GiaBanStr.empty()) return false;
+
+    try {
+        GiaBanRa = stod(GiaBanStr);
+        GiaNhapRa = GiaNhapStr.empty() ? 0.0 : stod(GiaNhapStr);
+    } catch (...) {
+        return false;
+    }
+
+    TenMatHangRa = TenMatHang;
+    DaBanRoi = (TinhTrang == "Da Ban");
+    return true;
+}
+
+void DanhDauMatHangDaBan(const string& SoSeri, const string& MaKhachHang) {
+    fs::path DuongDan = TimDuongDanTheoSoSeri(SoSeri);
+    if (DuongDan.empty()) return;
+
+    vector<string> CacDong;
+    string Dong;
+
+    ifstream FileDoc(DuongDan);
+    if (FileDoc.is_open()) {
+        while (getline(FileDoc, Dong)) {
+            CacDong.push_back(Dong);
+        }
+        FileDoc.close();
+    }
+
+    bool DaCoDongTinhTrang = false;
+    bool DaCoDongMaKhachHang = false;
+
+    ofstream FileGhi(DuongDan);
+    if (!FileGhi.is_open()) return;
+
+    for (const string& D : CacDong) {
+        if (D.rfind("Tinh Trang:", 0) == 0) {
+            FileGhi << "Tinh Trang: Da Ban\n";
+            DaCoDongTinhTrang = true;
+        } else if (D.rfind("Ma Khach Hang Da Mua:", 0) == 0) {
+            FileGhi << "Ma Khach Hang Da Mua: " << MaKhachHang << "\n";
+            DaCoDongMaKhachHang = true;
+        } else {
+            FileGhi << D << "\n";
+        }
+    }
+
+    if (!DaCoDongTinhTrang) FileGhi << "Tinh Trang: Da Ban\n";
+    if (!DaCoDongMaKhachHang) FileGhi << "Ma Khach Hang Da Mua: " << MaKhachHang << "\n";
+
+    FileGhi.close();
+}
+
+bool SoSeriDaTonTai(const string& SoSeri) {
+    return !TimDuongDanTheoSoSeri(SoSeri).empty();
+}
+
+string LayDuongDanMatHangTheoSoSeri(const string& SoSeri) {
+    fs::path DuongDan = TimDuongDanTheoSoSeri(SoSeri);
+    return DuongDan.empty() ? "" : DuongDan.string();
+}
+
+string ChuanHoaTenThuMuc(const string& Ten) {
+    string KetQua;
+    for (char C : Ten) {
+        if (C != ' ') KetQua += C;
+    }
+    return KetQua;
+}
+
+string DinhDangTien(double SoTien) {
+    long long GiaTri = static_cast<long long>(SoTien);
+    bool LaSoAm = (GiaTri < 0);
+    if (LaSoAm) GiaTri = -GiaTri;
+
+    string ChuoiSo = to_string(GiaTri);
+    string KetQua;
+    int Dem = 0;
+
+    for (int I = static_cast<int>(ChuoiSo.length()) - 1; I >= 0; --I) {
+        KetQua += ChuoiSo[I];
+        Dem++;
+        if (Dem % 3 == 0 && I != 0) KetQua += '.';
+    }
+
+    if (LaSoAm) KetQua += '-';
+    reverse(KetQua.begin(), KetQua.end());
+    return KetQua;
+}
+
+void ClearScreen() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+static bool G_HoTroANSI = false;
+
+static const char* const ANSI_LUU_CON_TRO   = "\x1b" "7";
+static const char* const ANSI_KHOI_PHUC     = "\x1b" "8";
+static const char* const ANSI_MAU_DO        = "\033[91;1m";
+static const char* const ANSI_TIEU_DE       = "\033[48;5;236m\033[91;1m";
+static const char* const ANSI_NHAN_FORM     = "\033[48;5;236m\033[97;1m";
+static const char* const ANSI_O_NHAP_FORM   = "\033[48;5;238m\033[97m";
+static const char* const ANSI_NUT_THUONG    = "\033[48;5;242m\033[97m";
+static const char* const ANSI_NUT_SANG      = "\033[48;5;248m\033[97;1m";
+static const char* const ANSI_RESET_MAU     = "\033[0m";
+
+static size_t BoQuaKhoangTrangVaCommentJson(const string& S, size_t I) {
+    while (I < S.size()) {
+        if (S[I] == ' ' || S[I] == '\t' || S[I] == '\r' || S[I] == '\n') {
+            I++;
+        } else if (S[I] == '/' && I + 1 < S.size() && S[I + 1] == '/') {
+            I += 2;
+            while (I < S.size() && S[I] != '\n') I++;
+        } else if (S[I] == '/' && I + 1 < S.size() && S[I + 1] == '*') {
+            I += 2;
+            while (I + 1 < S.size() && !(S[I] == '*' && S[I + 1] == '/')) I++;
+            if (I + 1 < S.size()) I += 2;
+        } else {
+            break;
+        }
+    }
+    return I;
+}
+
+static size_t TimCuoiChuoiJson(const string& S, size_t ViTriMo) {
+    for (size_t I = ViTriMo + 1; I < S.size(); ++I) {
+        if (S[I] == '\\') {
+            I++;
+        } else if (S[I] == '"') {
+            return I;
+        }
+    }
+    return string::npos;
+}
+
+static size_t TimCapNgoacNhonJson(const string& S, size_t ViTriMo) {
+    int Cap = 0;
+    for (size_t I = ViTriMo; I < S.size(); ++I) {
+        if (S[I] == '"') {
+            size_t Cuoi = TimCuoiChuoiJson(S, I);
+            if (Cuoi == string::npos) return string::npos;
+            I = Cuoi;
+        } else if (S[I] == '/' && I + 1 < S.size() && (S[I + 1] == '/' || S[I + 1] == '*')) {
+            I = BoQuaKhoangTrangVaCommentJson(S, I) - 1;
+        } else if (S[I] == '{') {
+            Cap++;
+        } else if (S[I] == '}') {
+            Cap--;
+            if (Cap == 0) return I;
+        }
+    }
+    return string::npos;
+}
+
+static bool TimKhoaJsonCap1(const string& KhoiObj, const string& TenKhoa,
+                            size_t& ViTriKhoaOut, size_t& ViTriHaiChamOut) {
+    int CapNgoacNhon = 0;
+    int CapNgoacVuong = 0;
+
+    for (size_t I = 0; I < KhoiObj.size(); ++I) {
+        char C = KhoiObj[I];
+        if (C == '"') {
+            size_t CuoiChuoi = TimCuoiChuoiJson(KhoiObj, I);
+            if (CuoiChuoi == string::npos) return false;
+
+            if (CapNgoacNhon == 1 && CapNgoacVuong == 0) {
+                string NoiDungChuoi = KhoiObj.substr(I + 1, CuoiChuoi - I - 1);
+                size_t SauChuoi = BoQuaKhoangTrangVaCommentJson(KhoiObj, CuoiChuoi + 1);
+                if (SauChuoi < KhoiObj.size() && KhoiObj[SauChuoi] == ':' && NoiDungChuoi == TenKhoa) {
+                    ViTriKhoaOut = I;
+                    ViTriHaiChamOut = SauChuoi;
+                    return true;
+                }
+            }
+            I = CuoiChuoi;
+        } else if (C == '/' && I + 1 < KhoiObj.size() && (KhoiObj[I + 1] == '/' || KhoiObj[I + 1] == '*')) {
+            I = BoQuaKhoangTrangVaCommentJson(KhoiObj, I) - 1;
+        } else if (C == '{') {
+            CapNgoacNhon++;
+        } else if (C == '}') {
+            CapNgoacNhon--;
+        } else if (C == '[') {
+            CapNgoacVuong++;
+        } else if (C == ']') {
+            CapNgoacVuong--;
+        }
+    }
+    return false;
+}
+
+static bool CapNhatThuocTinhJsonNeuCo(string& KhoiObj, const string& TenKhoa, const string& GiaTriJsonMoi) {
+    size_t ViTriKhoa = 0, ViTriHaiCham = 0;
+    if (!TimKhoaJsonCap1(KhoiObj, TenKhoa, ViTriKhoa, ViTriHaiCham)) {
+        return false;
+    }
+
+    size_t DauGiaTri = BoQuaKhoangTrangVaCommentJson(KhoiObj, ViTriHaiCham + 1);
+    if (DauGiaTri >= KhoiObj.size()) return false;
+
+    size_t CuoiGiaTri = DauGiaTri;
+    if (KhoiObj[DauGiaTri] == '"') {
+        size_t DongChuoi = TimCuoiChuoiJson(KhoiObj, DauGiaTri);
+        if (DongChuoi == string::npos) return false;
+        CuoiGiaTri = DongChuoi + 1;
+    } else if (KhoiObj[DauGiaTri] == '{') {
+        size_t DongObj = TimCapNgoacNhonJson(KhoiObj, DauGiaTri);
+        if (DongObj == string::npos) return false;
+        CuoiGiaTri = DongObj + 1;
+    } else {
+        while (CuoiGiaTri < KhoiObj.size() &&
+               KhoiObj[CuoiGiaTri] != ',' &&
+               KhoiObj[CuoiGiaTri] != '}' &&
+               KhoiObj[CuoiGiaTri] != '\r' &&
+               KhoiObj[CuoiGiaTri] != '\n' &&
+               KhoiObj[CuoiGiaTri] != ' ' &&
+               KhoiObj[CuoiGiaTri] != '\t') {
+            CuoiGiaTri++;
+        }
+    }
+
+    KhoiObj.replace(DauGiaTri, CuoiGiaTri - DauGiaTri, GiaTriJsonMoi);
+    return true;
+}
+
+void CaiDatHinhNenWindowsTerminal() {
+#ifdef _WIN32
+    try {
+        fs::path DuongDanAnh;
+        if (fs::exists("background.jpg")) {
+            DuongDanAnh = fs::absolute("background.jpg");
+        } else if (fs::exists("background.png")) {
+            DuongDanAnh = fs::absolute("background.png");
+        } else {
+            wchar_t BufExe[MAX_PATH] = { 0 };
+            if (GetModuleFileNameW(nullptr, BufExe, MAX_PATH) > 0) {
+                fs::path ThuMucExe = fs::path(BufExe).parent_path();
+                if (fs::exists(ThuMucExe / "background.jpg")) {
+                    DuongDanAnh = fs::absolute(ThuMucExe / "background.jpg");
+                } else if (fs::exists(ThuMucExe / "background.png")) {
+                    DuongDanAnh = fs::absolute(ThuMucExe / "background.png");
+                }
+            }
+        }
+
+        if (DuongDanAnh.empty()) return;
+
+        string DuongDanJson = DuongDanAnh.string();
+        replace(DuongDanJson.begin(), DuongDanJson.end(), '\\', '/');
+
+        string DuongDanEscaped;
+        for (char C : DuongDanJson) {
+            if (C == '/') DuongDanEscaped += "\\\\";
+            else DuongDanEscaped += C;
+        }
+
+        const char* LocalAppData = getenv("LOCALAPPDATA");
+        if (LocalAppData == nullptr || LocalAppData[0] == '\0') return;
+
+        string ThuMucLocal(LocalAppData);
+        vector<string> DsDuongDanSettings = {
+            ThuMucLocal + "\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState\\settings.json",
+            ThuMucLocal + "\\Packages\\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe\\LocalState\\settings.json"
+        };
+
+        for (const string& DuongDanSettings : DsDuongDanSettings) {
+            if (!fs::exists(DuongDanSettings)) continue;
+
+            ifstream FileDoc(DuongDanSettings, ios::binary);
+            if (!FileDoc.is_open()) continue;
+            ostringstream Buffer;
+            Buffer << FileDoc.rdbuf();
+            string NoiDung = Buffer.str();
+            FileDoc.close();
+
+            size_t MoRoot = BoQuaKhoangTrangVaCommentJson(NoiDung, 0);
+            if (MoRoot >= NoiDung.size() || NoiDung[MoRoot] != '{') continue;
+            size_t DongRoot = TimCapNgoacNhonJson(NoiDung, MoRoot);
+            if (DongRoot == string::npos) continue;
+
+            string KhoiRoot = NoiDung.substr(MoRoot, DongRoot - MoRoot + 1);
+            size_t VtKhoaProfiles = 0, VtHaiChamProfiles = 0;
+            if (!TimKhoaJsonCap1(KhoiRoot, "profiles", VtKhoaProfiles, VtHaiChamProfiles)) continue;
+
+            size_t MoProfiles = BoQuaKhoangTrangVaCommentJson(NoiDung, MoRoot + VtHaiChamProfiles + 1);
+            if (MoProfiles >= NoiDung.size() || NoiDung[MoProfiles] != '{') continue;
+            size_t DongProfiles = TimCapNgoacNhonJson(NoiDung, MoProfiles);
+            if (DongProfiles == string::npos) continue;
+
+            string KhoiProfiles = NoiDung.substr(MoProfiles, DongProfiles - MoProfiles + 1);
+            size_t VtKhoaDefaults = 0, VtHaiChamDefaults = 0;
+
+            if (TimKhoaJsonCap1(KhoiProfiles, "defaults", VtKhoaDefaults, VtHaiChamDefaults)) {
+                size_t MoDefaults = BoQuaKhoangTrangVaCommentJson(KhoiProfiles, VtHaiChamDefaults + 1);
+                if (MoDefaults >= KhoiProfiles.size() || KhoiProfiles[MoDefaults] != '{') continue;
+                size_t DongDefaults = TimCapNgoacNhonJson(KhoiProfiles, MoDefaults);
+                if (DongDefaults == string::npos) continue;
+
+                string KhoiDefaults = KhoiProfiles.substr(MoDefaults, DongDefaults - MoDefaults + 1);
+
+                size_t VtKhoaBg = 0, VtHaiChamBg = 0;
+                if (TimKhoaJsonCap1(KhoiDefaults, "backgroundImage", VtKhoaBg, VtHaiChamBg)) {
+                    size_t DauGiaTriBg = BoQuaKhoangTrangVaCommentJson(KhoiDefaults, VtHaiChamBg + 1);
+                    if (DauGiaTriBg < KhoiDefaults.size() && KhoiDefaults[DauGiaTriBg] == '"') {
+                        size_t CuoiGiaTriBg = TimCuoiChuoiJson(KhoiDefaults, DauGiaTriBg);
+                        if (CuoiGiaTriBg != string::npos) {
+                            string GiaTriBgHienTai = KhoiDefaults.substr(DauGiaTriBg + 1, CuoiGiaTriBg - DauGiaTriBg - 1);
+                            if (GiaTriBgHienTai == DuongDanJson || GiaTriBgHienTai == DuongDanEscaped) {
+                                continue;
+                            }
+                        }
+                    }
+                }
+
+                vector<string> CanChen;
+                if (!CapNhatThuocTinhJsonNeuCo(KhoiDefaults, "backgroundImage", "\"" + DuongDanJson + "\"")) {
+                    CanChen.push_back("\"backgroundImage\": \"" + DuongDanJson + "\"");
+                }
+                if (!CapNhatThuocTinhJsonNeuCo(KhoiDefaults, "backgroundImageOpacity", "0.3")) {
+                    CanChen.push_back("\"backgroundImageOpacity\": 0.3");
+                }
+                if (!CapNhatThuocTinhJsonNeuCo(KhoiDefaults, "backgroundImageStretchMode", "\"uniformToFill\"")) {
+                    CanChen.push_back("\"backgroundImageStretchMode\": \"uniformToFill\"");
+                }
+
+                if (!CanChen.empty()) {
+                    string ChuoiChen;
+                    for (size_t K = 0; K < CanChen.size(); ++K) {
+                        ChuoiChen += "\n            " + CanChen[K];
+                        if (K + 1 < CanChen.size()) ChuoiChen += ",";
+                    }
+
+                    size_t ViTriThuocTinhDau = BoQuaKhoangTrangVaCommentJson(KhoiDefaults, 1);
+                    if (ViTriThuocTinhDau < KhoiDefaults.size() && KhoiDefaults[ViTriThuocTinhDau] == '"') {
+                        KhoiDefaults.insert(ViTriThuocTinhDau,
+                                            ChuoiChen.substr(1) + ",\n            ");
+                    } else {
+                        ChuoiChen += "\n        ";
+                        KhoiDefaults.insert(KhoiDefaults.size() - 1, ChuoiChen);
+                    }
+                }
+
+                KhoiProfiles.replace(MoDefaults, DongDefaults - MoDefaults + 1, KhoiDefaults);
+                NoiDung.replace(MoProfiles, DongProfiles - MoProfiles + 1, KhoiProfiles);
+            } else {
+                string KhoiDefaultsMoi =
+                    "\n        \"defaults\": {\n"
+                    "            \"backgroundImage\": \"" + DuongDanJson + "\",\n"
+                    "            \"backgroundImageOpacity\": 0.3,\n"
+                    "            \"backgroundImageStretchMode\": \"uniformToFill\"\n"
+                    "        }";
+                size_t ViTriDauProfiles = BoQuaKhoangTrangVaCommentJson(KhoiProfiles, 1);
+                if (ViTriDauProfiles < KhoiProfiles.size() && KhoiProfiles[ViTriDauProfiles] == '"') {
+                    KhoiDefaultsMoi += ",";
+                }
+                KhoiProfiles.insert(1, KhoiDefaultsMoi);
+                NoiDung.replace(MoProfiles, DongProfiles - MoProfiles + 1, KhoiProfiles);
+            }
+
+            ofstream FileGhi(DuongDanSettings, ios::binary | ios::trunc);
+            if (FileGhi.is_open()) {
+                FileGhi << NoiDung;
+                FileGhi.close();
+            }
+        }
+    } catch (...) {
+    }
+#endif
+}
+
+void KhoiTaoConsole() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+
+    HANDLE HOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD CheDo = 0;
+    if (HOut != INVALID_HANDLE_VALUE && GetConsoleMode(HOut, &CheDo)) {
+        G_HoTroANSI = SetConsoleMode(HOut, CheDo | ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0;
+    }
+
+    CaiDatHinhNenWindowsTerminal();
+#else
+    G_HoTroANSI = true;
+#endif
+}
+
+int DoRongHienThi(const string& S) {
+    int Dem = 0;
+    for (unsigned char C : S) {
+        if ((C & 0xC0) != 0x80) Dem++;
+    }
+    return Dem;
+}
+
+static string CatTheoDoRong(const string& S, int ToiDa) {
+    if (ToiDa <= 0) return "";
+    int Dem = 0;
+    for (size_t I = 0; I < S.size(); ++I) {
+        unsigned char C = static_cast<unsigned char>(S[I]);
+        if ((C & 0xC0) != 0x80) {
+            if (Dem == ToiDa) return S.substr(0, I);
+            Dem++;
+        }
+    }
+    return S;
+}
+
+int LayChieuRongConsole() {
+#ifdef _WIN32
+    HANDLE HOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    CONSOLE_SCREEN_BUFFER_INFO Csbi;
+    if (HOut != INVALID_HANDLE_VALUE && GetConsoleScreenBufferInfo(HOut, &Csbi)) {
+        int Rong = Csbi.srWindow.Right - Csbi.srWindow.Left + 1;
+        if (Rong >= 40) return Rong;
+    }
+#endif
+    return 100;
+}
+
+int TinhLeTraiCanGiua(int ChieuRongKhoi) {
+    int RongMH = LayChieuRongConsole();
+    return max(0, (RongMH - ChieuRongKhoi) / 2);
+}
+
+void InDongCanGiua(const string& NoiDung, const char* MaMauANSI) {
+    int Rong = DoRongHienThi(NoiDung);
+    int LeTrai = TinhLeTraiCanGiua(Rong);
+    cout << string(LeTrai, ' ');
+    if (MaMauANSI && MaMauANSI[0] != '\0') {
+        cout << MaMauANSI << NoiDung << ANSI_RESET_MAU << "\n";
+    } else {
+        cout << NoiDung << "\n";
+    }
+}
+
+void VeTieuDeForm(const string& TieuDe, const string& GhiChu, int RongKhung) {
+    int Rong = max(RongKhung, DoRongHienThi(TieuDe) + 8);
+    int LeTrai = TinhLeTraiCanGiua(Rong);
+    string KhoangLe(LeTrai, ' ');
+
+    int RongChu = DoRongHienThi(TieuDe);
+    int DemTrai = max(0, (Rong - RongChu) / 2);
+    int DemPhai = max(0, Rong - RongChu - DemTrai);
+
+    cout << "\n";
+    cout << KhoangLe << ANSI_TIEU_DE << string(Rong, ' ') << ANSI_RESET_MAU << "\n";
+    cout << KhoangLe << ANSI_TIEU_DE << string(DemTrai, ' ') << TieuDe << string(DemPhai, ' ') << ANSI_RESET_MAU << "\n";
+    cout << KhoangLe << ANSI_TIEU_DE << string(Rong, ' ') << ANSI_RESET_MAU << "\n";
+
+    if (!GhiChu.empty()) {
+        InDongCanGiua(GhiChu, "\033[90m");
+    }
+    cout << "\n";
+}
+
+void InDongTrongKhungForm(const string& NoiDung, int RongKhung, const char* MaMauANSI) {
+    int LeTrai = TinhLeTraiCanGiua(RongKhung);
+    string NoiDungCat = CatTheoDoRong(NoiDung, max(0, RongKhung - 4));
+    int DemPhai = max(0, RongKhung - 2 - DoRongHienThi(NoiDungCat));
+    cout << string(LeTrai, ' ') << MaMauANSI << "  " << NoiDungCat
+         << string(DemPhai, ' ') << ANSI_RESET_MAU << "\n";
+}
+
+void InThongBaoForm(const string& NoiDung, LoaiThongBaoForm Loai) {
+    switch (Loai) {
+        case LOAI_LOI:
+            InDongCanGiua("(!) " + NoiDung, "\033[91;1m");
+            break;
+        case LOAI_THANH_CONG:
+            InDongCanGiua("[OK] " + NoiDung, "\033[92;1m");
+            break;
+        case LOAI_GHI_CHU:
+            InDongCanGiua(NoiDung, "\033[90m");
+            break;
+        case LOAI_THONG_TIN:
+        default:
+            InDongCanGiua(NoiDung, "\033[97m");
+            break;
+    }
+}
+
+static string ChuanHoaNhanForm(const string& Nhan) {
+    size_t Dau = Nhan.find_first_not_of(" \t");
+    if (Dau == string::npos) return "";
+    size_t Cuoi = Nhan.find_last_not_of(" \t:");
+    if (Cuoi == string::npos || Cuoi < Dau) return Nhan.substr(Dau);
+    return Nhan.substr(Dau, Cuoi - Dau + 1);
+}
+
+void InTruongDaNhapForm(const string& Nhan, const string& GiaTri, int RongKhung, int RongNhan) {
+    string NhanSach = ChuanHoaNhanForm(Nhan);
+    RongNhan = max(RongNhan, DoRongHienThi(NhanSach));
+    string NhanCat = CatTheoDoRong(NhanSach, RongNhan);
+    int DemNhan = max(0, RongNhan - DoRongHienThi(NhanCat));
+    int RongCotNhan = RongNhan + 4;
+    int RongO = max(10, RongKhung - RongCotNhan);
+
+    string GiaTriCat = CatTheoDoRong(GiaTri, max(0, RongO - 2));
+    int DemGiaTri = max(0, RongO - 1 - DoRongHienThi(GiaTriCat));
+    int LeTrai = TinhLeTraiCanGiua(RongCotNhan + RongO);
+
+    cout << string(LeTrai, ' ')
+         << ANSI_NHAN_FORM << "  " << NhanCat << string(DemNhan, ' ') << ": "
+         << ANSI_O_NHAP_FORM << " " << GiaTriCat << string(DemGiaTri, ' ')
+         << ANSI_RESET_MAU << "\n";
+}
+
+#ifdef _WIN32
+static bool NhapChuoiFormWin32(const string& NhanCat, int DemNhan, int RongCotNhan, int RongO,
+                               int TongRong, const string& ThongBaoLoi, bool ChoPhepRong,
+                               string& KetQuaRa);
+static bool ChoNutQuayLaiWin32();
+#endif
+
+void XoaDongTruocForm(int SoDong) {
+    if (SoDong <= 0) return;
+    for (int I = 0; I < SoDong; ++I) {
+        cout << "\033[A\r\033[2K";
+    }
+    cout << flush;
+}
+
+string NhapChuoiForm(const string& Nhan,
+                     const string& ThongBaoLoi,
+                     bool ChoPhepRong,
+                     int RongKhung,
+                     int RongNhan) {
+    string NhanSach = ChuanHoaNhanForm(Nhan);
+    RongNhan = max(RongNhan, DoRongHienThi(NhanSach));
+    string NhanCat = CatTheoDoRong(NhanSach, RongNhan);
+    int DemNhan = max(0, RongNhan - DoRongHienThi(NhanCat));
+    int RongCotNhan = RongNhan + 4;
+    int RongO = max(10, RongKhung - RongCotNhan);
+    int TongRong = RongCotNhan + RongO;
+
+#ifdef _WIN32
+    {
+        string KetQuaWin32;
+        if (NhapChuoiFormWin32(NhanCat, DemNhan, RongCotNhan, RongO, TongRong,
+                               ThongBaoLoi, ChoPhepRong, KetQuaWin32)) {
+            return KetQuaWin32;
+        }
+    }
+#endif
+
+    string LoiHienTai = ThongBaoLoi;
+
+    while (true) {
+        int LeTrai = TinhLeTraiCanGiua(TongRong);
+
+        if (G_HoTroANSI) {
+            cout << string(LeTrai, ' ')
+                 << ANSI_NHAN_FORM << "  " << NhanCat << string(DemNhan, ' ') << ": "
+                 << ANSI_O_NHAP_FORM << " " << ANSI_LUU_CON_TRO
+                 << string(max(0, RongO - 1), ' ') << ANSI_RESET_MAU;
+
+            if (!LoiHienTai.empty()) {
+                string ChuoiLoi = "(!) " + LoiHienTai;
+                int LeLoi = TinhLeTraiCanGiua(DoRongHienThi(ChuoiLoi));
+                cout << "\n\r\033[2K" << string(LeLoi, ' ')
+                     << ANSI_MAU_DO << ChuoiLoi << ANSI_RESET_MAU;
+            } else {
+                cout << "\n\r\033[2K";
+            }
+
+            cout << ANSI_KHOI_PHUC << ANSI_O_NHAP_FORM << flush;
+        } else {
+            if (!LoiHienTai.empty()) {
+                InThongBaoForm(LoiHienTai, LOAI_LOI);
+            }
+            cout << string(LeTrai, ' ') << "  " << NhanCat << string(DemNhan, ' ') << ": " << flush;
+        }
+
+        string Dong;
+        if (!getline(cin, Dong)) {
+            cin.clear();
+            cout << ANSI_RESET_MAU << "\n";
+            return "";
+        }
+
+        if (G_HoTroANSI) {
+            cout << ANSI_RESET_MAU << "\r\033[2K" << flush;
+        }
+
+        size_t Dau = Dong.find_first_not_of(" \t\r");
+        string KetQua = "";
+        if (Dau != string::npos) {
+            size_t Cuoi = Dong.find_last_not_of(" \t\r");
+            KetQua = Dong.substr(Dau, Cuoi - Dau + 1);
+        }
+
+        if (KetQua.empty() && !ChoPhepRong) {
+            if (G_HoTroANSI) XoaDongTruocForm(1);
+            LoiHienTai = "Vui lòng không để trống trường này!";
+            continue;
+        }
+
+        return KetQua;
+    }
+}
+
+string NhapDongKemThongBaoLoi(const string& NhanDe, const string& ThongBaoLoi) {
+    return NhapChuoiForm(NhanDe, ThongBaoLoi, true);
+}
+
+void PauseScreen() {
+#ifdef _WIN32
+    if (ChoNutQuayLaiWin32()) return;
+#endif
+    cout << "\n";
+    string ThongBao = "Nhấn Enter để tiếp tục...";
+    int LeTrai = TinhLeTraiCanGiua(DoRongHienThi(ThongBao));
+    cout << string(LeTrai, ' ') << "\033[90m" << ThongBao << ANSI_RESET_MAU << flush;
+
+    if (cin.rdbuf()->in_avail() > 0) {
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+    cin.get();
+}
+
+int NhapSoNguyen(const string& ThongBao) {
+    string Loi = "";
+    while (true) {
+        string Chuoi = NhapChuoiForm(ThongBao, Loi, false);
+        try {
+            size_t ViTri = 0;
+            int GiaTri = stoi(Chuoi, &ViTri);
+            if (ViTri == Chuoi.size()) {
+                return GiaTri;
+            }
+        } catch (...) {}
+
+        if (G_HoTroANSI) XoaDongTruocForm(1);
+        Loi = "Dữ liệu không hợp lệ! Vui lòng nhập lại số nguyên.";
+    }
+}
+
+double NhapSoThucKhongAm(const string& ThongBao) {
+    string Loi = "";
+    while (true) {
+        string Chuoi = NhapChuoiForm(ThongBao, Loi, false);
+        try {
+            size_t ViTri = 0;
+            double GiaTri = stod(Chuoi, &ViTri);
+            if (ViTri == Chuoi.size()) {
+                if (GiaTri < 0) {
+                    if (G_HoTroANSI) XoaDongTruocForm(1);
+                    Loi = "Giá trị không được âm! Vui lòng nhập lại.";
+                    continue;
+                }
+                return GiaTri;
+            }
+        } catch (...) {}
+
+        if (G_HoTroANSI) XoaDongTruocForm(1);
+        Loi = "Dữ liệu không hợp lệ! Vui lòng nhập lại số.";
+    }
+}
+
+static int ChonMenuDangSo(const string& TieuDe, const vector<string>& CacMuc) {
+    ClearScreen();
+    VeTieuDeForm(TieuDe);
+    for (size_t I = 0; I < CacMuc.size(); ++I) {
+        InDongTrongKhungForm(to_string(I + 1) + ". " + CacMuc[I]);
+    }
+    cout << "\n";
+    while (true) {
+        int Chon = NhapSoNguyen("Lựa chọn");
+        if (Chon >= 1 && Chon <= static_cast<int>(CacMuc.size())) return Chon - 1;
+        InThongBaoForm("Lựa chọn không hợp lệ!", LOAI_LOI);
+    }
+}
+
+#ifdef _WIN32
+
+static const int CAO_NUT = 3;
+
+struct NutConsole {
+    int X, Y, Rong;
+};
+
+static void InTaiViTri(HANDLE HOut, int X, int Y, const string& Utf8) {
+    COORD ViTri = { static_cast<SHORT>(X), static_cast<SHORT>(Y) };
+    SetConsoleCursorPosition(HOut, ViTri);
+
+    int DoDai = MultiByteToWideChar(CP_UTF8, 0, Utf8.c_str(), static_cast<int>(Utf8.size()), nullptr, 0);
+    if (DoDai <= 0) return;
+    wstring ChuoiRong(DoDai, L'\0');
+    MultiByteToWideChar(CP_UTF8, 0, Utf8.c_str(), static_cast<int>(Utf8.size()), &ChuoiRong[0], DoDai);
+
+    DWORD DaGhi = 0;
+    WriteConsoleW(HOut, ChuoiRong.c_str(), static_cast<DWORD>(ChuoiRong.size()), &DaGhi, nullptr);
+}
+
+static void XoaManHinhWin32(HANDLE HOut, WORD Mau) {
+    CONSOLE_SCREEN_BUFFER_INFO Csbi;
+    if (!GetConsoleScreenBufferInfo(HOut, &Csbi)) return;
+
+    DWORD SoO = static_cast<DWORD>(Csbi.dwSize.X) * static_cast<DWORD>(Csbi.dwSize.Y);
+    COORD Goc = { 0, 0 };
+    DWORD DaGhi = 0;
+    FillConsoleOutputCharacterW(HOut, L' ', SoO, Goc, &DaGhi);
+    FillConsoleOutputAttribute(HOut, Mau, SoO, Goc, &DaGhi);
+    SetConsoleCursorPosition(HOut, Goc);
+}
+
+static void VeKhoiPhang(HANDLE HOut, int X, int Y, int Rong, const string& Nhan, const char* MaMau) {
+    if (Rong <= 0) return;
+
+    string NhanCat = CatTheoDoRong(Nhan, max(0, Rong - 2));
+    int RongChu = DoRongHienThi(NhanCat);
+    int LeTrai = max(0, (Rong - RongChu) / 2);
+    int LePhai = max(0, Rong - RongChu - LeTrai);
+
+    string DongTrong = string(MaMau) + string(Rong, ' ') + ANSI_RESET_MAU;
+    string DongChu   = string(MaMau) + string(LeTrai, ' ') + NhanCat + string(LePhai, ' ') + ANSI_RESET_MAU;
+
+    InTaiViTri(HOut, X, Y,     DongTrong);
+    InTaiViTri(HOut, X, Y + 1, DongChu);
+    InTaiViTri(HOut, X, Y + 2, DongTrong);
+}
+
+static void VeNutConsole(HANDLE HOut, const NutConsole& Nut, const string& Nhan, bool Sang) {
+    VeKhoiPhang(HOut, Nut.X, Nut.Y, Nut.Rong, Nhan, Sang ? ANSI_NUT_SANG : ANSI_NUT_THUONG);
+}
+
+static const char* const NHAN_NUT_QUAY_LAI = "Quay lại";
+static const int RONG_NUT_QUAY_LAI = 28;
+
+static string WstringSangUtf8(const wstring& W) {
+    if (W.empty()) return "";
+    int N = WideCharToMultiByte(CP_UTF8, 0, W.c_str(), static_cast<int>(W.size()), nullptr, 0, nullptr, nullptr);
+    if (N <= 0) return "";
+    string S(N, '\0');
+    WideCharToMultiByte(CP_UTF8, 0, W.c_str(), static_cast<int>(W.size()), &S[0], N, nullptr, nullptr);
+    return S;
+}
+
+static string CatKhoangTrangHaiDau(const string& S) {
+    size_t Dau = S.find_first_not_of(" \t\r\n");
+    if (Dau == string::npos) return "";
+    size_t Cuoi = S.find_last_not_of(" \t\r\n");
+    return S.substr(Dau, Cuoi - Dau + 1);
+}
+
+static void XoaDongWin32(HANDLE HOut, int Y, WORD Mau) {
+    CONSOLE_SCREEN_BUFFER_INFO Csbi;
+    if (!GetConsoleScreenBufferInfo(HOut, &Csbi)) return;
+    if (Y < 0 || Y >= Csbi.dwSize.Y) return;
+    COORD Goc = { 0, static_cast<SHORT>(Y) };
+    DWORD DaGhi = 0;
+    FillConsoleOutputCharacterW(HOut, L' ', Csbi.dwSize.X, Goc, &DaGhi);
+    FillConsoleOutputAttribute(HOut, Mau, Csbi.dwSize.X, Goc, &DaGhi);
+}
+
+static int DatChoTrongBenDuoi(HANDLE HOut, int SoDong) {
+    cout << "\r" << string(SoDong, '\n') << flush;
+    CONSOLE_SCREEN_BUFFER_INFO Csbi;
+    GetConsoleScreenBufferInfo(HOut, &Csbi);
+    int Y = max(0, static_cast<int>(Csbi.dwCursorPosition.Y) - SoDong);
+    COORD ViTri = { 0, static_cast<SHORT>(Y) };
+    SetConsoleCursorPosition(HOut, ViTri);
+    return Y;
+}
+
+static NutConsole TaoNutQuayLai(HANDLE HOut, int Y) {
+    CONSOLE_SCREEN_BUFFER_INFO Csbi;
+    GetConsoleScreenBufferInfo(HOut, &Csbi);
+    NutConsole Nut;
+    Nut.Rong = RONG_NUT_QUAY_LAI;
+    Nut.X = Csbi.srWindow.Left + TinhLeTraiCanGiua(Nut.Rong);
+    Nut.Y = Y;
+    return Nut;
+}
+
+static bool ChuotTrungNut(const NutConsole& Nut, COORD P) {
+    return P.X >= Nut.X && P.X < Nut.X + Nut.Rong && P.Y >= Nut.Y && P.Y < Nut.Y + CAO_NUT;
+}
+
+static bool NhapChuoiFormWin32(const string& NhanCat, int DemNhan, int RongCotNhan, int RongO,
+                               int TongRong, const string& ThongBaoLoi, bool ChoPhepRong,
+                               string& KetQuaRa) {
+    if (!G_HoTroANSI) return false;
+
+    HANDLE HIn = GetStdHandle(STD_INPUT_HANDLE);
+    HANDLE HOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD CheDoInGoc = 0;
+    CONSOLE_SCREEN_BUFFER_INFO Csbi;
+    CONSOLE_CURSOR_INFO ConTroGoc;
+    if (!GetConsoleMode(HIn, &CheDoInGoc) || !GetConsoleScreenBufferInfo(HOut, &Csbi)
+        || !GetConsoleCursorInfo(HOut, &ConTroGoc)) {
+        return false;
+    }
+    const WORD MauGoc = Csbi.wAttributes;
+    const int Trai = Csbi.srWindow.Left;
+
+    const int Y = DatChoTrongBenDuoi(HOut, 6);
+    const int LeTrai = Trai + TinhLeTraiCanGiua(TongRong);
+    const int XO = LeTrai + RongCotNhan;
+    const int ToiDaHienThi = max(1, RongO - 2);
+
+    InTaiViTri(HOut, LeTrai, Y,
+               string(ANSI_NHAN_FORM) + "  " + NhanCat + string(DemNhan, ' ') + ": " + ANSI_RESET_MAU);
+
+    NutConsole Nut = TaoNutQuayLai(HOut, Y + 3);
+    bool NutSang = false;
+    VeNutConsole(HOut, Nut, NHAN_NUT_QUAY_LAI, false);
+
+    wstring GiaTri;
+    string Loi = ThongBaoLoi;
+
+    auto DatConTro = [&]() {
+        int DoDai = min(static_cast<int>(GiaTri.size()), ToiDaHienThi);
+        COORD ViTri = { static_cast<SHORT>(XO + 1 + DoDai), static_cast<SHORT>(Y) };
+        SetConsoleCursorPosition(HOut, ViTri);
+    };
+
+    auto VeO = [&]() {
+        wstring HienThi = GiaTri;
+        if (HienThi.size() > static_cast<size_t>(ToiDaHienThi)) {
+            HienThi = HienThi.substr(HienThi.size() - ToiDaHienThi);
+        }
+        int Dem = max(0, RongO - 1 - static_cast<int>(HienThi.size()));
+        InTaiViTri(HOut, XO, Y,
+                   string(ANSI_O_NHAP_FORM) + " " + WstringSangUtf8(HienThi) + string(Dem, ' ') + ANSI_RESET_MAU);
+        DatConTro();
+    };
+
+    auto VeLoi = [&]() {
+        XoaDongWin32(HOut, Y + 1, MauGoc);
+        if (!Loi.empty()) {
+            string ChuoiLoi = "(!) " + Loi;
+            InTaiViTri(HOut, Trai + TinhLeTraiCanGiua(DoRongHienThi(ChuoiLoi)), Y + 1,
+                       string(ANSI_MAU_DO) + ChuoiLoi + ANSI_RESET_MAU);
+        }
+        DatConTro();
+    };
+
+    auto KetThuc = [&](bool Huy) {
+        SetConsoleMode(HIn, CheDoInGoc);
+        SetConsoleCursorInfo(HOut, &ConTroGoc);
+        for (int R = Y + 1; R <= Y + 5; ++R) XoaDongWin32(HOut, R, MauGoc);
+        COORD ViTri = { 0, static_cast<SHORT>(Y + 1) };
+        SetConsoleCursorPosition(HOut, ViTri);
+        if (Huy) FlushConsoleInputBuffer(HIn);
+    };
+
+    SetConsoleMode(HIn, ENABLE_EXTENDED_FLAGS | ENABLE_MOUSE_INPUT | ENABLE_WINDOW_INPUT);
+    CONSOLE_CURSOR_INFO HienConTro = ConTroGoc;
+    HienConTro.bVisible = TRUE;
+    SetConsoleCursorInfo(HOut, &HienConTro);
+
+    VeLoi();
+    VeO();
+
+    while (true) {
+        INPUT_RECORD SuKien;
+        DWORD SoDoc = 0;
+        if (!ReadConsoleInputW(HIn, &SuKien, 1, &SoDoc) || SoDoc == 0) {
+            KetThuc(false);
+            KetQuaRa = CatKhoangTrangHaiDau(WstringSangUtf8(GiaTri));
+            return true;
+        }
+
+        if (SuKien.EventType == KEY_EVENT) {
+            const KEY_EVENT_RECORD& Phim = SuKien.Event.KeyEvent;
+            if (!Phim.bKeyDown) continue;
+
+            const WORD Vk = Phim.wVirtualKeyCode;
+            const wchar_t KyTu = Phim.uChar.UnicodeChar;
+            const int SoLan = (Phim.wRepeatCount > 0) ? Phim.wRepeatCount : 1;
+
+            if (Vk == VK_ESCAPE) {
+                KetThuc(true);
+                throw HuyThaoTac();
+            }
+
+            if (Vk == VK_RETURN) {
+                string KetQua = CatKhoangTrangHaiDau(WstringSangUtf8(GiaTri));
+                if (KetQua.empty() && !ChoPhepRong) {
+                    Loi = "Vui lòng không để trống trường này!";
+                    VeLoi();
+                    continue;
+                }
+                KetThuc(false);
+                KetQuaRa = KetQua;
+                return true;
+            }
+
+            if (Vk == VK_BACK) {
+                for (int I = 0; I < SoLan && !GiaTri.empty(); ++I) {
+                    GiaTri.pop_back();
+                    if (!GiaTri.empty() && GiaTri.back() >= 0xD800 && GiaTri.back() <= 0xDBFF) {
+                        GiaTri.pop_back();
+                    }
+                }
+                VeO();
+                continue;
+            }
+
+            if (KyTu >= 32 && KyTu != 127) {
+                for (int I = 0; I < SoLan; ++I) GiaTri += KyTu;
+                VeO();
+            }
+        } else if (SuKien.EventType == MOUSE_EVENT) {
+            const MOUSE_EVENT_RECORD& Chuot = SuKien.Event.MouseEvent;
+            bool Trung = ChuotTrungNut(Nut, Chuot.dwMousePosition);
+
+            if ((Chuot.dwEventFlags == MOUSE_MOVED || Chuot.dwEventFlags == 0) && Trung != NutSang) {
+                NutSang = Trung;
+                VeNutConsole(HOut, Nut, NHAN_NUT_QUAY_LAI, NutSang);
+                DatConTro();
+            }
+
+            if (Chuot.dwEventFlags == 0 && (Chuot.dwButtonState & FROM_LEFT_1ST_BUTTON_PRESSED) && Trung) {
+                KetThuc(true);
+                throw HuyThaoTac();
+            }
+        }
+    }
+}
+
+static bool ChoNutQuayLaiWin32() {
+    if (!G_HoTroANSI) return false;
+
+    HANDLE HIn = GetStdHandle(STD_INPUT_HANDLE);
+    HANDLE HOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD CheDoInGoc = 0;
+    CONSOLE_SCREEN_BUFFER_INFO Csbi;
+    CONSOLE_CURSOR_INFO ConTroGoc;
+    if (!GetConsoleMode(HIn, &CheDoInGoc) || !GetConsoleScreenBufferInfo(HOut, &Csbi)
+        || !GetConsoleCursorInfo(HOut, &ConTroGoc)) {
+        return false;
+    }
+
+    cout << "\n" << flush;
+    const int Y = DatChoTrongBenDuoi(HOut, 4);
+    NutConsole Nut = TaoNutQuayLai(HOut, Y);
+
+    SetConsoleMode(HIn, ENABLE_EXTENDED_FLAGS | ENABLE_MOUSE_INPUT | ENABLE_WINDOW_INPUT);
+    CONSOLE_CURSOR_INFO AnConTro = ConTroGoc;
+    AnConTro.bVisible = FALSE;
+    SetConsoleCursorInfo(HOut, &AnConTro);
+
+    bool NutSang = false;
+    VeNutConsole(HOut, Nut, NHAN_NUT_QUAY_LAI, false);
+
+    while (true) {
+        INPUT_RECORD SuKien;
+        DWORD SoDoc = 0;
+        if (!ReadConsoleInputW(HIn, &SuKien, 1, &SoDoc) || SoDoc == 0) break;
+
+        if (SuKien.EventType == KEY_EVENT && SuKien.Event.KeyEvent.bKeyDown) {
+            WORD Vk = SuKien.Event.KeyEvent.wVirtualKeyCode;
+            if (Vk == VK_ESCAPE || Vk == VK_RETURN) break;
+        } else if (SuKien.EventType == MOUSE_EVENT) {
+            const MOUSE_EVENT_RECORD& Chuot = SuKien.Event.MouseEvent;
+            bool Trung = ChuotTrungNut(Nut, Chuot.dwMousePosition);
+            if ((Chuot.dwEventFlags == MOUSE_MOVED || Chuot.dwEventFlags == 0) && Trung != NutSang) {
+                NutSang = Trung;
+                VeNutConsole(HOut, Nut, NHAN_NUT_QUAY_LAI, NutSang);
+            }
+            if (Chuot.dwEventFlags == 0 && (Chuot.dwButtonState & FROM_LEFT_1ST_BUTTON_PRESSED) && Trung) {
+                break;
+            }
+        }
+    }
+
+    SetConsoleMode(HIn, CheDoInGoc);
+    SetConsoleCursorInfo(HOut, &ConTroGoc);
+    FlushConsoleInputBuffer(HIn);
+    COORD ViTri = { 0, static_cast<SHORT>(Y + CAO_NUT) };
+    SetConsoleCursorPosition(HOut, ViTri);
+    return true;
+}
+
+int ChonMenuConsole(const string& TieuDe, const vector<string>& CacMuc) {
+    const int SoMuc = static_cast<int>(CacMuc.size());
+    if (SoMuc == 0) return -1;
+
+    HANDLE HIn = GetStdHandle(STD_INPUT_HANDLE);
+    HANDLE HOut = GetStdHandle(STD_OUTPUT_HANDLE);
+
+    DWORD CheDoInGoc = 0;
+    DWORD CheDoOutGoc = 0;
+    CONSOLE_SCREEN_BUFFER_INFO CsbiGoc;
+    CONSOLE_CURSOR_INFO ConTroGoc;
+    if (!GetConsoleMode(HIn, &CheDoInGoc) || !GetConsoleMode(HOut, &CheDoOutGoc)
+        || !GetConsoleScreenBufferInfo(HOut, &CsbiGoc) || !GetConsoleCursorInfo(HOut, &ConTroGoc)) {
+        return ChonMenuDangSo(TieuDe, CacMuc);
+    }
+    const WORD MauGoc = CsbiGoc.wAttributes;
+
+    cout << flush;
+
+    SetConsoleMode(HOut, CheDoOutGoc | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+    SetConsoleMode(HIn, ENABLE_EXTENDED_FLAGS | ENABLE_MOUSE_INPUT | ENABLE_WINDOW_INPUT);
+
+    CONSOLE_CURSOR_INFO AnConTro = ConTroGoc;
+    AnConTro.bVisible = FALSE;
+    SetConsoleCursorInfo(HOut, &AnConTro);
+
+    vector<NutConsole> CacNut(SoMuc);
+    int DangChon = 0;
+    int SoHang = SoMuc;
+    int SoCot = 1;
+
+    auto VeToanBo = [&]() {
+        XoaManHinhWin32(HOut, MauGoc);
+
+        CONSOLE_SCREEN_BUFFER_INFO Csbi;
+        GetConsoleScreenBufferInfo(HOut, &Csbi);
+        const int Trai = Csbi.srWindow.Left;
+        const int Tren = Csbi.srWindow.Top;
+        const int RongMH = Csbi.srWindow.Right - Csbi.srWindow.Left + 1;
+        const int CaoMH = Csbi.srWindow.Bottom - Csbi.srWindow.Top + 1;
+
+        int RongNut = 28;
+        for (const string& Muc : CacMuc) RongNut = max(RongNut, DoRongHienThi(Muc) + 4);
+        RongNut = min(RongNut, max(10, RongMH - 4));
+
+        int RongTieuDe = max(DoRongHienThi(TieuDe) + 8, 28);
+        RongTieuDe = min(RongTieuDe, max(10, RongMH - 4));
+        int XTieuDe = Trai + max(0, (RongMH - RongTieuDe) / 2);
+        VeKhoiPhang(HOut, XTieuDe, Tren + 1, RongTieuDe, TieuDe, ANSI_TIEU_DE);
+
+        const int YBatDau = Tren + 5;
+        const int CaoKhaDung = CaoMH - 5 - 1;
+        const int CauHinh[4][2] = { {1, 1}, {1, 0}, {2, 1}, {2, 0} };
+        int KhoangCach = 0;
+        for (int K = 0; K < 4; ++K) {
+            SoCot = CauHinh[K][0];
+            KhoangCach = CauHinh[K][1];
+            SoHang = (SoMuc + SoCot - 1) / SoCot;
+            int CaoCan = SoHang * CAO_NUT + (SoHang - 1) * KhoangCach;
+            if (CaoCan <= CaoKhaDung) break;
+        }
+        if (SoCot == 2) RongNut = min(RongNut, (RongMH - 6) / 2);
+
+        int CaoCan = SoHang * CAO_NUT + (SoHang - 1) * KhoangCach;
+        int TongRong = SoCot * RongNut + (SoCot - 1) * 4;
+        int X0 = Trai + max(0, (RongMH - TongRong) / 2);
+        int Y0 = YBatDau + max(0, (CaoKhaDung - CaoCan) / 2);
+
+        for (int I = 0; I < SoMuc; ++I) {
+            int Cot = I / SoHang;
+            int Hang = I % SoHang;
+            CacNut[I].X = X0 + Cot * (RongNut + 4);
+            CacNut[I].Y = Y0 + Hang * (CAO_NUT + KhoangCach);
+            CacNut[I].Rong = RongNut;
+            VeNutConsole(HOut, CacNut[I], CacMuc[I], I == DangChon);
+        }
+    };
+
+    auto DoiChon = [&](int Moi) {
+        if (Moi == DangChon || Moi < 0 || Moi >= SoMuc) return;
+        VeNutConsole(HOut, CacNut[DangChon], CacMuc[DangChon], false);
+        DangChon = Moi;
+        VeNutConsole(HOut, CacNut[DangChon], CacMuc[DangChon], true);
+    };
+
+    auto TimNutTaiViTri = [&](COORD P) -> int {
+        for (int I = 0; I < SoMuc; ++I) {
+            if (P.X >= CacNut[I].X && P.X < CacNut[I].X + CacNut[I].Rong
+                && P.Y >= CacNut[I].Y && P.Y < CacNut[I].Y + CAO_NUT) {
+                return I;
+            }
+        }
+        return -1;
+    };
+
+    VeToanBo();
+
+    int KetQua = -1;
+    while (KetQua < 0) {
+        INPUT_RECORD SuKien;
+        DWORD SoDoc = 0;
+        if (!ReadConsoleInputW(HIn, &SuKien, 1, &SoDoc) || SoDoc == 0) {
+            KetQua = SoMuc - 1;
+            break;
+        }
+
+        if (SuKien.EventType == MOUSE_EVENT) {
+            const MOUSE_EVENT_RECORD& Chuot = SuKien.Event.MouseEvent;
+            int ViTri = TimNutTaiViTri(Chuot.dwMousePosition);
+
+            if ((Chuot.dwEventFlags == MOUSE_MOVED || Chuot.dwEventFlags == 0) && ViTri >= 0) {
+                DoiChon(ViTri);
+            }
+            if (Chuot.dwEventFlags == 0 && (Chuot.dwButtonState & FROM_LEFT_1ST_BUTTON_PRESSED) && ViTri >= 0) {
+                KetQua = ViTri;
+            }
+        } else if (SuKien.EventType == KEY_EVENT && SuKien.Event.KeyEvent.bKeyDown) {
+            switch (SuKien.Event.KeyEvent.wVirtualKeyCode) {
+                case VK_UP:     DoiChon((DangChon - 1 + SoMuc) % SoMuc); break;
+                case VK_DOWN:   DoiChon((DangChon + 1) % SoMuc); break;
+                case VK_LEFT:   if (SoCot == 2) DoiChon(DangChon - SoHang); break;
+                case VK_RIGHT:  if (SoCot == 2) DoiChon(DangChon + SoHang); break;
+                case VK_RETURN: KetQua = DangChon; break;
+                case VK_ESCAPE: KetQua = SoMuc - 1; break;
+                default: break;
+            }
+        } else if (SuKien.EventType == WINDOW_BUFFER_SIZE_EVENT) {
+            VeToanBo();
+        }
+    }
+
+    XoaManHinhWin32(HOut, MauGoc);
+    SetConsoleTextAttribute(HOut, MauGoc);
+    SetConsoleMode(HIn, CheDoInGoc);
+    SetConsoleCursorInfo(HOut, &ConTroGoc);
+    FlushConsoleInputBuffer(HIn);
+
+    return KetQua;
+}
+
+#else
+
+int ChonMenuConsole(const string& TieuDe, const vector<string>& CacMuc) {
+    return ChonMenuDangSo(TieuDe, CacMuc);
+}
+
+#endif // _WIN32
+
+#ifndef DUNG_SDL
+int ChonMenu(const string& TieuDe, const vector<string>& CacMuc) {
+    return ChonMenuConsole(TieuDe, CacMuc);
+}
+#endif
+

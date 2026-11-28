@@ -8,12 +8,10 @@ class KhachHang : public Nguoi {
 protected:
     string LayThuMucDuLieu() override;
     string LayTenVaiTro() override;
-
 public:
     KhachHang();
     KhachHang(string Id, string Mk, string HoTen = "");
     ~KhachHang() override;
-
     void HienThiMenu() override;
 
 private:

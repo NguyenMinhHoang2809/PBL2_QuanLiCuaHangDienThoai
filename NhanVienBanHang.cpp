@@ -190,23 +190,14 @@ void NhanVienBanHang::TimKiemThongTinKhachHang() {
 void NhanVienBanHang::LapHoaDonBanHang() {
     ClearScreen();
     VeTieuDeForm("LẬP HÓA ĐƠN BÁN HÀNG",
-                 "(Nhập thông tin khách hàng và Số Seri từng sản phẩm)",
+                 "(Mã hóa đơn được tạo tự động | Nhập Mã KH và Số Seri sản phẩm)",
                  62);
 
-    string MaHoaDon;
-    string Loi = "";
-    while (true) {
-        MaHoaDon = NhapChuoiForm("Nhập Mã hóa đơn", Loi, false, 62, 24);
-        if (fs::exists("DataHoaDon/HD_" + MaHoaDon + ".txt")) {
-            XoaDongTruocForm(1);
-            Loi = "Mã hóa đơn này đã tồn tại! Vui lòng nhập mã khác.";
-            continue;
-        }
-        break;
-    }
+    string MaHoaDon = HoaDon::TaoMaHoaDonNgauNhien();
+    InTruongDaNhapForm("Mã hóa đơn (tự động)", "HD_" + MaHoaDon, 62, 24);
 
     string MaKhachHang;
-    Loi = "";
+    string Loi = "";
     while (true) {
         MaKhachHang = NhapChuoiForm("Nhập Mã khách hàng", Loi, false, 62, 24);
         if (!fs::exists("DataKhachHang/" + MaKhachHang + ".txt")) {

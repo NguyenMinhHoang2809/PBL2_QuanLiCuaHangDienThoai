@@ -37,6 +37,9 @@ public:
     void ThemSanPham(const string& MoTaSanPham);
     void LuuFile();
     void InHoaDon();
+
+    // Tao ma hoa don ngau nhien (6 chu so), dam bao khong trung voi hoa don da co
+    static string TaoMaHoaDonNgauNhien();
 };
 
 #endif // HOADON_H

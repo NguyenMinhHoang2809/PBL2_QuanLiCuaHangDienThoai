@@ -4,3 +4,4 @@ Gia Nhap: 28
 Gia Ban: 32
 Tinh Trang: Chua Ban
 Ma Khach Hang Da Mua: 
+Lich Su Ban: KH_1; 32

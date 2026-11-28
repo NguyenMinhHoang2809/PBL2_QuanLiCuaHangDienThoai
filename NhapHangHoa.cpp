@@ -6,6 +6,8 @@
 #include <iomanip>
 #include <sstream>
 #include <vector>
+#include <set>
+#include <algorithm>
 #include <system_error>
 
 using namespace std;
@@ -182,46 +184,67 @@ static bool TachDong(const string& Dong, string& TenRa, string& SeriRa,
     return true;
 }
 
+// File ghi lai ten cac file lo hang da nhap (duoi .log nen khong bi liet ke nhu file lo hang)
+static const string THU_MUC_NHAP_HANG = "NhapHang";
+static const string FILE_DANH_SACH_DA_NHAP = "NhapHang/DaNhap.log";
+
+static set<string> DocDanhSachFileDaNhap() {
+    set<string> DaNhap;
+    ifstream FileDoc(FILE_DANH_SACH_DA_NHAP);
+    string Dong;
+    while (getline(FileDoc, Dong)) {
+        Dong = CatKhoangTrang(Dong);
+        if (!Dong.empty()) DaNhap.insert(Dong);
+    }
+    return DaNhap;
+}
+
+static void GhiNhanFileDaNhap(const string& TenFile) {
+    ofstream FileGhi(FILE_DANH_SACH_DA_NHAP, ios::app);
+    if (FileGhi.is_open()) FileGhi << TenFile << "\n";
+}
+
 void NhapHangLoatTuFile() {
-    ClearScreen();
-    string ThuMucNhapHang = "NhapHang";
-    fs::create_directories(ThuMucNhapHang);
+    fs::create_directories(THU_MUC_NHAP_HANG);
 
-    VeTieuDeForm("NHẬP HÀNG LOẠT TỪ FILE",
-                 "(Đặt file .txt / .csv vào thư mục \"NhapHang\" trước khi nhập)",
-                 58);
-
-    InDongTrongKhungForm("Các file dữ liệu hiện có trong thư mục \"" + ThuMucNhapHang + "\":",
-                         58, "\033[48;5;236m\033[93;1m");
-
-    int DemFile = 0;
-    for (const auto& Entry : fs::directory_iterator(ThuMucNhapHang)) {
+    // Chi lay cac file .txt / .csv CHUA duoc nhap
+    set<string> DaNhap = DocDanhSachFileDaNhap();
+    vector<string> DsFileChuaNhap;
+    for (const auto& Entry : fs::directory_iterator(THU_MUC_NHAP_HANG)) {
         if (!Entry.is_regular_file()) continue;
         string Duoi = Entry.path().extension().string();
-        if (Duoi == ".txt" || Duoi == ".csv") {
-            InDongTrongKhungForm("  • " + Entry.path().filename().string(), 58);
-            DemFile++;
-        }
+        if (Duoi != ".txt" && Duoi != ".csv") continue;
+        string Ten = Entry.path().filename().string();
+        if (DaNhap.count(Ten) == 0) DsFileChuaNhap.push_back(Ten);
     }
-    if (DemFile == 0) {
-        cout << "\n";
-        InThongBaoForm("Không tìm thấy file .txt/.csv nào trong thư mục \"" + ThuMucNhapHang + "\"!", LOAI_LOI);
+    sort(DsFileChuaNhap.begin(), DsFileChuaNhap.end());
+
+    if (DsFileChuaNhap.empty()) {
+        ClearScreen();
+        VeTieuDeForm("NHẬP HÀNG LOẠT TỪ FILE",
+                     "(Đặt file .txt / .csv vào thư mục \"NhapHang\" trước khi nhập)",
+                     58);
+        InThongBaoForm("Không còn file lô hàng nào chưa nhập trong thư mục \"" + THU_MUC_NHAP_HANG + "\"!", LOAI_GHI_CHU);
         return;
     }
 
-    cout << "\n";
-    string TenFile = NhapChuoiForm("Nhập tên file lô hàng", "", false, 58, 22);
-    string DuongDanFile = ThuMucNhapHang + "/" + TenFile;
+    // Buoc 1: chon file bang nut bam (muc cuoi = Quay lai)
+    vector<string> CacMucFile = DsFileChuaNhap;
+    CacMucFile.push_back("Quay lại");
+    int ChiSoFile = ChonMenu("CHỌN FILE LÔ HÀNG CẦN NHẬP", CacMucFile);
+    if (ChiSoFile < 0 || ChiSoFile >= static_cast<int>(DsFileChuaNhap.size())) throw HuyThaoTac();
+    string TenFile = DsFileChuaNhap[ChiSoFile];
 
-    if (!fs::exists(DuongDanFile)) {
-        cout << "\n";
-        InThongBaoForm("Không tìm thấy file '" + TenFile + "' trong thư mục \"" + ThuMucNhapHang + "\"!", LOAI_LOI);
-        return;
-    }
+    // Buoc 2: xac nhan / huy (Huy -> ve menu chinh)
+    int ChiSoXacNhan = ChonMenu("NHẬP LÔ HÀNG: " + TenFile, { "Xác nhận", "Hủy" });
+    if (ChiSoXacNhan != 0) throw HuyThaoTac();
 
+    ClearScreen();
+    VeTieuDeForm("NHẬP HÀNG LOẠT TỪ FILE", "File: " + TenFile, 58);
+
+    string DuongDanFile = THU_MUC_NHAP_HANG + "/" + TenFile;
     ifstream FileDoc(DuongDanFile);
     if (!FileDoc.is_open()) {
-        cout << "\n";
         InThongBaoForm("Không thể mở file '" + TenFile + "'!", LOAI_LOI);
         return;
     }
@@ -275,6 +298,7 @@ void NhapHangLoatTuFile() {
         }
     }
     FileDoc.close();
+    GhiNhanFileDaNhap(TenFile);
 
     cout << "\n";
     InTruongDaNhapForm("Nhập mới",          to_string(SoDongThanhCong) + " thiết bị", 58, 20);
